@@ -17,8 +17,8 @@ const buttonVariants = cva(
         ghost: "hover:bg-accent hover:text-accent-foreground dark:hover:bg-accent/50",
         link: "text-primary underline-offset-4 hover:underline",
         // Sideline brand variants
-        brand: "rounded-full bg-evergreen font-semibold text-white hover:bg-[#1a2f30]",
-        forest: "rounded-full bg-forest font-semibold text-white hover:bg-[#0d2323]",
+        brand: "rounded-full bg-evergreen font-semibold text-white hover:bg-evergreen-hover",
+        forest: "rounded-full bg-forest font-semibold text-white hover:bg-forest-hover",
         "brand-outline":
           "rounded-full border border-forest bg-white font-semibold text-forest hover:bg-mint",
         circle: "rounded-full border border-evergreen bg-transparent text-black hover:bg-gray-100",

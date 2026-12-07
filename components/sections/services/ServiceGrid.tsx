@@ -17,7 +17,7 @@ export default function ServiceGrid() {
         {services.map((service) => (
           <Card
             key={service.title.join(" ")}
-            className="gap-0 rounded-2xl border-[#e7e7e3] p-6 transition duration-300 hover:-translate-y-0.5 hover:shadow-xl md:p-7"
+            className="gap-0 rounded-2xl border-line-light p-6 transition duration-300 hover:-translate-y-0.5 hover:shadow-xl md:p-7"
           >
             <Image src={service.icon} alt="" width={64} height={64} className="mb-5 block" />
             <h3 className="mb-3 text-xl leading-tight font-semibold text-ink md:text-2xl">
@@ -33,7 +33,7 @@ export default function ServiceGrid() {
                 <li key={tag}>
                   <Badge
                     variant="outline"
-                    className="border-[#e5e5e0] bg-[#fafaf8] px-3 py-1.5 leading-none font-normal text-[#555]"
+                    className="border-line-light bg-paper px-3 py-1.5 leading-none font-normal text-graphite"
                   >
                     {tag}
                   </Badge>

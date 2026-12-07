@@ -24,7 +24,7 @@ export default function WhatYouGet() {
             </div>
             <div className="relative flex min-w-0 flex-col justify-center md:pl-8 lg:pl-12">
               <div className="mb-2 border-t border-gray-300 pt-2" />
-              <h3 className="mb-3 text-2xl break-words text-[#1a2b29] uppercase sm:mb-4 sm:text-3xl md:text-4xl lg:text-[48px]">
+              <h3 className="mb-3 text-2xl break-words text-ink-soft uppercase sm:mb-4 sm:text-3xl md:text-4xl lg:text-[48px]">
                 {benefit.title}
               </h3>
               <p className="mb-3 text-sm break-words text-gray-900 sm:mb-4 sm:text-base md:text-lg">

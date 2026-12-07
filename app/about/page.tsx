@@ -31,8 +31,8 @@ export default function AboutPage() {
         <Image
           src="/images/about-us/about-us-1.webp"
           alt="Tennis court, shoes, phone, and card"
-          width={1200}
-          height={783}
+          width={1400}
+          height={933}
           priority
           className="h-auto w-full max-w-[1200px] rounded-[25px] object-cover"
         />

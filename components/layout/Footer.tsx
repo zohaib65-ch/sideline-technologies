@@ -9,10 +9,10 @@ import type { SocialPlatform } from "@/types/site";
 // Lucide ships no brand logos, so the official marks come from react-icons
 // (Font Awesome brands). Each sits in the same size circle in its brand color.
 const socialIcons: Partial<Record<SocialPlatform, { Icon: IconType; bg: string }>> = {
-  linkedin: { Icon: FaLinkedinIn, bg: "bg-[#0A66C2]" },
+  linkedin: { Icon: FaLinkedinIn, bg: "bg-linkedin" },
   x: { Icon: FaXTwitter, bg: "bg-black" },
-  facebook: { Icon: FaFacebookF, bg: "bg-[#1877F2]" },
-  instagram: { Icon: FaInstagram, bg: "bg-[#E4405F]" },
+  facebook: { Icon: FaFacebookF, bg: "bg-facebook" },
+  instagram: { Icon: FaInstagram, bg: "bg-instagram" },
 };
 
 export default function Footer() {

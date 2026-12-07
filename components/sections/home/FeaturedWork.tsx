@@ -10,7 +10,7 @@ export default function FeaturedWork() {
     <section className="mx-auto w-full max-w-6xl bg-mist px-4 py-12 md:px-8 md:py-16">
       <div className="mb-6 md:mb-8">
         <div className="flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
-          <h2 className="mb-4 text-left text-2xl leading-tight break-words text-[#1a2b29] uppercase sm:text-3xl md:mb-0 md:text-4xl lg:text-5xl xl:text-[64px]">
+          <h2 className="mb-4 text-left text-2xl leading-tight break-words text-ink-soft uppercase sm:text-3xl md:mb-0 md:text-4xl lg:text-5xl xl:text-[64px]">
             Explore our work
           </h2>
           <Button
@@ -45,12 +45,12 @@ export default function FeaturedWork() {
               </div>
               <div className="flex items-center justify-between px-3 py-3 sm:px-4 sm:py-4">
                 <div className="min-w-0 flex-1">
-                  <h3 className="mb-1 text-left text-lg leading-tight break-words text-[#1a2b29] uppercase sm:text-xl md:text-2xl lg:text-3xl xl:text-[36px]">
+                  <h3 className="mb-1 text-left text-lg leading-tight break-words text-ink-soft uppercase sm:text-xl md:text-2xl lg:text-3xl xl:text-[36px]">
                     {project.title}
                   </h3>
                   <p className="text-left text-xs text-gray-700 sm:text-sm">{project.category}</p>
                 </div>
-                <span className="ml-2 flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-black text-[#1a2b29] transition group-hover:bg-mint sm:h-12 sm:w-12">
+                <span className="ml-2 flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-black text-ink-soft transition group-hover:bg-mint sm:h-12 sm:w-12">
                   <ArrowUpRight
                     aria-hidden="true"
                     strokeWidth={2.5}

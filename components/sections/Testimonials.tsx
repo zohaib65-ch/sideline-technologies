@@ -1,19 +1,80 @@
 "use client";
 
-import { useState } from "react";
-import { BadgeCheck, ChevronLeft, ChevronRight, Star } from "lucide-react";
+import { useEffect, useState } from "react";
+import { BadgeCheck, ChevronLeft, ChevronRight } from "lucide-react";
+import { FaStar } from "react-icons/fa6";
 
 import { Button } from "@/components/ui/button";
 import { testimonials } from "@/data/testimonials";
+import type { Testimonial } from "@/types/content";
 
-function Avatar({ name }: { name: string }) {
+function Avatar() {
   return (
     <span
       aria-hidden="true"
-      className="flex h-[70px] w-[70px] items-center justify-center rounded-full border-4 border-white bg-gray-200 text-2xl font-bold text-gray-400 shadow-md sm:h-[80px] sm:w-[80px] md:h-[90px] md:w-[90px]"
+      className="block size-[90px] overflow-hidden rounded-full bg-linear-to-br from-mint to-seafoam shadow-md ring-4 ring-white"
     >
-      {name.charAt(0)}
+      <svg viewBox="0 0 90 90" className="size-full">
+        <circle cx="45" cy="36" r="15" className="fill-slate-green/70" />
+        <path d="M17 90c0-17 12.5-28 28-28s28 11 28 28z" className="fill-slate-green/70" />
+      </svg>
     </span>
+  );
+}
+
+/** How many reviews fit side by side: 1 on phones, 2 on tablets, 3 on desktop. */
+function usePerView(): number {
+  const [perView, setPerView] = useState<number>(1);
+  useEffect(() => {
+    const update = () =>
+      setPerView(window.innerWidth >= 1024 ? 3 : window.innerWidth >= 768 ? 2 : 1);
+    update();
+    window.addEventListener("resize", update);
+    return () => window.removeEventListener("resize", update);
+  }, []);
+  return perView;
+}
+
+function ReviewCard({ review }: { review: Testimonial }) {
+  return (
+    <div className="flex h-full flex-col items-center">
+      <div className="relative mb-3">
+        <Avatar />
+        <span className="absolute -right-0.5 bottom-0.5 rounded-full bg-white p-0.5 shadow-sm">
+          <BadgeCheck aria-hidden="true" className="size-5 fill-star text-white" />
+        </span>
+      </div>
+      <p className="text-lg font-bold tracking-wide text-ink-soft">{review.name}</p>
+      <p className="mb-1 text-sm tracking-wide text-gray-600">{review.role}</p>
+      <div
+        className="mb-6 flex items-center gap-2"
+        role="img"
+        aria-label={`${review.rating} out of 5 stars`}
+      >
+        <span className="flex gap-0.5">
+          {Array.from({ length: 5 }, (_, star) => (
+            <FaStar
+              key={star}
+              aria-hidden="true"
+              className={star < review.rating ? "size-4 text-amber-400" : "size-4 text-gray-300"}
+            />
+          ))}
+        </span>
+        <span aria-hidden="true" className="text-sm font-semibold text-ink-soft">
+          {review.rating.toFixed(1)}
+        </span>
+      </div>
+
+      <blockquote className="flex w-full flex-1 flex-col justify-between rounded-xl bg-white p-6 shadow-sm md:p-8">
+        <p className="flex flex-1 items-center justify-center py-6 text-center text-base leading-relaxed tracking-wide text-gray-800">
+          &ldquo;{review.text}&rdquo;
+        </p>
+        <footer className="mt-auto w-full pt-4 text-center">
+          <p className="text-sm font-semibold tracking-wide text-ink-soft">{review.name}</p>
+          <p className="text-xs tracking-wide text-gray-600">{review.role}</p>
+        </footer>
+      </blockquote>
+    </div>
   );
 }
 
@@ -23,13 +84,15 @@ const navButtonClass =
   "size-12 rounded-full border bg-white text-black shadow-none enabled:border-black enabled:hover:bg-mint disabled:border-gray-300 disabled:text-gray-400 disabled:opacity-100 sm:size-14";
 
 export default function Testimonials() {
-  const [index, setIndex] = useState<number>(0);
-  const review = testimonials[index];
+  const perView = usePerView();
+  const maxIndex = Math.max(0, testimonials.length - perView);
+  const [rawIndex, setIndex] = useState<number>(0);
+  const index = Math.min(rawIndex, maxIndex);
 
   return (
     <section className="mx-auto w-full max-w-6xl px-4 py-16 md:px-8">
       <div className="mb-12 flex w-full flex-col items-center md:flex-row md:items-baseline md:justify-between">
-        <h2 className="mt-8 mb-4 text-center text-2xl text-forest uppercase sm:text-3xl md:mt-14 md:mb-0 md:text-left md:text-4xl lg:mt-24 lg:text-5xl">
+        <h2 className="my-4 text-center text-2xl text-forest uppercase sm:text-3xl md:mt-14 md:mb-0 md:text-left md:text-4xl lg:mt-24 lg:text-5xl">
           What clients say
         </h2>
         <div className="flex flex-row gap-4">
@@ -45,7 +108,7 @@ export default function Testimonials() {
           <Button
             variant="outline"
             onClick={() => setIndex(index + 1)}
-            disabled={index === testimonials.length - 1}
+            disabled={index >= maxIndex}
             aria-label="Next review"
             className={navButtonClass}
           >
@@ -54,42 +117,22 @@ export default function Testimonials() {
         </div>
       </div>
 
-      <div className="flex w-full flex-col items-center transition-all duration-500 ease-in-out">
-        <div className="mb-4 flex flex-col items-center">
-          <div className="relative mb-2 flex items-center justify-center">
-            <Avatar name={review.name} />
-            <span className="absolute right-1 bottom-1 rounded-full border border-gray-200 bg-white p-1">
-              <BadgeCheck aria-hidden="true" className="size-4 fill-[#2563eb] text-white" />
-            </span>
-          </div>
-          <div className="text-center">
-            <p className="text-base font-bold text-[#1a2b29] sm:text-lg">{review.name}</p>
-            <p className="mb-1 text-xs text-gray-600">{review.role}</p>
-            <div
-              className="mb-2 flex flex-row justify-center"
-              role="img"
-              aria-label={`${review.rating} out of 5 stars`}
+      {/* Sliding track: each step moves by exactly one review. */}
+      <div className="overflow-hidden pt-2 pb-4">
+        <ul
+          className="flex transition-transform duration-500 ease-in-out"
+          style={{ transform: `translateX(-${(index * 100) / perView}%)` }}
+        >
+          {testimonials.map((review, i) => (
+            <li
+              key={`${review.name}-${i}`}
+              aria-hidden={i < index || i >= index + perView}
+              className="shrink-0 grow-0 basis-full px-4 md:basis-1/2 lg:basis-1/3"
             >
-              {Array.from({ length: review.rating }, (_, star) => (
-                <Star
-                  key={star}
-                  aria-hidden="true"
-                  className="h-4 w-4 fill-current text-yellow-400 sm:h-5 sm:w-5"
-                />
-              ))}
-            </div>
-          </div>
-        </div>
-
-        <blockquote className="flex min-h-[280px] w-full max-w-xs flex-col justify-between rounded-xl bg-white p-5 shadow md:max-w-sm md:p-6">
-          <p className="flex flex-1 items-center justify-center text-center text-sm leading-relaxed text-gray-800 sm:text-base">
-            &ldquo;{review.text}&rdquo;
-          </p>
-          <footer className="mt-auto w-full pt-4 text-center">
-            <p className="text-sm font-semibold text-[#1a2b29]">{review.name}</p>
-            <p className="text-xs text-gray-600">{review.role}</p>
-          </footer>
-        </blockquote>
+              <ReviewCard review={review} />
+            </li>
+          ))}
+        </ul>
       </div>
     </section>
   );

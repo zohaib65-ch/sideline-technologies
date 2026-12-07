@@ -27,7 +27,7 @@ export default function FaqSection() {
               value={`faq-${index}`}
               className="border-gray-200 bg-white"
             >
-              <AccordionTrigger className="items-center rounded-none bg-[#f7f8fa] px-4 py-4 text-sm font-bold text-evergreen hover:no-underline focus-visible:ring-0 data-[state=open]:bg-white sm:px-5 sm:text-base md:px-6 md:py-5 md:text-lg [&>svg]:size-5 [&>svg]:translate-y-0 [&>svg]:text-evergreen">
+              <AccordionTrigger className="items-center rounded-none bg-cloud px-4 py-4 text-sm font-bold text-evergreen hover:no-underline focus-visible:ring-0 data-[state=open]:bg-white sm:px-5 sm:text-base md:px-6 md:py-5 md:text-lg [&>svg]:size-5 [&>svg]:translate-y-0 [&>svg]:text-evergreen">
                 {faq.question}
               </AccordionTrigger>
               <AccordionContent className="px-4 pt-1 pb-4 text-sm font-normal text-slate-green sm:px-5 sm:pb-5 sm:text-base md:px-6 md:pb-6 md:text-lg">

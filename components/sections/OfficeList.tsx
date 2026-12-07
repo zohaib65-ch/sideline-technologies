@@ -11,9 +11,7 @@ export default function OfficeList({ title }: OfficeListProps) {
       <div className="my-12 md:my-20" />
       {siteConfig.offices.map((office, index) => (
         <div key={office.city}>
-          <div
-            className={`border-t border-[#bfc7c2] ${index === 0 ? "mb-10" : "my-12 md:my-20"}`}
-          />
+          <div className={`border-t border-line ${index === 0 ? "mb-10" : "my-12 md:my-20"}`} />
           <div className="flex w-full max-w-5xl flex-col items-end justify-start pb-12 md:relative md:flex-row md:items-center">
             <span className="relative block w-full max-w-full text-left text-4xl leading-none font-medium tracking-brand break-words text-forest uppercase select-none sm:text-6xl md:text-7xl lg:text-[120px] xl:text-[150px] xl:leading-[150px]">
               {office.city}

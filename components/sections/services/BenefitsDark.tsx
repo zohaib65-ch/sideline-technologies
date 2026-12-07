@@ -5,12 +5,12 @@ export default function BenefitsDark() {
   return (
     <section className="w-full bg-abyss py-6 md:py-10 lg:py-16">
       <div className="mx-auto w-full max-w-6xl px-4 md:px-8">
-        <div className="mb-3 w-full border-t border-[#2a3a39]" />
+        <div className="mb-3 w-full border-t border-line-dark" />
         <div className="grid w-full grid-cols-1 gap-x-4 gap-y-6 pt-4 md:grid-cols-2 md:gap-x-12 md:gap-y-12 md:pt-8 lg:gap-x-16 lg:pt-12">
           {benefits.map((benefit, index) => (
             <div key={benefit.number} className="contents">
               {index === 2 && (
-                <div className="col-span-full my-6 w-full border-t border-[#2a3a39] md:my-8" />
+                <div className="col-span-full my-6 w-full border-t border-line-dark md:my-8" />
               )}
               <article className="flex w-full flex-col gap-2 pb-10 md:gap-4 md:pb-0">
                 <h2 className="mb-1 text-base leading-tight tracking-tight break-words text-white uppercase sm:text-xl md:mb-2 md:text-3xl lg:text-4xl">

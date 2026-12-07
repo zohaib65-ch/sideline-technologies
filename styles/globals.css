@@ -15,6 +15,23 @@
   --color-teal-deep: #1a7b7b;
   --color-mint: #e9eeec;
 
+  /* Supporting shades (hover states, borders, surfaces) */
+  --color-ink-soft: #1a2b29;
+  --color-evergreen-hover: #1a2f30;
+  --color-forest-hover: #0d2323;
+  --color-line: #bfc7c2;
+  --color-line-light: #e5e5e0;
+  --color-line-dark: #2a3a39;
+  --color-paper: #fafaf8;
+  --color-cloud: #f7f8fa;
+  --color-graphite: #555555;
+  --color-star: #2563eb;
+
+  /* Third-party brand colors (social icons) */
+  --color-linkedin: #0a66c2;
+  --color-facebook: #1877f2;
+  --color-instagram: #e4405f;
+
   --font-sans: var(--font-nohemi), ui-sans-serif, system-ui, sans-serif;
 
   --breakpoint-xs: 30rem;
@@ -96,4 +113,17 @@ html {
 body {
   background-color: var(--color-mist);
   color: var(--color-ink);
+}
+
+/*
+ * Hero grain texture: an inline SVG noise tile plus a faint teal tint.
+ * Replaces a 630 KB raster image with ~1 KB of CSS.
+ */
+.hero-grain {
+  background-image:
+    radial-gradient(ellipse at 90% 70%, rgb(113 179 177 / 0.35), transparent 55%),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.38' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='4 0 0 0 -1.5 4 0 0 0 -1.5 4 0 0 0 -1.5 0 0 0 0 1'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  background-size:
+    cover,
+    240px 240px;
 }

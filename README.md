@@ -10,7 +10,7 @@ and exported as a fully static site.
 - **TypeScript** (strict mode)
 - **Tailwind CSS 4**: brand tokens defined in `styles/globals.css` via `@theme`
 - **Shadcn UI** (Radix primitives) themed to the brand, in `components/ui/`
-- **Lucide React** for icons
+- **Lucide React** for icons, **react-icons** for social brand logos
 - **Nohemi** self-hosted font via `next/font/local`
 - **ESLint**, **Prettier** (with Tailwind class sorting), **Husky** + **lint-staged**
 
@@ -57,7 +57,7 @@ Access them through `lib/env.ts`, not `process.env` directly.
 app/                     Routes, root layout, metadata, sitemap, robots, error/404 pages
   fonts/                 Self-hosted Nohemi woff2 files
 components/
-  ui/                    Shadcn primitives (button, card, dialog, accordion, …) — brand variants live here
+  ui/                    Shadcn primitives (button, card, accordion, input, …) — brand variants live here
   layout/                Navbar, MenuOverlay, Footer
   sections/              Shared page sections (FAQ, testimonials, CTA banner, contact form, …)
     home/ about/ careers/ services/ work/   Page-specific sections
@@ -81,11 +81,13 @@ styles/globals.css       Tailwind entry, brand tokens, Shadcn token mapping
 - **Pages only compose sections.** Put new UI in `components/sections/<page>/`
   (or `components/sections/` if shared), not inline in `app/`.
 - **Use Shadcn components** from `components/ui/` for buttons, cards, inputs,
-  dialogs, etc. Prefer the brand variants (`brand`, `forest`, `brand-outline`,
+  accordions, etc. Prefer the brand variants (`brand`, `forest`, `brand-outline`,
   `circle`) over one-off classes. Add new ones with
   `npx shadcn@latest add <name>` and theme them to the brand.
-- **Icons come from `lucide-react`.** The only exceptions are the LinkedIn and
-  Facebook brand marks in the footer (Lucide no longer ships brand logos).
+- **Icons come from `lucide-react`.** Lucide ships no brand logos, so the
+  footer's social icons (LinkedIn, X, Facebook, Instagram) come from
+  `react-icons/fa6` (Font Awesome brands). Brand colors for them are tokens
+  (`linkedin`, `facebook`, `instagram`) in `styles/globals.css`.
 - **Brand colors** are Tailwind tokens (`ink`, `forest`, `evergreen`, `abyss`,
   `mist`, `sage`, `slate-green`, …) defined in `styles/globals.css`. Use
   tokens, not hex values.
