@@ -3,18 +3,19 @@ import Image from "next/image";
 import { Badge } from "@/components/ui/badge";
 import { Card } from "@/components/ui/card";
 import { services } from "@/data/services";
+import { ui } from "@/data/ui";
+import type { Locale } from "@/lib/i18n";
 
-export default function ServiceGrid() {
+export default function ServiceGrid({ locale }: { locale: Locale }) {
+  const t = ui[locale].services;
   return (
     <section className="mx-auto w-full max-w-6xl px-4 pt-14 pb-16 md:px-8 md:pt-20">
       <h2 className="mb-2 text-left text-3xl leading-[1.05] font-medium text-evergreen uppercase md:text-5xl">
-        What we do
+        {t.gridTitle}
       </h2>
-      <p className="mb-10 max-w-2xl text-base text-gray-600 md:text-lg">
-        From first sketch to shipped product — the disciplines we bring to every project.
-      </p>
+      <p className="mb-10 max-w-2xl text-base text-gray-600 md:text-lg">{t.gridText}</p>
       <div className="grid grid-cols-1 gap-5 md:grid-cols-2 xl:grid-cols-3">
-        {services.map((service) => (
+        {services[locale].map((service) => (
           <Card
             key={service.title.join(" ")}
             className="gap-0 rounded-2xl border-line-light p-6 transition duration-300 hover:-translate-y-0.5 hover:shadow-xl md:p-7"

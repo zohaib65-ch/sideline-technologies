@@ -3,7 +3,9 @@ import type React from "react";
 import type { IconType } from "react-icons";
 import { FaFacebookF, FaInstagram, FaLinkedinIn, FaXTwitter } from "react-icons/fa6";
 
-import { footerSocialLinks, navLinks, siteConfig } from "@/data/site";
+import { footerSocialLinks, legalLine, navLinks, offices, siteConfig } from "@/data/site";
+import { ui } from "@/data/ui";
+import { localeHref, pagePaths, type Locale } from "@/lib/i18n";
 import type { SocialPlatform } from "@/types/site";
 
 // Lucide ships no brand logos, so the official marks come from react-icons
@@ -15,7 +17,8 @@ const socialIcons: Partial<Record<SocialPlatform, { Icon: IconType; bg: string }
   instagram: { Icon: FaInstagram, bg: "bg-instagram" },
 };
 
-export default function Footer() {
+export default function Footer({ locale }: { locale: Locale }) {
+  const t = ui[locale].footer;
   return (
     <footer className="flex w-full flex-col items-center bg-mist px-4 pt-12 pb-6 text-center tracking-brand">
       <div className="mx-auto flex w-full max-w-4xl flex-col items-center">
@@ -25,12 +28,12 @@ export default function Footer() {
 
         <nav
           className="my-6 flex flex-wrap justify-center gap-x-12 gap-y-3 md:gap-x-16"
-          aria-label="Footer"
+          aria-label={t.label}
         >
-          {navLinks.map((link) => (
+          {navLinks[locale].map((link) => (
             <Link
-              key={link.href}
-              href={link.href}
+              key={link.page}
+              href={localeHref(locale, pagePaths[link.page])}
               className="text-sm font-medium tracking-wide text-forest uppercase hover:underline sm:text-base"
             >
               {link.label}
@@ -64,8 +67,8 @@ export default function Footer() {
         </div>
 
         <address className="flex flex-col items-center gap-5 text-xs font-bold text-forest not-italic sm:text-sm">
-          <span>Reach us</span>
-          {siteConfig.offices.map((office) => (
+          <span>{t.reachUs}</span>
+          {offices[locale].map((office) => (
             <span key={office.city}>{office.label}</span>
           ))}
           <a href={`mailto:${siteConfig.email}`} className="hover:underline">
@@ -77,7 +80,7 @@ export default function Footer() {
         </address>
 
         <p className="mt-6 text-xs font-bold text-forest">
-          © {new Date().getFullYear()} {siteConfig.legal}
+          © {new Date().getFullYear()} {legalLine[locale]}
         </p>
       </div>
     </footer>

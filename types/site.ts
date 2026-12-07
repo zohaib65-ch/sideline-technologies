@@ -10,23 +10,19 @@ export interface SiteConfig {
   name: string;
   shortName: string;
   url: string;
-  description: string;
   email: string;
   phone: string;
-  offices: Office[];
   social: {
     linkedin: string;
     instagram: string;
     facebook: string;
     x: string;
   };
-  /** Legal line shown after the auto-generated "© <year>" in the footer. */
-  legal: string;
 }
 
 export interface NavLink {
   label: string;
-  href: string;
+  page: import("@/lib/i18n").PageKey;
 }
 
 export type SocialPlatform = "linkedin" | "instagram" | "facebook" | "x";

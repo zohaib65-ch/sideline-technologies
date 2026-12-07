@@ -1,15 +1,17 @@
-import { siteConfig } from "@/data/site";
+import { offices } from "@/data/site";
+import type { Locale } from "@/lib/i18n";
 
 interface OfficeListProps {
+  locale: Locale;
   title: string;
 }
 
-export default function OfficeList({ title }: OfficeListProps) {
+export default function OfficeList({ locale, title }: OfficeListProps) {
   return (
     <section className="mx-auto w-full max-w-6xl rounded-2xl px-4 py-20 md:px-8">
       <h2 className="mb-8 text-left text-3xl text-forest uppercase md:text-4xl">{title}</h2>
       <div className="my-12 md:my-20" />
-      {siteConfig.offices.map((office, index) => (
+      {offices[locale].map((office, index) => (
         <div key={office.city}>
           <div className={`border-t border-line ${index === 0 ? "mb-10" : "my-12 md:my-20"}`} />
           <div className="flex w-full max-w-5xl flex-col items-end justify-start pb-12 md:relative md:flex-row md:items-center">

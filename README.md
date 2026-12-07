@@ -69,10 +69,23 @@ lib/
   validation/contact.ts  Contact form validation rules
 public/
   images/                Site imagery (WebP) and service icons (SVG)
-  og-image.png           Social preview image (1200×630)
+  og/                    Social preview images per page and language (npm run og)
   _headers               Security/caching headers for Netlify / Cloudflare Pages
 styles/globals.css       Tailwind entry, brand tokens, Shadcn token mapping
 ```
+
+## Languages
+
+Dutch is the default and lives at the root (`/`, `/about/`); English lives
+under `/en` (`/en/`, `/en/about/`).
+
+- `app/(nl)` and `app/(en)/en` are two thin route trees with their own root
+  layout (`<html lang>`); both render the shared pages in `components/pages/`.
+- All copy has an `nl` and `en` version: content in `data/*.ts`, interface
+  text and page titles in `data/ui.ts`. Add new text to both languages.
+- Each page gets canonical + hreflang links, and the sitemap lists both
+  languages. Run `npm run og` after changing page titles to regenerate the
+  preview images.
 
 ## Conventions
 

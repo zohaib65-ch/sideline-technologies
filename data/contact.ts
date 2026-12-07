@@ -1,3 +1,4 @@
+import type { Localized } from "@/types/content";
 import type { ContactFormValues, FieldConfig, FieldName } from "@/types/contact";
 
 /** Maximum characters accepted per field (also enforced by the inputs). */
@@ -9,44 +10,59 @@ export const contactMaxLength: Record<FieldName, number> = {
   message: 2000,
 };
 
-export const contactFields: FieldConfig[] = [
+type FieldText = Pick<FieldConfig, "label" | "placeholder">;
+type FieldBase = Omit<FieldConfig, "label" | "placeholder">;
+
+const fieldBase: FieldBase[] = [
   {
     id: "name",
-    label: "Your Name",
     type: "text",
-    placeholder: "John",
     required: true,
     maxLength: contactMaxLength.name,
     autoComplete: "name",
   },
   {
     id: "email",
-    label: "Email Address",
     type: "email",
-    placeholder: "example@gmail.com",
     required: true,
     maxLength: contactMaxLength.email,
     autoComplete: "email",
   },
   {
     id: "phone",
-    label: "Phone Number",
     type: "tel",
-    placeholder: "+00 | 000-0000000",
     required: false,
     maxLength: contactMaxLength.phone,
     autoComplete: "tel",
   },
   {
     id: "budget",
-    label: "What's Your Budget?",
     type: "text",
-    placeholder: "Your Budget",
     required: false,
     maxLength: contactMaxLength.budget,
     autoComplete: "off",
   },
 ];
+
+const fieldText: Localized<Record<FieldBase["id"], FieldText>> = {
+  nl: {
+    name: { label: "Je naam", placeholder: "Jan" },
+    email: { label: "E-mailadres", placeholder: "voorbeeld@gmail.com" },
+    phone: { label: "Telefoonnummer", placeholder: "+31 | 06-12345678" },
+    budget: { label: "Wat is je budget?", placeholder: "Je budget" },
+  },
+  en: {
+    name: { label: "Your Name", placeholder: "John" },
+    email: { label: "Email Address", placeholder: "example@gmail.com" },
+    phone: { label: "Phone Number", placeholder: "+00 | 000-0000000" },
+    budget: { label: "What's Your Budget?", placeholder: "Your Budget" },
+  },
+};
+
+export const contactFields: Localized<FieldConfig[]> = {
+  nl: fieldBase.map((field) => ({ ...field, ...fieldText.nl[field.id] })),
+  en: fieldBase.map((field) => ({ ...field, ...fieldText.en[field.id] })),
+};
 
 export const contactInitialValues: ContactFormValues = {
   name: "",

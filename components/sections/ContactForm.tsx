@@ -8,6 +8,8 @@ import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
 import { contactFields, contactInitialValues, contactMaxLength } from "@/data/contact";
 import { siteConfig } from "@/data/site";
+import { ui } from "@/data/ui";
+import type { Locale } from "@/lib/i18n";
 import type { ContactFormErrors, ContactFormValues, FieldName } from "@/types/contact";
 import { cn } from "@/lib/utils";
 import { validateContactForm } from "@/lib/validation/contact";
@@ -26,7 +28,8 @@ function FieldError({ id, message }: { id: string; message?: string }) {
   );
 }
 
-export default function ContactForm() {
+export default function ContactForm({ locale }: { locale: Locale }) {
+  const t = ui[locale].contact;
   const [values, setValues] = useState<ContactFormValues>(contactInitialValues);
   const [errors, setErrors] = useState<ContactFormErrors>({});
   const [submitted, setSubmitted] = useState<boolean>(false);
@@ -40,17 +43,17 @@ export default function ContactForm() {
 
   const handleSubmit = (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
-    const nextErrors = validateContactForm(values);
+    const nextErrors = validateContactForm(values, t.errors);
     if (Object.keys(nextErrors).length > 0) {
       setErrors(nextErrors);
       return;
     }
 
     const body = [
-      `Name: ${values.name}`,
-      `Email: ${values.email}`,
-      values.phone && `Phone: ${values.phone}`,
-      values.budget && `Budget: ${values.budget}`,
+      `${t.mailLabels.name}: ${values.name}`,
+      `${t.mailLabels.email}: ${values.email}`,
+      values.phone && `${t.mailLabels.phone}: ${values.phone}`,
+      values.budget && `${t.mailLabels.budget}: ${values.budget}`,
       "",
       values.message,
     ]
@@ -58,7 +61,7 @@ export default function ContactForm() {
       .join("\n");
 
     window.location.href = `mailto:${siteConfig.email}?subject=${encodeURIComponent(
-      `Project inquiry from ${values.name}`
+      t.mailSubject(values.name)
     )}&body=${encodeURIComponent(body)}`;
     setSubmitted(true);
   };
@@ -66,9 +69,9 @@ export default function ContactForm() {
   if (submitted) {
     return (
       <Card className="gap-0 border-0 p-8 text-center" role="status">
-        <h3 className="mb-2 text-xl font-bold text-forest">Thanks for reaching out!</h3>
+        <h3 className="mb-2 text-xl font-bold text-forest">{t.thanks}</h3>
         <p className="text-base text-forest">
-          Your email client should have opened. If not, email us directly at{" "}
+          {t.thanksText}{" "}
           <a href={`mailto:${siteConfig.email}`} className="font-semibold underline">
             {siteConfig.email}
           </a>
@@ -80,12 +83,12 @@ export default function ContactForm() {
 
   return (
     <form className="flex flex-col gap-7" noValidate onSubmit={handleSubmit}>
-      {contactFields.map((field) => (
+      {contactFields[locale].map((field) => (
         <div key={field.id}>
           <Label className={labelClass} htmlFor={field.id}>
             {field.label}
             {!field.required && (
-              <span className="pl-1 font-normal text-slate-green">(Optional)</span>
+              <span className="pl-1 font-normal text-slate-green">{t.optional}</span>
             )}
           </Label>
           <Input
@@ -108,13 +111,13 @@ export default function ContactForm() {
 
       <div>
         <Label className={labelClass} htmlFor="message">
-          Message
+          {t.message}
         </Label>
         <Textarea
           id="message"
           name="message"
           rows={4}
-          placeholder="Tell Us What You Want to Build"
+          placeholder={t.messagePlaceholder}
           value={values.message}
           maxLength={contactMaxLength.message}
           required
@@ -127,7 +130,7 @@ export default function ContactForm() {
       </div>
 
       <Button type="submit" variant="forest" className="mt-2 h-auto self-start px-8 py-2 text-base">
-        Send Message
+        {t.send}
       </Button>
     </form>
   );

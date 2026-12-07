@@ -5,7 +5,9 @@ import { BadgeCheck, ChevronLeft, ChevronRight } from "lucide-react";
 import { FaStar } from "react-icons/fa6";
 
 import { Button } from "@/components/ui/button";
-import { testimonials } from "@/data/testimonials";
+import { testimonials as allTestimonials } from "@/data/testimonials";
+import { ui } from "@/data/ui";
+import type { Locale } from "@/lib/i18n";
 import type { Testimonial } from "@/types/content";
 
 function Avatar() {
@@ -35,7 +37,7 @@ function usePerView(): number {
   return perView;
 }
 
-function ReviewCard({ review }: { review: Testimonial }) {
+function ReviewCard({ review, starsLabel }: { review: Testimonial; starsLabel: string }) {
   return (
     <div className="flex h-full flex-col items-center">
       <div className="relative mb-3">
@@ -46,11 +48,7 @@ function ReviewCard({ review }: { review: Testimonial }) {
       </div>
       <p className="text-lg font-bold tracking-wide text-ink-soft">{review.name}</p>
       <p className="mb-1 text-sm tracking-wide text-gray-600">{review.role}</p>
-      <div
-        className="mb-6 flex items-center gap-2"
-        role="img"
-        aria-label={`${review.rating} out of 5 stars`}
-      >
+      <div className="mb-6 flex items-center gap-2" role="img" aria-label={starsLabel}>
         <span className="flex gap-0.5">
           {Array.from({ length: 5 }, (_, star) => (
             <FaStar
@@ -83,7 +81,9 @@ function ReviewCard({ review }: { review: Testimonial }) {
 const navButtonClass =
   "size-12 rounded-full border bg-white text-black shadow-none enabled:border-black enabled:hover:bg-mint disabled:border-gray-300 disabled:text-gray-400 disabled:opacity-100 sm:size-14";
 
-export default function Testimonials() {
+export default function Testimonials({ locale }: { locale: Locale }) {
+  const t = ui[locale].testimonials;
+  const testimonials = allTestimonials[locale];
   const perView = usePerView();
   const maxIndex = Math.max(0, testimonials.length - perView);
   const [rawIndex, setIndex] = useState<number>(0);
@@ -93,14 +93,14 @@ export default function Testimonials() {
     <section className="mx-auto w-full max-w-6xl px-4 py-16 md:px-8">
       <div className="mb-12 flex w-full flex-col items-center md:flex-row md:items-baseline md:justify-between">
         <h2 className="my-4 text-center text-2xl text-forest uppercase sm:text-3xl md:mt-14 md:mb-0 md:text-left md:text-4xl lg:mt-24 lg:text-5xl">
-          What clients say
+          {t.title}
         </h2>
         <div className="flex flex-row gap-4">
           <Button
             variant="outline"
             onClick={() => setIndex(index - 1)}
             disabled={index === 0}
-            aria-label="Previous review"
+            aria-label={t.previous}
             className={navButtonClass}
           >
             <ChevronLeft aria-hidden="true" className="size-5" />
@@ -109,7 +109,7 @@ export default function Testimonials() {
             variant="outline"
             onClick={() => setIndex(index + 1)}
             disabled={index >= maxIndex}
-            aria-label="Next review"
+            aria-label={t.next}
             className={navButtonClass}
           >
             <ChevronRight aria-hidden="true" className="size-5" />
@@ -129,7 +129,7 @@ export default function Testimonials() {
               aria-hidden={i < index || i >= index + perView}
               className="shrink-0 grow-0 basis-full px-4 md:basis-1/2 lg:basis-1/3"
             >
-              <ReviewCard review={review} />
+              <ReviewCard review={review} starsLabel={t.stars(review.rating)} />
             </li>
           ))}
         </ul>

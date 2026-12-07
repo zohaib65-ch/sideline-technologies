@@ -29,3 +29,5 @@ deploy.yml
 /.next
 /out
 *.tsbuildinfo
+
+.next-check

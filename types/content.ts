@@ -1,5 +1,10 @@
 /** Shapes of the static site content stored in `data/`. */
 
+import type { Locale } from "@/lib/i18n";
+
+/** A value with one version per language. */
+export type Localized<T> = Record<Locale, T>;
+
 export interface Benefit {
   number: string;
   title: string;
@@ -57,7 +62,8 @@ export interface Vacancy {
   title: string;
   type: VacancyType;
   location: string;
-  date: string;
+  /** ISO date (YYYY-MM-DD); formatted per language when rendered. */
+  datePosted: string;
 }
 
 export interface StorySection {

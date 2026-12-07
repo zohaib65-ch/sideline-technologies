@@ -5,10 +5,16 @@ const nextConfig: NextConfig = {
   // production setup). Remove `output` to run on a Node/Vercel server and
   // re-enable on-demand image optimization.
   output: "export",
+  // Lets a check build run beside the dev server without sharing .next.
+  distDir: process.env.NEXT_DIST_DIR || ".next",
   outputFileTracingRoot: __dirname,
   trailingSlash: true,
   images: {
     unoptimized: true,
+  },
+  experimental: {
+    // Each language has its own root layout, so the 404 page needs its own <html>.
+    globalNotFound: true,
   },
 };
 

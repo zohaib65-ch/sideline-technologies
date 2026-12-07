@@ -2,13 +2,16 @@ import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 
+import { ui } from "@/data/ui";
+import { localeHref, pagePaths, type Locale } from "@/lib/i18n";
 import type { CaseStudy } from "@/types/content";
 
 interface CaseStudyCardProps {
+  locale: Locale;
   project: CaseStudy;
 }
 
-export default function CaseStudyCard({ project }: CaseStudyCardProps) {
+export default function CaseStudyCard({ locale, project }: CaseStudyCardProps) {
   const sideClasses =
     project.cardSide === "left" ? "left-[4%] md:left-[8%]" : "right-[4%] md:right-[8%]";
 
@@ -29,10 +32,10 @@ export default function CaseStudyCard({ project }: CaseStudyCardProps) {
             <h2 className="mb-1 text-sm text-evergreen uppercase md:text-lg">{project.title}</h2>
             <p className="mb-2 text-xs text-slate-green uppercase">{project.category}</p>
             <Link
-              href="/get-in-touch"
+              href={localeHref(locale, pagePaths.contact)}
               className="mt-2 flex items-center gap-1 text-xs font-semibold text-evergreen hover:underline md:text-sm"
             >
-              VIEW CASE STUDY
+              {ui[locale].work.viewCaseStudy}
               <ArrowRight aria-hidden="true" className="h-4 w-4" />
             </Link>
           </div>

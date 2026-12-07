@@ -1,14 +1,16 @@
 import { BenefitPoints } from "@/components/sections/BenefitList";
 import { benefits } from "@/data/benefits";
+import { ui } from "@/data/ui";
+import type { Locale } from "@/lib/i18n";
 
-export default function WhatYouGet() {
+export default function WhatYouGet({ locale }: { locale: Locale }) {
   return (
     <section className="mx-auto w-full max-w-6xl bg-mist px-4 py-12 md:px-8 md:py-16">
-      <h2 className="mt-8 mb-6 text-left text-3xl font-bold break-words text-forest uppercase sm:text-4xl md:mt-14 md:mb-8 md:text-5xl lg:mt-28 lg:text-[64px] lg:leading-[88px]">
-        What you get
+      <h2 className="my-8 text-left text-3xl font-medium break-words text-forest uppercase sm:text-4xl md:my-14 md:text-5xl lg:text-[64px] lg:leading-[88px]">
+        {ui[locale].home.whatYouGet}
       </h2>
-      <div className="mt-20 flex flex-col gap-16 sm:mt-24 md:mt-32 md:gap-20 lg:mt-40">
-        {benefits.map((benefit) => (
+      <div className="flex flex-col gap-16 md:gap-20">
+        {benefits[locale].map((benefit) => (
           <article
             key={benefit.number}
             className="grid grid-cols-1 items-center gap-5 md:grid-cols-2 md:gap-0"
