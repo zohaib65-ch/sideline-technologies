@@ -6,8 +6,8 @@ import { services } from "@/data/services";
 
 export default function ServiceGrid() {
   return (
-    <section className="mx-auto w-full max-w-6xl px-4 pb-16 pt-14 md:px-8 md:pt-20">
-      <h2 className="mb-2 text-left text-3xl font-extrabold uppercase leading-[1.05] text-evergreen md:text-5xl">
+    <section className="mx-auto w-full max-w-6xl px-4 pt-14 pb-16 md:px-8 md:pt-20">
+      <h2 className="mb-2 text-left text-3xl leading-[1.05] font-medium text-evergreen uppercase md:text-5xl">
         What we do
       </h2>
       <p className="mb-10 max-w-2xl text-base text-gray-600 md:text-lg">
@@ -20,7 +20,7 @@ export default function ServiceGrid() {
             className="gap-0 rounded-2xl border-[#e7e7e3] p-6 transition duration-300 hover:-translate-y-0.5 hover:shadow-xl md:p-7"
           >
             <Image src={service.icon} alt="" width={64} height={64} className="mb-5 block" />
-            <h3 className="mb-3 text-xl font-semibold leading-tight text-ink md:text-2xl">
+            <h3 className="mb-3 text-xl leading-tight font-semibold text-ink md:text-2xl">
               {service.title[0]}
               <br />
               {service.title[1]}
@@ -33,7 +33,7 @@ export default function ServiceGrid() {
                 <li key={tag}>
                   <Badge
                     variant="outline"
-                    className="border-[#e5e5e0] bg-[#fafaf8] px-3 py-1.5 font-normal leading-none text-[#555]"
+                    className="border-[#e5e5e0] bg-[#fafaf8] px-3 py-1.5 leading-none font-normal text-[#555]"
                   >
                     {tag}
                   </Badge>

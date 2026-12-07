@@ -4,7 +4,7 @@ import { cultureDifferentiators, cultureValues } from "@/data/careers";
 export default function CultureSection() {
   return (
     <section className="mb-20 md:mb-28">
-      <h2 className="mb-10 text-center text-2xl font-bold uppercase tracking-tight text-forest xs:text-3xl md:mb-12 md:text-4xl lg:text-[64px] lg:leading-[79px]">
+      <h2 className="mb-10 text-center text-2xl font-medium tracking-tight text-forest uppercase xs:text-3xl md:mb-12 md:text-4xl lg:text-[64px] lg:leading-[79px]">
         Our culture
       </h2>
       <div className="mx-auto mb-12 max-w-4xl text-center">
@@ -16,7 +16,7 @@ export default function CultureSection() {
             <ValueCard key={value.title} {...value} />
           ))}
         </div>
-        <h3 className="mb-6 text-xl font-bold uppercase text-forest md:text-2xl">
+        <h3 className="mb-6 text-xl font-bold text-forest uppercase md:text-2xl">
           Why we&apos;re different
         </h3>
         <div className="grid grid-cols-1 gap-6 md:grid-cols-2">

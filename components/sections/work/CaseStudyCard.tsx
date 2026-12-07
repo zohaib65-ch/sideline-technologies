@@ -10,9 +10,7 @@ interface CaseStudyCardProps {
 
 export default function CaseStudyCard({ project }: CaseStudyCardProps) {
   const sideClasses =
-    project.cardSide === "left"
-      ? "left-[4%] md:left-[8%]"
-      : "right-[4%] md:right-[8%]";
+    project.cardSide === "left" ? "left-[4%] md:left-[8%]" : "right-[4%] md:right-[8%]";
 
   return (
     <section className="mb-12 flex w-full flex-col items-center overflow-hidden rounded-2xl">
@@ -28,8 +26,8 @@ export default function CaseStudyCard({ project }: CaseStudyCardProps) {
           <div
             className={`absolute top-[60%] z-[3] flex h-[80px] w-[180px] flex-col justify-center rounded-2xl bg-white/90 px-2 py-2 shadow-lg md:top-[54%] md:h-[120px] md:w-[320px] md:px-6 md:py-4 ${sideClasses}`}
           >
-            <h2 className="mb-1 text-sm uppercase text-evergreen md:text-lg">{project.title}</h2>
-            <p className="mb-2 text-xs uppercase text-slate-green">{project.category}</p>
+            <h2 className="mb-1 text-sm text-evergreen uppercase md:text-lg">{project.title}</h2>
+            <p className="mb-2 text-xs text-slate-green uppercase">{project.category}</p>
             <Link
               href="/get-in-touch"
               className="mt-2 flex items-center gap-1 text-xs font-semibold text-evergreen hover:underline md:text-sm"

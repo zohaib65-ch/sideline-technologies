@@ -1,9 +1,10 @@
+import { env } from "@/lib/env";
 import type { NavLink, SiteConfig, SocialLink } from "@/types/site";
 
 export const siteConfig: SiteConfig = {
   name: "Sideline Technologies",
   shortName: "SIDELINE",
-  url: "https://sidelineagency.nl",
+  url: env.siteUrl,
   description:
     "We build software that works. Professional development services for companies that rely on quality software solutions.",
   email: "hello@sideline.nl",
@@ -16,9 +17,9 @@ export const siteConfig: SiteConfig = {
     linkedin: "https://www.linkedin.com/company/sideline-technologies/",
     instagram: "https://instagram.com",
     facebook: "https://facebook.com",
+    x: "#",
   },
-  legal:
-    "© 2025 SIDELINE TECHNOLOGIES ALL RIGHTS RESERVED – COMPANY NO. 10443169 VAT NO. 292233507",
+  legal: "SIDELINE TECHNOLOGIES ALL RIGHTS RESERVED – COMPANY NO. 10443169 VAT NO. 292233507",
 };
 
 export const navLinks: NavLink[] = [
@@ -29,16 +30,9 @@ export const navLinks: NavLink[] = [
   { label: "CAREERS", href: "/careers" },
 ];
 
-/** Social links shown in the full-screen menu overlay. */
-export const menuSocialLinks: SocialLink[] = [
-  { label: "LINKEDIN", href: siteConfig.social.linkedin },
-  { label: "INSTAGRAM", href: siteConfig.social.instagram },
-  { label: "FACEBOOK", href: siteConfig.social.facebook },
-];
-
 /** Social links shown as round brand icons in the footer. */
 export const footerSocialLinks: SocialLink[] = [
-  { label: "LinkedIn", href: siteConfig.social.linkedin },
-  { label: "X", href: "#" },
-  { label: "Facebook", href: siteConfig.social.facebook },
+  { id: "linkedin", label: "LinkedIn", href: siteConfig.social.linkedin },
+  { id: "x", label: "X", href: siteConfig.social.x },
+  { id: "facebook", label: "Facebook", href: siteConfig.social.facebook },
 ];

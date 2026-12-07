@@ -1,58 +1,110 @@
 # Sideline Technologies — Website
 
-Marketing website for Sideline Technologies, rebuilt from scratch with modern
-Next.js App Router architecture.
+Marketing website for Sideline Technologies, built with the Next.js App Router
+and exported as a fully static site.
 
 ## Stack
 
 - **Next.js 15** (App Router, static export)
-- **React 19** — Server Components by default, Client Components only where interactivity is needed
-- **Tailwind CSS 4** — design tokens defined in `styles/globals.css` via `@theme`
-- **JavaScript** (no TypeScript)
+- **React 19**: Server Components by default, Client Components only where interactivity is needed
+- **TypeScript** (strict mode)
+- **Tailwind CSS 4**: brand tokens defined in `styles/globals.css` via `@theme`
+- **Shadcn UI** (Radix primitives) themed to the brand, in `components/ui/`
+- **Lucide React** for icons
 - **Nohemi** self-hosted font via `next/font/local`
+- **ESLint**, **Prettier** (with Tailwind class sorting), **Husky** + **lint-staged**
 
 ## Getting started
 
+Requires Node.js 20+.
+
 ```bash
 npm install
-npm run dev      # local dev server at http://localhost:3000
-npm run build    # static export to ./out
+cp .env.example .env.local   # optional, see "Environment variables"
+npm run dev                  # http://localhost:3000
 ```
+
+## Scripts
+
+| Command                | What it does                               |
+| ---------------------- | ------------------------------------------ |
+| `npm run dev`          | Start the dev server                       |
+| `npm run build`        | Production build + static export to `out/` |
+| `npm run typecheck`    | TypeScript check (`tsc --noEmit`)          |
+| `npm run lint`         | ESLint                                     |
+| `npm run format`       | Format everything with Prettier            |
+| `npm run format:check` | Verify formatting (used in CI)             |
+| `npm run check`        | Typecheck + lint + format check in one go  |
+
+A pre-commit hook runs ESLint and Prettier on staged files. CI
+(`.github/workflows/ci.yml`) runs typecheck, lint, format check and build on
+every push to `main` and on every pull request.
+
+## Environment variables
+
+All optional; the site builds without any. See `.env.example`.
+
+| Variable               | Purpose                                                                                 |
+| ---------------------- | --------------------------------------------------------------------------------------- |
+| `NEXT_PUBLIC_SITE_URL` | Canonical origin for metadata, sitemap, robots. Defaults to `https://sidelineagency.nl` |
+| `NEXT_PUBLIC_GA_ID`    | Google Analytics 4 measurement ID. Analytics is off when unset                          |
+
+Access them through `lib/env.ts`, not `process.env` directly.
 
 ## Project structure
 
 ```
-app/                  Routes, layouts, metadata, sitemap, robots
-  fonts/              Self-hosted Nohemi woff2 files (next/font/local)
+app/                     Routes, root layout, metadata, sitemap, robots, error/404 pages
+  fonts/                 Self-hosted Nohemi woff2 files
 components/
-  layout/             Navbar, MenuOverlay, Footer (shared shell)
-  sections/           Page sections (FAQ, testimonials, stats, offices, contact form)
-  ui/                 Small reusable primitives (icons, CTA banner)
+  ui/                    Shadcn primitives (button, card, dialog, accordion, …) — brand variants live here
+  layout/                Navbar, MenuOverlay, Footer
+  sections/              Shared page sections (FAQ, testimonials, CTA banner, contact form, …)
+    home/ about/ careers/ services/ work/   Page-specific sections
+data/                    All site content (copy, projects, jobs, FAQs, site config, form fields)
+types/                   Shared TypeScript types for the content and config
 lib/
-  site-config.js      Company info, nav links, social URLs
-  content.js          All page copy/data (services, projects, FAQs, jobs, …)
+  env.ts                 Typed environment variables
+  utils.ts               `cn()` class-name helper
+  validation/contact.ts  Contact form validation rules
 public/
-  images/             Site imagery and service icons
-styles/
-  globals.css         Tailwind entry + brand design tokens
+  images/                Site imagery (WebP) and service icons (SVG)
+  og-image.png           Social preview image (1200×630)
+  _headers               Security/caching headers for Netlify / Cloudflare Pages
+styles/globals.css       Tailwind entry, brand tokens, Shadcn token mapping
 ```
 
 ## Conventions
 
-- **Content lives in `lib/content.js`** — edit copy there, not in components.
+- **Content lives in `data/`.** Edit copy there, not in components. Types for
+  each data shape are in `types/`.
+- **Pages only compose sections.** Put new UI in `components/sections/<page>/`
+  (or `components/sections/` if shared), not inline in `app/`.
+- **Use Shadcn components** from `components/ui/` for buttons, cards, inputs,
+  dialogs, etc. Prefer the brand variants (`brand`, `forest`, `brand-outline`,
+  `circle`) over one-off classes. Add new ones with
+  `npx shadcn@latest add <name>` and theme them to the brand.
+- **Icons come from `lucide-react`.** The only exceptions are the LinkedIn and
+  Facebook brand marks in the footer (Lucide no longer ships brand logos).
 - **Brand colors** are Tailwind tokens (`ink`, `forest`, `evergreen`, `abyss`,
-  `mist`, `sage`, …) defined in `styles/globals.css`. Use tokens, not hex values.
-- **Client Components** are marked with `"use client"` and kept small:
-  `Navbar`/`MenuOverlay` (menu state), `FaqSection` (accordion),
-  `Testimonials` (carousel), `ContactForm` (validation). Everything else renders
+  `mist`, `sage`, `slate-green`, …) defined in `styles/globals.css`. Use
+  tokens, not hex values.
+- **Images**: add WebP, sized for display (max ~2400px wide). Image
+  optimization is off because of the static export, so files are served as-is.
+- **Client Components** are marked `"use client"` and kept small (Navbar,
+  MenuOverlay, FaqSection, Testimonials, ContactForm). Everything else renders
   on the server.
-- **SEO**: every page exports `metadata` (title, description, canonical);
-  `app/sitemap.js` and `app/robots.js` generate `sitemap.xml` / `robots.txt`;
-  Organization JSON-LD is injected in the root layout.
+- **SEO**: every page exports `metadata`; `app/sitemap.ts` and `app/robots.ts`
+  generate `sitemap.xml` / `robots.txt`; Organization JSON-LD is in the root
+  layout.
 
 ## Deployment
 
-`next.config.mjs` sets `output: "export"`, so `npm run build` produces a fully
-static site in `out/` — deployable to any static host. To run on Vercel/Node
-with on-demand image optimization instead, remove `output` and
-`images.unoptimized` from the config.
+`next.config.ts` sets `output: "export"`, so `npm run build` produces a static
+site in `out/`, deployable to any static host.
+
+- **Security headers** are in `public/_headers`, which Netlify and Cloudflare
+  Pages apply automatically. On other hosts (Nginx, Apache, S3/CloudFront),
+  configure the same headers on the server or CDN.
+- To run on Vercel/Node with on-demand image optimization instead, remove
+  `output` and `images.unoptimized` from `next.config.ts`.

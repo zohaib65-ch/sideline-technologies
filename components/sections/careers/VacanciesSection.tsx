@@ -10,7 +10,7 @@ export default function VacanciesSection() {
   const mailto = `mailto:${siteConfig.email}`;
   return (
     <section id="current-vacancies" className="mb-20 rounded-2xl px-2 py-20 sm:px-6 lg:px-8">
-      <h2 className="mb-4 text-center text-4xl uppercase text-forest md:text-5xl">
+      <h2 className="mb-4 text-center text-4xl text-forest uppercase md:text-5xl">
         Current vacancies
       </h2>
       <p className="mb-12 text-center text-base text-forest md:text-lg">
@@ -25,12 +25,15 @@ export default function VacanciesSection() {
             <CardContent className="px-0">
               <div className="mb-2 flex items-center gap-2">
                 <h3 className="text-xl font-bold text-forest md:text-2xl">
-                  {job.title} <span className="text-base font-semibold text-teal-soft">.</span>
+                  {job.title}{" "}
+                  <span aria-hidden="true" className="text-base font-semibold text-teal-soft">
+                    .
+                  </span>
                 </h3>
                 <Badge
                   variant="ghost"
                   className={`px-0 text-sm font-semibold ${
-                    job.type === "On-Site" ? "text-teal-deep" : "text-teal-soft"
+                    job.type === "On-Site" ? "text-teal-deep" : "text-slate-green"
                   }`}
                 >
                   {job.type}

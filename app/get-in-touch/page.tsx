@@ -16,12 +16,12 @@ export default function GetInTouchPage() {
         <div className="mx-auto w-full max-w-6xl px-4 py-20 md:px-5 md:py-24">
           <div className="grid grid-cols-1 items-start gap-8 md:grid-cols-2 md:gap-16">
             <div className="flex flex-col items-start">
-              <h1 className="text-left text-4xl uppercase leading-tight text-forest md:text-5xl lg:text-6xl">
+              <h1 className="text-left text-4xl leading-tight text-forest uppercase md:text-5xl lg:text-6xl">
                 Let&apos;s talk
               </h1>
             </div>
             <div>
-              <h2 className="mb-8 text-lg uppercase leading-tight text-forest md:text-2xl">
+              <h2 className="mb-8 text-lg leading-tight text-forest uppercase md:text-2xl">
                 Tell us about your project. We&apos;ll tell you honestly if we can help.
               </h2>
               <ContactForm />

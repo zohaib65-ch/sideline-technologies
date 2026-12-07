@@ -13,10 +13,10 @@ export default function BenefitsDark() {
                 <div className="col-span-full my-6 w-full border-t border-[#2a3a39] md:my-8" />
               )}
               <article className="flex w-full flex-col gap-2 pb-10 md:gap-4 md:pb-0">
-                <h2 className="mb-1 break-words text-base uppercase leading-tight tracking-tight text-white sm:text-xl md:mb-2 md:text-3xl lg:text-4xl">
+                <h2 className="mb-1 text-base leading-tight tracking-tight break-words text-white uppercase sm:text-xl md:mb-2 md:text-3xl lg:text-4xl">
                   {benefit.title}
                 </h2>
-                <p className="mb-2 break-words text-sm leading-relaxed text-mint sm:text-base md:mb-4 md:text-lg">
+                <p className="mb-2 text-sm leading-relaxed break-words text-mint sm:text-base md:mb-4 md:text-lg">
                   {benefit.description}
                 </p>
                 <BenefitPoints points={benefit.points} tone="light" />

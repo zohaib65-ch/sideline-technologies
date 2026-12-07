@@ -14,7 +14,10 @@ export function BenefitPoints({ points, tone = "dark" }: BenefitPointsProps) {
       {points.map((point) => (
         <li
           key={point}
-          className={cn("flex h-9 items-center gap-3 text-sm font-medium leading-6 md:h-10", textColor)}
+          className={cn(
+            "flex h-9 items-center gap-3 text-sm leading-6 font-medium md:h-10",
+            textColor
+          )}
         >
           <span className="flex w-6 shrink-0 justify-center">
             <ArrowUpRight

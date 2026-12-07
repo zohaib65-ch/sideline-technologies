@@ -18,7 +18,9 @@ export interface SiteConfig {
     linkedin: string;
     instagram: string;
     facebook: string;
+    x: string;
   };
+  /** Legal line shown after the auto-generated "© <year>" in the footer. */
   legal: string;
 }
 
@@ -27,7 +29,11 @@ export interface NavLink {
   href: string;
 }
 
+export type SocialPlatform = "linkedin" | "instagram" | "facebook" | "x";
+
 export interface SocialLink {
+  /** Stable key used to pick the icon; independent of the display label. */
+  id: SocialPlatform;
   label: string;
   href: string;
 }

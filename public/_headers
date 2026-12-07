@@ -1,0 +1,14 @@
+# Security headers for static hosting (Netlify / Cloudflare Pages format).
+# Other hosts (Nginx, Apache, S3/CloudFront) ignore this file: configure the
+# same headers in the server or CDN instead.
+/*
+  Strict-Transport-Security: max-age=63072000; includeSubDomains; preload
+  X-Content-Type-Options: nosniff
+  X-Frame-Options: DENY
+  Referrer-Policy: strict-origin-when-cross-origin
+  Permissions-Policy: camera=(), microphone=(), geolocation=(), interest-cohort=()
+  Cross-Origin-Opener-Policy: same-origin
+
+# Hashed build assets never change, so cache them for a year.
+/_next/static/*
+  Cache-Control: public, max-age=31536000, immutable

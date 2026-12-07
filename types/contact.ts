@@ -17,4 +17,6 @@ export interface FieldConfig {
   type: "text" | "email" | "tel";
   placeholder: string;
   required: boolean;
+  maxLength: number;
+  autoComplete: string;
 }

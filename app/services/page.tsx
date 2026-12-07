@@ -9,7 +9,7 @@ import ServicesHero from "@/components/sections/services/ServicesHero";
 export const metadata: Metadata = {
   title: "Services",
   description:
-    "UI/UX design, app development, web development, AI, digital marketing and SEO. We build software that works — not \"almost ready,\" just: ready.",
+    'UI/UX design, app development, web development, AI, digital marketing and SEO. We build software that works — not "almost ready," just: ready.',
   alternates: { canonical: "/services" },
 };
 

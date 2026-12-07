@@ -27,6 +27,11 @@ export const vacancies: Vacancy[] = [
   { title: "Head of Marketing", type: "Remote", location: "Amsterdam", date: "01 Feb, 2025" },
   { title: "Product Owner", type: "On-Site", location: "Amsterdam", date: "01 Feb, 2025" },
   { title: "Senior NodeJS Developer", type: "Remote", location: "Amsterdam", date: "01 Feb, 2025" },
-  { title: "Technical Product Manager", type: "Remote", location: "Pakistan", date: "01 Feb, 2025" },
+  {
+    title: "Technical Product Manager",
+    type: "Remote",
+    location: "Pakistan",
+    date: "01 Feb, 2025",
+  },
   { title: "QA Lead", type: "Remote", location: "Pakistan", date: "01 Feb, 2025" },
 ];

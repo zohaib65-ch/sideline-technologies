@@ -1,10 +1,12 @@
 import type { Metadata } from "next";
 import type React from "react";
+import { GoogleAnalytics } from "@next/third-parties/google";
 import localFont from "next/font/local";
 
 import Navbar from "@/components/layout/Navbar";
 import Footer from "@/components/layout/Footer";
 import { siteConfig } from "@/data/site";
+import { env } from "@/lib/env";
 
 import "@/styles/globals.css";
 
@@ -20,6 +22,14 @@ const nohemi = localFont({
   display: "swap",
 });
 
+// Static social preview image (public/og-image.png, 1200x630).
+const ogImage = {
+  url: "/og-image.png",
+  width: 1200,
+  height: 630,
+  alt: `${siteConfig.name}: software that's actually used`,
+};
+
 export const metadata: Metadata = {
   metadataBase: new URL(siteConfig.url),
   title: {
@@ -27,17 +37,26 @@ export const metadata: Metadata = {
     template: `%s | ${siteConfig.name}`,
   },
   description: siteConfig.description,
+  // White logo for dark browser themes, logo on a dark tile for light themes.
+  icons: {
+    icon: [
+      { url: "/favicon-light.png", type: "image/png", media: "(prefers-color-scheme: light)" },
+      { url: "/favicon-dark.png", type: "image/png", media: "(prefers-color-scheme: dark)" },
+    ],
+  },
   openGraph: {
     type: "website",
     siteName: siteConfig.name,
     title: siteConfig.name,
     description: siteConfig.description,
     url: siteConfig.url,
+    images: [ogImage],
   },
   twitter: {
     card: "summary_large_image",
     title: siteConfig.name,
     description: siteConfig.description,
+    images: [ogImage.url],
   },
 };
 
@@ -58,8 +77,8 @@ const organizationSchema = {
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en" className={nohemi.variable}>
-      <body className="font-sans antialiased">
+    <html lang="en" className={nohemi.variable} suppressHydrationWarning>
+      <body className="font-sans antialiased" suppressHydrationWarning>
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(organizationSchema) }}
@@ -68,6 +87,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
         <div className="pt-12 md:pt-16">{children}</div>
         <Footer />
       </body>
+      {env.gaId && <GoogleAnalytics gaId={env.gaId} />}
     </html>
   );
 }

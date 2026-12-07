@@ -6,11 +6,11 @@ import { Card } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
-import { contactFields, contactInitialValues } from "@/data/contact";
+import { contactFields, contactInitialValues, contactMaxLength } from "@/data/contact";
 import { siteConfig } from "@/data/site";
 import type { ContactFormErrors, ContactFormValues, FieldName } from "@/types/contact";
 import { cn } from "@/lib/utils";
-
+import { validateContactForm } from "@/lib/validation/contact";
 
 // Brand overrides for the Shadcn Input/Textarea defaults.
 const fieldClass =
@@ -38,21 +38,9 @@ export default function ContactForm() {
     setErrors((prev) => ({ ...prev, [name]: "" }));
   };
 
-  const validate = (): ContactFormErrors => {
-    const nextErrors: ContactFormErrors = {};
-    if (!values.name.trim()) nextErrors.name = "Please enter your name.";
-    if (!values.email.trim()) {
-      nextErrors.email = "Please enter your email address.";
-    } else if (!/^\S+@\S+\.\S+$/.test(values.email)) {
-      nextErrors.email = "Please enter a valid email address.";
-    }
-    if (!values.message.trim()) nextErrors.message = "Please tell us about your project.";
-    return nextErrors;
-  };
-
   const handleSubmit = (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
-    const nextErrors = validate();
+    const nextErrors = validateContactForm(values);
     if (Object.keys(nextErrors).length > 0) {
       setErrors(nextErrors);
       return;
@@ -97,7 +85,7 @@ export default function ContactForm() {
           <Label className={labelClass} htmlFor={field.id}>
             {field.label}
             {!field.required && (
-              <span className="font-normal pl-1 text-slate-green">(Optional)</span>
+              <span className="pl-1 font-normal text-slate-green">(Optional)</span>
             )}
           </Label>
           <Input
@@ -106,6 +94,9 @@ export default function ContactForm() {
             name={field.id}
             placeholder={field.placeholder}
             value={values[field.id]}
+            maxLength={field.maxLength}
+            autoComplete={field.autoComplete}
+            required={field.required}
             onChange={handleChange}
             aria-invalid={Boolean(errors[field.id])}
             aria-describedby={errors[field.id] ? `${field.id}-error` : undefined}
@@ -125,6 +116,8 @@ export default function ContactForm() {
           rows={4}
           placeholder="Tell Us What You Want to Build"
           value={values.message}
+          maxLength={contactMaxLength.message}
+          required
           onChange={handleChange}
           aria-invalid={Boolean(errors.message)}
           aria-describedby={errors.message ? "message-error" : undefined}

@@ -18,8 +18,8 @@ export const metadata: Metadata = {
 export default function AboutPage() {
   return (
     <main className="flex min-h-screen w-full flex-col bg-mist">
-      <section className="mx-auto flex max-w-6xl flex-col items-center px-4 pb-12 pt-20 md:px-8 md:pt-28">
-        <h1 className="mb-8 max-w-full break-words text-center text-4xl font-extrabold uppercase leading-[1.05] tracking-tight text-evergreen sm:text-5xl md:text-7xl lg:text-[130px]">
+      <section className="mx-auto flex max-w-6xl flex-col items-center px-4 pt-20 pb-12 md:px-8 md:pt-28">
+        <h1 className="mb-8 max-w-full text-center text-4xl leading-[1.05] font-medium tracking-tight break-words text-evergreen uppercase sm:text-5xl md:text-7xl lg:text-[130px]">
           {siteConfig.shortName}
         </h1>
         <p className="mx-auto max-w-2xl text-center text-base font-normal text-evergreen md:text-xl">
@@ -29,7 +29,7 @@ export default function AboutPage() {
 
       <section className="mx-auto mb-16 flex w-full max-w-6xl justify-center px-4 md:px-8">
         <Image
-          src="/images/about-us/about-us-1.jpg"
+          src="/images/about-us/about-us-1.webp"
           alt="Tennis court, shoes, phone, and card"
           width={1200}
           height={783}
@@ -40,7 +40,7 @@ export default function AboutPage() {
 
       <section className="w-full bg-mist py-16 md:py-20">
         <div className="mx-auto max-w-6xl px-4 md:px-8">
-          <h2 className="mb-12 text-center text-2xl uppercase text-evergreen md:text-4xl">
+          <h2 className="mb-12 text-center text-2xl text-evergreen uppercase md:text-4xl">
             Our numbers
           </h2>
           <StatsGrid stats={companyStats} />

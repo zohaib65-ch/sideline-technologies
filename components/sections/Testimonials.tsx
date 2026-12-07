@@ -29,7 +29,7 @@ export default function Testimonials() {
   return (
     <section className="mx-auto w-full max-w-6xl px-4 py-16 md:px-8">
       <div className="mb-12 flex w-full flex-col items-center md:flex-row md:items-baseline md:justify-between">
-        <h2 className="mb-4 mt-8 text-center text-2xl uppercase text-forest sm:text-3xl md:mb-0 md:mt-14 md:text-left md:text-4xl lg:mt-24 lg:text-5xl">
+        <h2 className="mt-8 mb-4 text-center text-2xl text-forest uppercase sm:text-3xl md:mt-14 md:mb-0 md:text-left md:text-4xl lg:mt-24 lg:text-5xl">
           What clients say
         </h2>
         <div className="flex flex-row gap-4">
@@ -58,16 +58,24 @@ export default function Testimonials() {
         <div className="mb-4 flex flex-col items-center">
           <div className="relative mb-2 flex items-center justify-center">
             <Avatar name={review.name} />
-            <span className="absolute bottom-1 right-1 rounded-full border border-gray-200 bg-white p-1">
+            <span className="absolute right-1 bottom-1 rounded-full border border-gray-200 bg-white p-1">
               <BadgeCheck aria-hidden="true" className="size-4 fill-[#2563eb] text-white" />
             </span>
           </div>
           <div className="text-center">
             <p className="text-base font-bold text-[#1a2b29] sm:text-lg">{review.name}</p>
-            <p className="mb-1 text-xs text-gray-500">{review.role}</p>
-            <div className="mb-2 flex flex-row justify-center" aria-label={`${review.rating} out of 5 stars`}>
+            <p className="mb-1 text-xs text-gray-600">{review.role}</p>
+            <div
+              className="mb-2 flex flex-row justify-center"
+              role="img"
+              aria-label={`${review.rating} out of 5 stars`}
+            >
               {Array.from({ length: review.rating }, (_, star) => (
-                <Star key={star} aria-hidden="true" className="h-4 w-4 fill-current text-yellow-400 sm:h-5 sm:w-5" />
+                <Star
+                  key={star}
+                  aria-hidden="true"
+                  className="h-4 w-4 fill-current text-yellow-400 sm:h-5 sm:w-5"
+                />
               ))}
             </div>
           </div>
@@ -79,7 +87,7 @@ export default function Testimonials() {
           </p>
           <footer className="mt-auto w-full pt-4 text-center">
             <p className="text-sm font-semibold text-[#1a2b29]">{review.name}</p>
-            <p className="text-xs text-gray-500">{review.role}</p>
+            <p className="text-xs text-gray-600">{review.role}</p>
           </footer>
         </blockquote>
       </div>

@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import Image from "next/image";
 
 import CtaBanner from "@/components/sections/CtaBanner";
 import FeaturedWork from "@/components/sections/home/FeaturedWork";
@@ -16,14 +15,7 @@ export const metadata: Metadata = {
 
 export default function HomePage() {
   return (
-    <main className="relative min-h-screen w-full overflow-x-hidden">
-      <Image
-        src="/images/background.png"
-        alt=""
-        fill
-        className="pointer-events-none select-none object-cover object-center opacity-15"
-        aria-hidden="true"
-      />
+    <main className="relative min-h-screen w-full overflow-x-clip">
       <div className="relative z-10 bg-mist">
         <Hero />
         <WhatYouGet />

@@ -9,11 +9,13 @@ interface StoryRowProps {
 
 function StoryRow({ title, children }: StoryRowProps) {
   return (
-    <div className="flex flex-col gap-8 md:flex-row md:items-start md:gap-10">
-      <div className="w-full md:w-1/2">
-        <h3 className="text-left text-3xl uppercase leading-tight text-white md:text-4xl">{title}</h3>
+    <div className="flex flex-col gap-8 md:gap-10 lg:flex-row lg:items-start">
+      <div className="w-full lg:w-1/2">
+        <h3 className="text-left text-3xl leading-tight text-white uppercase lg:text-4xl">
+          {title}
+        </h3>
       </div>
-      <div className="w-full md:w-1/2">{children}</div>
+      <div className="w-full lg:w-1/2">{children}</div>
     </div>
   );
 }
@@ -27,7 +29,10 @@ export default function StorySection() {
             {index > 0 && <div className="my-10 border-t border-white/20" />}
             <StoryRow title={section.title}>
               {section.paragraphs.map((paragraph) => (
-                <p key={paragraph} className="max-w-prose text-justify text-base leading-relaxed text-white/90 md:text-lg">
+                <p
+                  key={paragraph}
+                  className="max-w-prose text-justify text-base leading-relaxed text-white/90 md:text-lg"
+                >
                   {paragraph}
                 </p>
               ))}
@@ -45,7 +50,7 @@ export default function StorySection() {
           <dl className="flex flex-col gap-4">
             {workPrinciples.map((principle) => (
               <div key={principle.title}>
-                <dt className="mb-1 font-bold uppercase text-white">{principle.title}</dt>
+                <dt className="mb-1 font-bold text-white uppercase">{principle.title}</dt>
                 <dd className="max-w-prose text-base leading-relaxed text-white/90 md:text-lg">
                   {principle.description}
                 </dd>

@@ -9,7 +9,6 @@ node_modules
 .env.dev
 .env.stg
 .env.prod
-package-lock.json
 
 # Log files
 npm-debug.log*

@@ -10,7 +10,7 @@
   --color-mist: #efefed;
   --color-sage: #71b3b1;
   --color-seafoam: #b7d3cf;
-  --color-slate-green: #5b7573;
+  --color-slate-green: #536d6b; /* darkened from #5b7573 for WCAG AA contrast */
   --color-teal-soft: #7bb7b7;
   --color-teal-deep: #1a7b7b;
   --color-mint: #e9eeec;
@@ -38,7 +38,7 @@
   --secondary: #e9eeec;
   --secondary-foreground: #13322b;
   --muted: #e9eeec;
-  --muted-foreground: #5b7573;
+  --muted-foreground: #536d6b;
   --accent: #e9eeec;
   --accent-foreground: #13322b;
   --destructive: #dc2626;
