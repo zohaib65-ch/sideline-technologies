@@ -51,9 +51,7 @@ export default function AboutPage() {
 
       <OfficeList title="Our offices" />
 
-      <div className="mx-auto w-full max-w-6xl px-4 md:px-8">
-        <FaqSection />
-      </div>
+      <FaqSection />
     </main>
   );
 }

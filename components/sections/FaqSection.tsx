@@ -11,7 +11,7 @@ import { faqs } from "@/data/faqs";
 export default function FaqSection() {
   return (
     <section className="w-full py-16 md:py-20">
-      <div className="mx-auto max-w-6xl px-4 md:px-8">
+      <div className="mx-auto w-full max-w-6xl px-4 md:px-8">
         <h2 className="my-10 text-left text-3xl font-medium text-evergreen md:text-5xl lg:text-6xl">
           FAQS
         </h2>

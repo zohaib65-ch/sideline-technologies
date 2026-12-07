@@ -19,9 +19,7 @@ export default function ServicesPage() {
       <ServicesHero />
       <ServiceGrid />
       <BenefitsDark />
-      <div className="mx-auto w-full max-w-6xl px-4 md:px-8">
-        <FaqSection />
-      </div>
+      <FaqSection />
       <CtaBanner eyebrow="Let's get started" />
     </main>
   );

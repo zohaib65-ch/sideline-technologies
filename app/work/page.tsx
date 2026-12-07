@@ -14,8 +14,8 @@ export const metadata: Metadata = {
 export default function WorkPage() {
   return (
     <main className="flex min-h-screen w-full flex-col bg-mist">
-      <div className="mx-auto w-full max-w-6xl flex-1 px-4 md:px-8">
-        <section className="pt-16 pb-8 md:pt-24">
+      <div className="w-full flex-1">
+        <section className="mx-auto w-full max-w-6xl px-4 pt-16 pb-8 md:px-8 md:pt-24">
           <h1 className="mb-6 max-w-full text-left text-3xl leading-[1.05] font-medium tracking-tight break-words text-evergreen uppercase sm:text-5xl md:text-7xl lg:text-[140px]">
             Our projects
           </h1>

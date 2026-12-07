@@ -50,7 +50,7 @@ export default function StorySection() {
           <dl className="flex flex-col gap-4">
             {workPrinciples.map((principle) => (
               <div key={principle.title}>
-                <dt className="mb-1 font-bold text-white uppercase">{principle.title}</dt>
+                <dt className="mb-1 font-medium text-white uppercase">{principle.title}</dt>
                 <dd className="max-w-prose text-base leading-relaxed text-white/90 md:text-lg">
                   {principle.description}
                 </dd>

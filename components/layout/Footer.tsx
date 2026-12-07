@@ -19,12 +19,12 @@ export default function Footer() {
   return (
     <footer className="flex w-full flex-col items-center bg-mist px-4 pt-12 pb-6 text-center tracking-brand">
       <div className="mx-auto flex w-full max-w-4xl flex-col items-center">
-        <p className="mt-16 mb-3 text-4xl font-medium tracking-tight text-forest uppercase md:text-5xl">
+        <p className="my-6 text-4xl font-medium tracking-tight text-forest uppercase md:text-5xl">
           {siteConfig.shortName}
         </p>
 
         <nav
-          className="mb-6 flex flex-wrap justify-center gap-x-12 gap-y-3 md:gap-x-16"
+          className="my-6 flex flex-wrap justify-center gap-x-12 gap-y-3 md:gap-x-16"
           aria-label="Footer"
         >
           {navLinks.map((link) => (
