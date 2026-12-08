@@ -9,13 +9,21 @@ import {
 import { faqs } from "@/data/faqs";
 import { ui } from "@/data/ui";
 import type { Locale } from "@/lib/i18n";
+import type { Faq } from "@/types/content";
 
-export default function FaqSection({ locale }: { locale: Locale }) {
+interface FaqSectionProps {
+  locale: Locale;
+  /** Page-specific questions; defaults to the general FAQs. */
+  items?: Faq[];
+  title?: string;
+}
+
+export default function FaqSection({ locale, items, title }: FaqSectionProps) {
   return (
     <section className="w-full py-16 md:py-20">
       <div className="mx-auto w-full max-w-6xl px-4 md:px-8">
         <h2 className="my-10 text-left text-3xl font-medium text-evergreen md:text-5xl lg:text-6xl">
-          {ui[locale].faq.title}
+          {title ?? ui[locale].faq.title}
         </h2>
         <Accordion
           type="single"
@@ -23,7 +31,7 @@ export default function FaqSection({ locale }: { locale: Locale }) {
           defaultValue="faq-0"
           className="overflow-hidden rounded-xl bg-white/90 shadow-md"
         >
-          {faqs[locale].map((faq, index) => (
+          {(items ?? faqs[locale]).map((faq, index) => (
             <AccordionItem
               key={faq.question}
               value={`faq-${index}`}

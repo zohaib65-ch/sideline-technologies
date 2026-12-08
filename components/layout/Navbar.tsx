@@ -54,7 +54,7 @@ export default function Navbar({ locale }: { locale: Locale }) {
     <header
       className={cn(
         "fixed inset-x-0 top-0 z-40 transition-colors duration-300",
-        scrolled || menuOpen ? "bg-mist shadow-sm" : "bg-transparent"
+        scrolled || menuOpen ? "bg-gray-200 shadow-sm" : "bg-transparent"
       )}
     >
       <div className="mx-auto flex h-12 max-w-6xl items-center gap-8 px-4 md:h-16 md:px-8">
@@ -117,7 +117,7 @@ export default function Navbar({ locale }: { locale: Locale }) {
         id="mobile-menu"
         aria-label={t.mobile}
         hidden={!menuOpen}
-        className="border-t border-black/5 bg-mist px-4 pt-2 pb-6 shadow-sm md:px-8 lg:hidden"
+        className="border-t border-black/5 bg-gray-200 px-4 pt-2 pb-6 shadow-sm md:px-8 lg:hidden"
       >
         <ul className="mx-auto flex max-w-6xl flex-col">
           {pageLinks.map((link) => {

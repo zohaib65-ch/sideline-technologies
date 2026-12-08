@@ -20,6 +20,15 @@ export const pagePaths = {
   about: "/about/",
   careers: "/careers/",
   contact: "/get-in-touch/",
+  codeguard: "/codeguard/",
+  scan: "/scan/",
+  serviceBuild: "/services/build/",
+  serviceReplace: "/services/replace-and-extend/",
+  serviceTeam: "/services/dedicated-team/",
+  caseFroy: "/work/froy/",
+  caseEcostyle: "/work/ecostyle/",
+  caseHockeyfood: "/work/hockeyfood/",
+  caseLisa: "/work/lisa/",
 } as const;
 export type PageKey = keyof typeof pagePaths;
 

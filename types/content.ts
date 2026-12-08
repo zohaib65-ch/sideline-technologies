@@ -70,3 +70,175 @@ export interface StorySection {
   title: string;
   paragraphs: string[];
 }
+
+/* ---- Detail pages (CodeGuard, scan, service and case pages) ---- */
+
+/** A list point with an optional bold lead-in ("Fixed price. Per release..."). */
+export interface Point {
+  title?: string;
+  text: string;
+}
+
+/** A numbered step or card; `meta` is a small label such as "2 WORKING DAYS". */
+export interface NumberedItem {
+  title: string;
+  text: string;
+  meta?: string;
+}
+
+/** Projects that can appear as teaser cards. Only some have their own page. */
+export type TeaserKey = "froy" | "ecostyle" | "hockeyfood" | "lisa" | "tennisfood" | "vandaglas";
+
+export interface ProjectTeaser {
+  title: string;
+  category: string;
+  description: string;
+  /** Locale-less path of the case page, when it exists. */
+  href?: string;
+}
+
+export type ServiceDetailKey = "build" | "replace" | "team";
+
+export interface ServiceDetail {
+  eyebrow: string;
+  title: string;
+  lead: string;
+  introTitle: string;
+  introText: string;
+  /** Numbered phases shown right under the intro. */
+  phases?: NumberedItem[];
+  points?: { title?: string; items: Point[] };
+  steps?: { title: string; items: NumberedItem[]; note?: string };
+  projectsTitle: string;
+  projects: TeaserKey[];
+  talkText?: string;
+}
+
+export type CaseKey = "froy" | "ecostyle" | "hockeyfood" | "lisa";
+
+export interface CaseDetail {
+  title: string;
+  category: string;
+  service: { label: string; href: string };
+  lead: string;
+  ask: string;
+  did: Point[];
+  result: string;
+  quote: string;
+  more: TeaserKey[];
+}
+
+export interface TableData {
+  head: string[];
+  rows: string[][];
+}
+
+export interface ScanContent {
+  title: string;
+  lead: string;
+  points: string[];
+  form: {
+    name: string;
+    email: string;
+    emailHint: string;
+    url: string;
+    reason: string;
+    reasons: string[];
+    consent: string;
+    submit: string;
+    /** Subject of the e-mail the form opens; gets the application address appended. */
+    mailSubject: string;
+    thanks: string;
+    /** Validation messages shown under the fields. */
+    errors: { name: string; email: string; url: string; consent: string };
+  };
+  compareTitle: string;
+  freeScan: TitledItem;
+  assess: TitledItem;
+  codeguardLink: string;
+  data: TitledItem;
+}
+
+export interface LabeledText {
+  label: string;
+  text: string;
+}
+
+export interface CodeGuardContent {
+  hero: {
+    title: string;
+    lead: string;
+    primary: string;
+    secondary: string;
+    note: string;
+    altPrompt: string;
+    altLink: string;
+  };
+  /** In-page navigation; `id` matches a section id on the page. */
+  sectionNav: { label: string; id: string }[];
+  scanNavLabel: string;
+  moments: { title: string; items: NumberedItem[]; footer: string; footerLink: string };
+  read: {
+    eyebrow: string;
+    title: string;
+    text: string;
+    examples: { code: string; title: string; text: string }[];
+    disclaimer: string;
+  };
+  process: {
+    title: string;
+    text: string;
+    steps: NumberedItem[];
+    nothingNote: string;
+    teamCost: LabeledText;
+  };
+  proof: {
+    title: string;
+    points: Point[];
+    scorecard: { label: string; rows: { label: string; verdict: string }[]; findings: string[] };
+    realFinding: LabeledText;
+  };
+  modules: {
+    title: string;
+    items: (NumberedItem & { deliverable: string })[];
+    why: LabeledText;
+    combined: LabeledText;
+    comboTitle: string;
+    combos: TableData;
+    runNote: string;
+    devNote: string;
+  };
+  routes: {
+    title: string;
+    text: string;
+    followsLabel: string;
+    doneLabel: string;
+    items: { title: string; text: string; follows: string; done: string }[];
+    architecture: { eyebrow: string; title: string; text: string; why: LabeledText; note: string };
+  };
+  tools: { title: string; text: string; table: TableData; note: Point };
+  agreements: {
+    title: string;
+    text: string;
+    groups: { title: string; items: string[] }[];
+    incidents: { title: string; table: TableData; note: string };
+    verifiable: TitledItem;
+  };
+  pricing: {
+    title: string;
+    text: string;
+    offerLabel: string;
+    offerTitle: string;
+    offerItems: string[];
+    guarantee: LabeledText;
+    prices: LabeledText[];
+    bands: TitledItem[];
+    bandsExtra: LabeledText;
+    bandsNote: string;
+  };
+  faqTitle: string;
+  faqs: Faq[];
+  scanBlock: { eyebrow: string; title: string; text: string; button: string };
+  talkText: string;
+  capacityNote: string;
+}

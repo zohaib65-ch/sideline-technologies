@@ -1,3 +1,4 @@
+import type { PageKey } from "@/lib/i18n";
 import type { Localized } from "@/types/content";
 
 /**
@@ -95,6 +96,25 @@ const en = {
       messageShort: (min: number) => `Please tell us a bit more (at least ${min} characters).`,
       tooLong: (max: number) => `Please keep this under ${max} characters.`,
     },
+  },
+  detail: {
+    talkTitle: "Rather talk right away?",
+    talkText:
+      "Book a 20-minute call with Paul. Afterwards you know where to start and when we can begin.",
+    talkButton: "Pick a time in the calendar",
+    calendarTodo: "[TODO: content from client] Link to the calendar",
+    orCall: "Or call",
+    phone: "+31 70 204 2140",
+    phoneHref: "tel:+31702042140",
+    bookCall: "Book a call",
+    clientsLabel: "We built or checked software for",
+    onThisPage: "On this page",
+    ask: "The ask",
+    did: "What we did",
+    result: "Result",
+    moreWork: "More work",
+    more: "More",
+    imageTodo: "[TODO: image from client]",
   },
   error: {
     badge: "Oops",
@@ -200,6 +220,25 @@ const nl: UiStrings = {
       tooLong: (max: number) => `Houd dit korter dan ${max} tekens.`,
     },
   },
+  detail: {
+    talkTitle: "Liever meteen praten?",
+    talkText:
+      "Plan een gesprek van twintig minuten met Paul. Daarna weet je waar je begint en wanneer we kunnen starten.",
+    talkButton: "Kies een moment in de agenda",
+    calendarTodo: "[TODO: content from client] Koppeling naar de agenda",
+    orCall: "Of bel",
+    phone: "070 204 2140",
+    phoneHref: "tel:+31702042140",
+    bookCall: "Plan een gesprek",
+    clientsLabel: "Wij bouwden of controleerden software voor",
+    onThisPage: "Op deze pagina",
+    ask: "De vraag",
+    did: "Wat we deden",
+    result: "Resultaat",
+    moreWork: "Meer werk",
+    more: "Meer",
+    imageTodo: "[TODO: content from client] Afbeelding",
+  },
   error: {
     badge: "Oeps",
     title: "Er ging iets mis",
@@ -212,12 +251,7 @@ const nl: UiStrings = {
 export const ui: Localized<UiStrings> = { nl, en };
 
 /** Page titles and descriptions for metadata, per language. */
-export const pageSeo: Localized<
-  Record<
-    "home" | "work" | "services" | "about" | "careers" | "contact",
-    { title: string; description: string }
-  >
-> = {
+export const pageSeo: Localized<Record<PageKey, { title: string; description: string }>> = {
   nl: {
     home: {
       title: "Softwareontwikkeling die werkt | Sideline Technologies",
@@ -248,6 +282,49 @@ export const pageSeo: Localized<
       title: "Neem contact op",
       description:
         "Vertel ons over je project. We zeggen je eerlijk of we kunnen helpen. Gratis gesprek van 30 minuten, geheel vrijblijvend.",
+    },
+    codeguard: {
+      title: "CodeGuard",
+      description:
+        "Wij meten je software van binnen en van buiten, lossen op wat er mis is en bewaken het daarna. Met een rapport dat je kunt doorsturen. Vaste prijs, vooraf bekend.",
+    },
+    scan: {
+      title: "Gratis externe scan",
+      description:
+        "Zie wat een hacker ziet. Binnen twee werkdagen krijg je de uitkomst in gewone taal, zonder dat je ons toegang tot je code geeft.",
+    },
+    serviceBuild: {
+      title: "Nieuwe software bouwen",
+      description:
+        "Van idee naar app in de store. Een app of webapp voor een vaste prijs, opgeleverd in releases. Met AI gebouwd, door engineers gecontroleerd.",
+    },
+    serviceReplace: {
+      title: "Vervangen en uitbreiden",
+      description:
+        "Eerst begrijpen wat je systeem doet, dan vernieuwen, dan uitbouwen. Zonder dat je gebruikers er last van hebben.",
+    },
+    serviceTeam: {
+      title: "Een vast team erbij",
+      description:
+        "Ontwikkelaars die bij jouw team aansluiten en blijven. Met dezelfde afspraken over code en controle die voor al ons werk gelden.",
+    },
+    caseFroy: {
+      title: "Case: Froy",
+      description:
+        "Bezoekers en locals ontmoeten elkaar bij het eerste rondje. Van eerste versie naar betaalde passes in drie releases.",
+    },
+    caseEcostyle: {
+      title: "Case: ECOstyle",
+      description: "De Happy Veggie Moestuinplanner: AI maakt een moestuinplan voor jouw tuin.",
+    },
+    caseHockeyfood: {
+      title: "Case: HockeyFood",
+      description:
+        "Het kennisplatform voor 160+ hockeyclubs, overgezet naar een nieuwe app en uitgebouwd.",
+    },
+    caseLisa: {
+      title: "Case: LISA",
+      description: "Ons team bouwt mee aan de trainingsmanager en de hockeyapp.",
     },
   },
   en: {
@@ -280,6 +357,49 @@ export const pageSeo: Localized<
       title: "Get In Touch",
       description:
         "Tell us about your project. We'll tell you honestly if we can help. Free 30-minute conversation, no obligations.",
+    },
+    codeguard: {
+      title: "CodeGuard",
+      description:
+        "We assess your software from the inside and the outside, fix what is wrong and keep watching it. With a report you can forward. Fixed price, agreed up front.",
+    },
+    scan: {
+      title: "Free external scan",
+      description:
+        "See what a hacker sees. Within two working days you get the outcome in plain language, without giving us access to your code.",
+    },
+    serviceBuild: {
+      title: "Build new software",
+      description:
+        "From idea to app in the store. An app or web app for a fixed price, delivered in releases. Built with AI, checked by engineers.",
+    },
+    serviceReplace: {
+      title: "Replace and extend",
+      description:
+        "First understand what your system does, then renew it, then extend it. Without your users noticing.",
+    },
+    serviceTeam: {
+      title: "A dedicated team",
+      description:
+        "Developers who join your team and stay. With the same agreements on code and review that apply to all our work.",
+    },
+    caseFroy: {
+      title: "Case: Froy",
+      description:
+        "Visitors and locals meet over the first round. From first version to paid passes in three releases.",
+    },
+    caseEcostyle: {
+      title: "Case: ECOstyle",
+      description:
+        "The Happy Veggie garden planner: AI makes a vegetable garden plan for your garden.",
+    },
+    caseHockeyfood: {
+      title: "Case: HockeyFood",
+      description: "The knowledge platform for 160+ hockey clubs, moved to a new app and extended.",
+    },
+    caseLisa: {
+      title: "Case: LISA",
+      description: "Our team helps build the training manager and the hockey app.",
     },
   },
 };

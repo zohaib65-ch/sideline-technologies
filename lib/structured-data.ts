@@ -7,6 +7,7 @@ import { faqs } from "@/data/faqs";
 import { footerSocialLinks, offices, siteConfig, siteDescription } from "@/data/site";
 import { ui } from "@/data/ui";
 import { localeHref, localeMeta, pagePaths, type Locale } from "@/lib/i18n";
+import type { Faq } from "@/types/content";
 
 const absolute = (path: string): string => new URL(path, siteConfig.url).toString();
 
@@ -34,12 +35,12 @@ export function organizationSchema(locale: Locale) {
   };
 }
 
-export function faqSchema(locale: Locale) {
+export function faqSchema(locale: Locale, items: Faq[] = faqs[locale]) {
   return {
     "@context": "https://schema.org",
     "@type": "FAQPage",
     inLanguage: localeMeta[locale].htmlLang,
-    mainEntity: faqs[locale].map((faq) => ({
+    mainEntity: items.map((faq) => ({
       "@type": "Question",
       name: faq.question,
       acceptedAnswer: { "@type": "Answer", text: faq.answer },
