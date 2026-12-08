@@ -2,7 +2,7 @@ import Link from "next/link";
 import { ArrowUpRight, CalendarDays, Phone } from "lucide-react";
 
 import { Button } from "@/components/ui/button";
-import { siteConfig } from "@/data/site";
+import { calendarLinkProps, getCalendarHref } from "@/lib/calendar";
 import { ui } from "@/data/ui";
 import { localeHref, pagePaths, type Locale } from "@/lib/i18n";
 
@@ -31,7 +31,7 @@ export default function TalkSection({ locale, title, text, note, showScan, id }:
           <p className="mb-8 max-w-3xl text-base text-slate-green">{text ?? t.talkText}</p>
           <div className="flex flex-col gap-4 sm:flex-row sm:flex-wrap sm:items-center">
             <Button asChild variant="brand" size="pill" className="py-3 text-base">
-              <a href={siteConfig.calendarUrl} target="_blank" rel="noopener noreferrer">
+              <a href={getCalendarHref(locale)} {...calendarLinkProps()}>
                 <CalendarDays aria-hidden="true" />
                 {t.talkButton}
               </a>

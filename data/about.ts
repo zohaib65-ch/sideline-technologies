@@ -51,7 +51,6 @@ export const aboutContent: Localized<AboutContent> = {
     title: "Over Sideline",
     intro:
       "Sideline is een softwarebedrijf uit Den Haag, begonnen in 2024. Ons vaste team van circa 50 ontwikkelaars werkt vanuit Islamabad en bouwt, vervangt en bewaakt software voor Nederlandse bedrijven en sportorganisaties.",
-    imageAlt: "Tennisbaan, schoenen, telefoon en pas",
     facts: {
       eyebrow: "De feiten",
       title: "Wie we zijn",
@@ -64,11 +63,6 @@ export const aboutContent: Localized<AboutContent> = {
         { label: "KvK", text: "95012419" },
         { label: "Telefoon", text: "070 204 2140" },
       ],
-    },
-    promisesTitle: "Wat we beloven",
-    story: {
-      title: "Ons verhaal",
-      text: "Sideline is in 2024 begonnen en zit in Den Haag. Ons vaste team werkt vanuit Islamabad. We bouwen zelf elke dag met AI, en daarom weten we waar het misgaat.",
     },
     together: {
       eyebrow: "Samenwerken",
@@ -97,8 +91,6 @@ export const aboutContent: Localized<AboutContent> = {
         },
       ],
     },
-    numbersTitle: "Onze cijfers",
-    officesTitle: "Onze kantoren",
     people: {
       title: "De mensen",
       members: [
@@ -108,6 +100,9 @@ export const aboutContent: Localized<AboutContent> = {
           role: "Eerste aanspreekpunt",
           text: "Voert het eerste gesprek van twintig minuten.",
         },
+        // TODO: content from client: other people with name, role and photo
+        { name: "Teamlid", role: "Functie volgt" },
+        { name: "Teamlid", role: "Functie volgt" },
       ],
       links: [
         { label: "Bekijk ons werk", href: pagePaths.work },
@@ -119,7 +114,6 @@ export const aboutContent: Localized<AboutContent> = {
     title: "About Sideline",
     intro:
       "Sideline is a software company from The Hague, started in 2024. Our permanent team of around 50 developers works from Islamabad and builds, replaces and safeguards software for Dutch companies and sports organisations.",
-    imageAlt: "Tennis court, shoes, phone, and card",
     facts: {
       eyebrow: "The facts",
       title: "Who we are",
@@ -132,11 +126,6 @@ export const aboutContent: Localized<AboutContent> = {
         { label: "Chamber of Commerce", text: "95012419" },
         { label: "Phone", text: "+31 70 204 2140" },
       ],
-    },
-    promisesTitle: "What we promise",
-    story: {
-      title: "Our story",
-      text: "Sideline started in 2024 and is based in The Hague. Our permanent team works from Islamabad. We build with AI every day ourselves, which is why we know where it goes wrong.",
     },
     together: {
       eyebrow: "Working together",
@@ -165,8 +154,6 @@ export const aboutContent: Localized<AboutContent> = {
         },
       ],
     },
-    numbersTitle: "Our numbers",
-    officesTitle: "Our offices",
     people: {
       title: "The people",
       members: [

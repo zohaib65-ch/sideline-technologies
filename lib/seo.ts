@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 
 import { siteConfig, siteDescription } from "@/data/site";
 import { pageSeo } from "@/data/ui";
+import { env } from "@/lib/env";
 import { defaultLocale, localeHref, localeMeta, locales, pagePaths } from "@/lib/i18n";
 import type { Locale, PageKey } from "@/lib/i18n";
 
@@ -25,6 +26,8 @@ export function rootMetadata(locale: Locale): Metadata {
     metadataBase: new URL(siteConfig.url),
     title: { default: siteConfig.name, template: `%s | ${siteConfig.name}` },
     description: siteDescription[locale],
+    // Keep Vercel preview deployments out of search results.
+    ...(env.indexable ? {} : { robots: { index: false, follow: false } }),
     // White logo for dark browser themes, logo on a dark tile for light themes.
     icons: {
       icon: [

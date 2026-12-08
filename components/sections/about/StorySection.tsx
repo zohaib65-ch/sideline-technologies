@@ -26,18 +26,12 @@ function StoryRow({ eyebrow, title, children }: StoryRowProps) {
   );
 }
 
-/** Dark band with the story and how The Hague and Islamabad work together. */
+/** Dark band with how The Hague and Islamabad work together. */
 export default function StorySection({ locale }: { locale: Locale }) {
-  const { story, together } = aboutContent[locale];
+  const { together } = aboutContent[locale];
   return (
     <section className="w-full bg-forest py-20 md:py-28">
       <div className="mx-auto flex max-w-6xl flex-col gap-16 px-4 md:px-8">
-        <StoryRow title={story.title}>
-          <p className="max-w-prose text-base leading-relaxed text-white/90 md:text-lg">
-            {story.text}
-          </p>
-        </StoryRow>
-        <div className="border-t border-white/20" />
         <StoryRow eyebrow={together.eyebrow} title={together.title}>
           <p className="max-w-prose text-base leading-relaxed text-white/90 md:text-lg">
             {together.text}

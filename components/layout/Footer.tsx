@@ -4,6 +4,7 @@ import type { IconType } from "react-icons";
 import { FaFacebookF, FaInstagram, FaLinkedinIn, FaXTwitter } from "react-icons/fa6";
 import { CalendarDays, Mail, Phone } from "lucide-react";
 
+import { calendarLinkProps, getCalendarHref } from "@/lib/calendar";
 import {
   footerContent,
   footerSocialLinks,
@@ -91,12 +92,7 @@ export default function Footer({ locale }: { locale: Locale }) {
                 </a>
               </li>
               <li>
-                <a
-                  href={siteConfig.calendarUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className={linkClass}
-                >
+                <a href={getCalendarHref(locale)} {...calendarLinkProps()} className={linkClass}>
                   <CalendarDays aria-hidden="true" className="size-4" />
                   {t.bookCall}
                 </a>

@@ -370,7 +370,7 @@ export const caseDetails: Localized<Record<CaseKey, CaseDetail>> = {
  */
 export const projectImages: Record<TeaserKey, string> = {
   froy: "/froy.png",
-  ecostyle: "/images/work/laptop-on-rocks.webp",
+  ecostyle: "/veg.jpg",
   hockeyfood: "/hockey.png",
   lisa: "/images/projects/project-2.webp",
   tennisfood: "/tennisfood.png",

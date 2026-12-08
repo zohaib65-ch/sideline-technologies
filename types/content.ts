@@ -63,13 +63,8 @@ export interface HomeContent {
 export interface AboutContent {
   title: string;
   intro: string;
-  imageAlt: string;
   facts: TitledText & { eyebrow: string; items: LabeledText[] };
-  promisesTitle: string;
-  story: TitledText;
   together: TitledText & { eyebrow: string; points: Point[] };
-  numbersTitle: string;
-  officesTitle: string;
   people: PeopleContent;
 }
 

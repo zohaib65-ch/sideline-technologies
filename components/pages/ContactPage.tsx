@@ -6,6 +6,7 @@ import ContactForm from "@/components/sections/ContactForm";
 import { Button } from "@/components/ui/button";
 import { offices, phoneDisplay, siteConfig } from "@/data/site";
 import { ui } from "@/data/ui";
+import { calendarLinkProps, contactFormId, getCalendarHref } from "@/lib/calendar";
 import type { Locale } from "@/lib/i18n";
 
 function DetailRow({
@@ -52,7 +53,7 @@ export default function ContactPage({ locale }: { locale: Locale }) {
                 size="pill"
                 className="rounded-full bg-white py-3 text-base text-evergreen hover:bg-mint"
               >
-                <a href={siteConfig.calendarUrl} target="_blank" rel="noopener noreferrer">
+                <a href={getCalendarHref(locale, true)} {...calendarLinkProps()}>
                   <CalendarDays aria-hidden="true" />
                   {t.callButton}
                 </a>
@@ -80,7 +81,7 @@ export default function ContactPage({ locale }: { locale: Locale }) {
             </dl>
           </div>
 
-          <div className="rounded-2xl bg-white p-6 md:p-10">
+          <div id={contactFormId} className="scroll-mt-24 rounded-2xl bg-white p-6 md:p-10">
             <h2 className="mb-8 text-lg leading-tight text-forest uppercase md:text-2xl">
               {t.formTitle}
             </h2>

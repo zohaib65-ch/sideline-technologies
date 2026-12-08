@@ -589,7 +589,7 @@ export const codeguardContent: Localized<CodeGuardContent> = {
           title: "Watch",
           text: "One of our engineers reviews every change before it goes live, and the whole system every week. We report; we change nothing ourselves.",
           deliverable:
-            "You get: an alert within four hours for a critical vulnerability, and a monthly report.",
+            "You get: an alert within four hours, during office hours, for a critical vulnerability, and a monthly report.",
         },
         {
           title: "Care",
@@ -768,7 +768,7 @@ export const codeguardContent: Localized<CodeGuardContent> = {
         "A risk register: who accepted which risk, and why",
         "One retest after your fixes",
         "Three months of Watch: every change checked, a scan every week",
-        "Alert within four hours for a critical vulnerability",
+        "Alert within four hours for a critical vulnerability, during office hours",
       ],
       guarantee: {
         label: "Our guarantee",
