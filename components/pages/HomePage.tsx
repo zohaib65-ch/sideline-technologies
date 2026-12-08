@@ -15,9 +15,7 @@ export default function HomePage({ locale }: { locale: Locale }) {
     <main className="relative min-h-screen w-full overflow-x-clip bg-mist">
       <Hero locale={locale} />
 
-      <div className="mx-auto w-full max-w-6xl px-4 pt-12 md:px-8 md:pt-16">
-        <ClientStrip locale={locale} />
-      </div>
+      <ClientStrip locale={locale} band />
 
       <section id="services" className="w-full scroll-mt-24 pt-16 md:pt-24">
         <div className="mx-auto w-full max-w-6xl px-4 md:px-8">
