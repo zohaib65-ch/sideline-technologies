@@ -102,6 +102,7 @@ const parentOf: Partial<Record<PageKey, PageKey>> = {
   caseEcostyle: "work",
   caseHockeyfood: "work",
   caseLisa: "work",
+  caseTennisfood: "work",
   scan: "codeguard",
 };
 
@@ -160,7 +161,13 @@ export function caseSchema(page: PageKey, locale: Locale) {
 }
 
 const servicePages: PageKey[] = ["codeguard", "serviceBuild", "serviceReplace", "serviceTeam"];
-const casePages: PageKey[] = ["caseFroy", "caseEcostyle", "caseHockeyfood", "caseLisa"];
+const casePages: PageKey[] = [
+  "caseFroy",
+  "caseEcostyle",
+  "caseHockeyfood",
+  "caseLisa",
+  "caseTennisfood",
+];
 
 /** Every page-level schema for a page: breadcrumb on sub-pages, plus Service or CreativeWork. */
 export function pageSchemas(page: PageKey, locale: Locale): object[] {

@@ -316,6 +316,12 @@ export const pageSeo: Localized<
       description:
         "Ontwikkelaars van Sideline werken mee in het team van LISA. Ons team bouwt mee aan de trainingsmanager en de hockeyapp.",
     },
+    caseTennisfood: {
+      title: "Case TennisFood: app voor tennistrainers",
+      crumb: "TennisFood",
+      description:
+        "TennisFood: een app waarmee tennistrainers en coaches video's analyseren, feedback geven en de ontwikkeling van hun spelers bijhouden.",
+    },
   },
   en: {
     home: {
@@ -407,6 +413,12 @@ export const pageSeo: Localized<
       crumb: "LISA",
       description:
         "Sideline developers work inside LISA's team. Our team helps build the training manager and the hockey app.",
+    },
+    caseTennisfood: {
+      title: "Case TennisFood: app for tennis trainers",
+      crumb: "TennisFood",
+      description:
+        "TennisFood: an app that helps tennis trainers and coaches analyse videos, give feedback and track their players' development.",
     },
   },
 };

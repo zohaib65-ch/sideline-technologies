@@ -34,6 +34,7 @@ export const projectTeasers: Localized<Record<TeaserKey, ProjectTeaser>> = {
       title: "TennisFood",
       category: "Mobiele app",
       description: "Een app waarmee tennistrainers hun spelers beter maken.",
+      href: pagePaths.caseTennisfood,
     },
     vandaglas: {
       title: "Vandaglas",
@@ -73,6 +74,7 @@ export const projectTeasers: Localized<Record<TeaserKey, ProjectTeaser>> = {
       title: "TennisFood",
       category: "Mobile app",
       description: "An app that helps tennis trainers improve their players.",
+      href: pagePaths.caseTennisfood,
     },
     vandaglas: {
       title: "Vandaglas",
@@ -183,6 +185,21 @@ export const caseDetails: Localized<Record<CaseKey, CaseDetail>> = {
       quote: "[TODO: content from client] Quote, met naam en toestemming",
       more: ["froy", "ecostyle"],
     },
+    tennisfood: {
+      title: "TennisFood",
+      category: "Mobiele app",
+      service: { label: "Nieuwe software bouwen", href: pagePaths.serviceBuild },
+      lead: "Een app waarmee tennistrainers hun spelers beter maken.",
+      ask: "Een app waarmee tennistrainers en coaches hun spelers beter maken: video's analyseren, feedback geven en de ontwikkeling van een speler bijhouden.",
+      did: [
+        {
+          text: "[TODO: content from client] Wat we bouwden: welke app, welke platformen, wat erin zit, hoe lang",
+        },
+      ],
+      result: "[TODO: content from client] Resultaat",
+      quote: "[TODO: content from client] Quote, met naam en toestemming",
+      more: ["froy", "ecostyle"],
+    },
   },
   en: {
     froy: {
@@ -279,6 +296,21 @@ export const caseDetails: Localized<Record<CaseKey, CaseDetail>> = {
       quote: "[TODO: content from client] Quote, with name and permission",
       more: ["froy", "ecostyle"],
     },
+    tennisfood: {
+      title: "TennisFood",
+      category: "Mobile app",
+      service: { label: "Build new software", href: pagePaths.serviceBuild },
+      lead: "An app that helps tennis trainers improve their players.",
+      ask: "An app that helps tennis trainers and coaches improve their players: analysing videos, giving feedback and tracking a player's development.",
+      did: [
+        {
+          text: "[TODO: content from client] What we built: which app, which platforms, what's in it, how long",
+        },
+      ],
+      result: "[TODO: content from client] Result",
+      quote: "[TODO: content from client] Quote, with name and permission",
+      more: ["froy", "ecostyle"],
+    },
   },
 };
 
@@ -287,10 +319,10 @@ export const caseDetails: Localized<Record<CaseKey, CaseDetail>> = {
  * [TODO: content from client] Replace with real screenshots of each project.
  */
 export const projectImages: Record<TeaserKey, string> = {
-  froy: "/images/work/share-bear-mobiles.webp",
+  froy: "/froy.png",
   ecostyle: "/images/work/laptop-on-rocks.webp",
   hockeyfood: "/hockey.png",
   lisa: "/images/projects/project-2.webp",
-  tennisfood: "/images/projects/project-3.webp",
+  tennisfood: "/tennisfood.png",
   vandaglas: "/images/work/project4.webp",
 };

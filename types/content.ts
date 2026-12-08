@@ -133,7 +133,7 @@ export interface ServiceDetail {
   talkText?: string;
 }
 
-export type CaseKey = "froy" | "ecostyle" | "hockeyfood" | "lisa";
+export type CaseKey = "froy" | "ecostyle" | "hockeyfood" | "lisa" | "tennisfood";
 
 export interface CaseDetail {
   title: string;
@@ -168,6 +168,8 @@ export interface ScanContent {
     /** Subject of the e-mail the form opens; gets the application address appended. */
     mailSubject: string;
     thanks: string;
+    toastTitle: string;
+    toastText: string;
   };
   compareTitle: string;
   freeScan: TitledItem;

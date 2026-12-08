@@ -1,9 +1,10 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useMemo } from "react";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
-import { CircleAlert, CircleCheck, Loader2 } from "lucide-react";
+import { Loader2 } from "lucide-react";
+import { Toaster, toast } from "sonner";
 
 import { fieldClass, labelClass, messageClass } from "@/components/sections/form-styles";
 import { Button } from "@/components/ui/button";
@@ -19,23 +20,18 @@ import {
 } from "@/components/ui/form";
 import { Input } from "@/components/ui/input";
 import { scanContent } from "@/data/scan";
-import { siteConfig } from "@/data/site";
 import { ui } from "@/data/ui";
 import type { Locale } from "@/lib/i18n";
-import { openMailto } from "@/lib/mailto";
 import { scanSchema, type ScanFormInput, type ScanFormValues } from "@/lib/validation/scan";
 
-type Status = "idle" | "success" | "error";
-
 /**
- * Free-scan request. Like the contact form, the site is static, so it opens
- * the visitor's mail client with the filled-in details once validation passes.
+ * Free-scan request. Front-end only for now: after validation it shows a short
+ * loading state and a confirmation toast, then clears the form. Nothing is sent yet.
  */
 export default function ScanForm({ locale }: { locale: Locale }) {
   const t = scanContent[locale].form;
   const f = ui[locale].form;
   const schema = useMemo(() => scanSchema(ui[locale].validation), [locale]);
-  const [status, setStatus] = useState<Status>("idle");
 
   const form = useForm<ScanFormInput, unknown, ScanFormValues>({
     resolver: zodResolver(schema),
@@ -44,36 +40,12 @@ export default function ScanForm({ locale }: { locale: Locale }) {
   });
   const { isSubmitting } = form.formState;
 
-  const onSubmit = async (values: ScanFormValues) => {
-    const body = [
-      `${t.name}: ${values.name}`,
-      `${t.email}: ${values.email}`,
-      `${t.url}: ${values.url}`,
-      `${t.reason}: ${values.reason}`,
-      "",
-      t.consent,
-    ].join("\n");
-
-    try {
-      await openMailto(siteConfig.email, `${t.mailSubject}: ${values.url}`, body);
-      setStatus("success");
-      form.reset();
-    } catch {
-      setStatus("error");
-    }
+  // TODO: send the request to a backend once one exists.
+  const onSubmit = async () => {
+    await new Promise((resolve) => setTimeout(resolve, 1200));
+    toast.success(t.toastTitle, { description: t.toastText });
+    form.reset();
   };
-
-  if (status === "success") {
-    return (
-      <Card className="items-center gap-3 border-0 p-8 text-center" role="status">
-        <CircleCheck aria-hidden="true" className="size-10 text-evergreen" />
-        <p className="text-base text-forest">{t.thanks}</p>
-        <Button variant="brand-outline" size="pill" onClick={() => setStatus("idle")}>
-          {f.sendAnother}
-        </Button>
-      </Card>
-    );
-  }
 
   return (
     <Card className="gap-0 border-0 p-6 shadow-md md:p-10">
@@ -196,19 +168,6 @@ export default function ScanForm({ locale }: { locale: Locale }) {
             )}
           />
 
-          {status === "error" && (
-            <p role="alert" className="flex items-start gap-2 text-sm text-red-600">
-              <CircleAlert aria-hidden="true" className="mt-0.5 size-4 shrink-0" />
-              <span>
-                {f.error}{" "}
-                <a href={`mailto:${siteConfig.email}`} className="font-semibold underline">
-                  {siteConfig.email}
-                </a>
-                .
-              </span>
-            </p>
-          )}
-
           <Button
             type="submit"
             variant="brand"
@@ -222,6 +181,7 @@ export default function ScanForm({ locale }: { locale: Locale }) {
           </Button>
         </form>
       </Form>
+      <Toaster position="bottom-right" richColors closeButton />
     </Card>
   );
 }

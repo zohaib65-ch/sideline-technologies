@@ -26,6 +26,8 @@ export const scanContent: Localized<ScanContent> = {
       submit: "Vraag de gratis scan aan",
       mailSubject: "Aanvraag gratis externe scan",
       thanks: "[TODO: content from client] Bevestigingstekst na het versturen van de aanvraag",
+      toastTitle: "Aanvraag ontvangen",
+      toastText: "Je hoort binnen twee werkdagen van ons.",
     },
     compareTitle: "Wat de scan wel en niet is",
     freeScan: {
@@ -69,6 +71,8 @@ export const scanContent: Localized<ScanContent> = {
       submit: "Request the free scan",
       mailSubject: "Request for a free external scan",
       thanks: "[TODO: content from client] Confirmation text after the request is sent",
+      toastTitle: "Request received",
+      toastText: "You will hear from us within two working days.",
     },
     compareTitle: "What the scan is and is not",
     freeScan: {

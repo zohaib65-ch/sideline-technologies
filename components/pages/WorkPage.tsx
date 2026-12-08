@@ -20,7 +20,7 @@ export default function WorkPage({ locale }: { locale: Locale }) {
       <ProjectTeasers
         locale={locale}
         title={ui[locale].detail.allCases}
-        projects={featuredCases}
+        projects={[...featuredCases, "tennisfood"]}
         columns={2}
       />
       <TalkSection locale={locale} />
