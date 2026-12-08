@@ -25,6 +25,7 @@ const caseKeyPage = {
   hockeyfood: "caseHockeyfood",
   lisa: "caseLisa",
   tennisfood: "caseTennisfood",
+  vandaglas: "caseVandaglas",
 } as const satisfies Record<CaseKey, PageKey>;
 
 /** Shared template for the case pages under /work/. */

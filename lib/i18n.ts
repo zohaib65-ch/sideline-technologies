@@ -30,6 +30,7 @@ export const pagePaths = {
   caseHockeyfood: "/work/hockeyfood/",
   caseLisa: "/work/lisa/",
   caseTennisfood: "/work/tennisfood/",
+  caseVandaglas: "/work/vandaglas/",
 } as const;
 export type PageKey = keyof typeof pagePaths;
 

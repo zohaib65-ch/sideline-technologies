@@ -41,6 +41,7 @@ export const projectTeasers: Localized<Record<TeaserKey, ProjectTeaser>> = {
       category: "Meten, bewaken en uitbreiden",
       description:
         "Een met AI gebouwd platform: eerst gemeten, nu bewaakt, onderhouden en uitgebouwd.",
+      href: pagePaths.caseVandaglas,
     },
   },
   en: {
@@ -81,6 +82,7 @@ export const projectTeasers: Localized<Record<TeaserKey, ProjectTeaser>> = {
       category: "Assess, watch and extend",
       description:
         "A platform built with AI: first assessed, now monitored, maintained and extended.",
+      href: pagePaths.caseVandaglas,
     },
   },
 };
@@ -200,6 +202,30 @@ export const caseDetails: Localized<Record<CaseKey, CaseDetail>> = {
       quote: "[TODO: content from client] Quote, met naam en toestemming",
       more: ["froy", "ecostyle"],
     },
+    vandaglas: {
+      title: "Vandaglas",
+      category: "Meten, bewaken en uitbreiden",
+      service: { label: "CodeGuard", href: pagePaths.codeguard },
+      lead: "Een met AI gebouwd platform: eerst gemeten, nu bewaakt, onderhouden en uitgebouwd.",
+      ask: "Een eigen platform, gebouwd met AI-tools, om bestellingen te verwerken uit e-mails, bijlagen en klantgegevens. Het werkte, en het team wilde verder bouwen. Maar niemand wist precies hoe veilig het was.",
+      did: [
+        {
+          title: "Meten.",
+          text: "Eerst een volledige CodeGuard-meting: code, configuratie, componenten, testdekking en een gerichte pentest.",
+        },
+        {
+          title: "Bewaken.",
+          text: "Elke week een scan, dagelijks een controle op kwetsbaarheden in gebruikte pakketten, een maandrapport en elke twee weken een gesprek.",
+        },
+        {
+          title: "Onderhouden en uitbreiden.",
+          text: "Een vast aantal uren per maand voor bugs, updates en kleine verbeteringen. Nieuwe modules worden apart geoffreerd en pas gestart na akkoord.",
+        },
+      ],
+      result: "[TODO: content from client] Resultaat in gewone taal",
+      quote: "[TODO: content from client] Quote, met naam en toestemming",
+      more: ["froy", "ecostyle"],
+    },
   },
   en: {
     froy: {
@@ -311,6 +337,30 @@ export const caseDetails: Localized<Record<CaseKey, CaseDetail>> = {
       quote: "[TODO: content from client] Quote, with name and permission",
       more: ["froy", "ecostyle"],
     },
+    vandaglas: {
+      title: "Vandaglas",
+      category: "Assess, watch and extend",
+      service: { label: "CodeGuard", href: pagePaths.codeguard },
+      lead: "A platform built with AI: first assessed, now monitored, maintained and extended.",
+      ask: "An in-house platform built with AI tools, to process orders from emails, attachments and customer data. It worked, and the team wanted to keep building. But nobody knew exactly how secure it was.",
+      did: [
+        {
+          title: "Assess.",
+          text: "First a full CodeGuard assessment: code, configuration, components, test coverage and a targeted pentest.",
+        },
+        {
+          title: "Watch.",
+          text: "A scan every week, a daily check for vulnerabilities in packages in use, a monthly report and a call every two weeks.",
+        },
+        {
+          title: "Maintain and extend.",
+          text: "A fixed number of hours per month for bugs, updates and small improvements. New modules are quoted separately and only started after approval.",
+        },
+      ],
+      result: "[TODO: content from client] Result in plain language",
+      quote: "[TODO: content from client] Quote, with name and permission",
+      more: ["froy", "ecostyle"],
+    },
   },
 };
 
@@ -324,5 +374,5 @@ export const projectImages: Record<TeaserKey, string> = {
   hockeyfood: "/hockey.png",
   lisa: "/images/projects/project-2.webp",
   tennisfood: "/tennisfood.png",
-  vandaglas: "/images/work/project4.webp",
+  vandaglas: "/vandaglas.jpg",
 };

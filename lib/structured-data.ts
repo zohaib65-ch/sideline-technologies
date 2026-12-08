@@ -103,6 +103,7 @@ const parentOf: Partial<Record<PageKey, PageKey>> = {
   caseHockeyfood: "work",
   caseLisa: "work",
   caseTennisfood: "work",
+  caseVandaglas: "work",
   scan: "codeguard",
 };
 
@@ -167,6 +168,7 @@ const casePages: PageKey[] = [
   "caseHockeyfood",
   "caseLisa",
   "caseTennisfood",
+  "caseVandaglas",
 ];
 
 /** Every page-level schema for a page: breadcrumb on sub-pages, plus Service or CreativeWork. */

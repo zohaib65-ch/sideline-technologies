@@ -133,7 +133,7 @@ export interface ServiceDetail {
   talkText?: string;
 }
 
-export type CaseKey = "froy" | "ecostyle" | "hockeyfood" | "lisa" | "tennisfood";
+export type CaseKey = "froy" | "ecostyle" | "hockeyfood" | "lisa" | "tennisfood" | "vandaglas";
 
 export interface CaseDetail {
   title: string;

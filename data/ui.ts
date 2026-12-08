@@ -322,6 +322,12 @@ export const pageSeo: Localized<
       description:
         "TennisFood: een app waarmee tennistrainers en coaches video's analyseren, feedback geven en de ontwikkeling van hun spelers bijhouden.",
     },
+    caseVandaglas: {
+      title: "Case Vandaglas: AI-platform gemeten en bewaakt",
+      crumb: "Vandaglas",
+      description:
+        "Een met AI gebouwd orderplatform voor Vandaglas: eerst gemeten met CodeGuard, nu wekelijks bewaakt, onderhouden en uitgebouwd.",
+    },
   },
   en: {
     home: {
@@ -419,6 +425,12 @@ export const pageSeo: Localized<
       crumb: "TennisFood",
       description:
         "TennisFood: an app that helps tennis trainers and coaches analyse videos, give feedback and track their players' development.",
+    },
+    caseVandaglas: {
+      title: "Case Vandaglas: AI platform assessed and watched",
+      crumb: "Vandaglas",
+      description:
+        "An order platform built with AI for Vandaglas: first assessed with CodeGuard, now watched every week, maintained and extended.",
     },
   },
 };
