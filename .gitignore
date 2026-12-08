@@ -30,4 +30,3 @@ deploy.yml
 /out
 *.tsbuildinfo
 
-.next-check

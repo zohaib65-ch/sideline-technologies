@@ -1,3 +1,4 @@
+import { cn } from "@/lib/utils";
 import type { Stat } from "@/types/content";
 
 interface StatsGridProps {
@@ -8,7 +9,12 @@ interface StatsGridProps {
 export default function StatsGrid({ stats, variant = "default" }: StatsGridProps) {
   if (variant === "large") {
     return (
-      <div className="mx-auto grid max-w-6xl grid-cols-1 gap-x-16 gap-y-12 xs:grid-cols-2 md:gap-x-20 lg:gap-x-24 xl:grid-cols-4">
+      <div
+        className={cn(
+          "mx-auto grid grid-cols-1 gap-x-16 gap-y-12 xs:grid-cols-2 md:gap-x-20 lg:gap-x-24",
+          stats.length > 2 ? "max-w-6xl xl:grid-cols-4" : "max-w-3xl"
+        )}
+      >
         {stats.map((stat) => (
           <div key={stat.label} className="flex flex-col items-center">
             <span className="mb-2 text-5xl leading-none font-medium tracking-brand text-forest">
@@ -24,7 +30,12 @@ export default function StatsGrid({ stats, variant = "default" }: StatsGridProps
   }
 
   return (
-    <div className="grid grid-cols-2 gap-x-8 gap-y-12 text-center lg:grid-cols-4">
+    <div
+      className={cn(
+        "grid grid-cols-2 gap-x-8 gap-y-12 text-center",
+        stats.length > 2 ? "lg:grid-cols-4" : "mx-auto max-w-3xl"
+      )}
+    >
       {stats.map((stat) => (
         <div key={stat.label}>
           <p className="mb-2 text-5xl font-medium text-evergreen md:text-6xl">{stat.value}</p>

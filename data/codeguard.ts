@@ -333,7 +333,7 @@ export const codeguardContent: Localized<CodeGuardContent> = {
             ["Laag", "Binnen 1 werkdag", "In het volgende rapport"],
           ],
         },
-        note: "Reactietijden gelden binnen kantoortijd. [TODO: content from client] Kantoortijden en tijdzone",
+        note: "Reactietijden gelden binnen kantoortijd: maandag tot en met vrijdag, 09:00–17:00 CET.",
       },
       verifiable: {
         title: "We meten én we bouwen. Daarom maken we het controleerbaar",
@@ -747,7 +747,7 @@ export const codeguardContent: Localized<CodeGuardContent> = {
             ["Low", "Within 1 working day", "In the next report"],
           ],
         },
-        note: "[TODO: content from client] Office hours and time zone for the response times",
+        note: "Response times apply within office hours: Monday to Friday, 09:00–17:00 CET.",
       },
       verifiable: {
         title: "We assess and we build. That's why we make it verifiable",

@@ -1,3 +1,4 @@
+import PageSchemas from "@/components/PageSchemas";
 import JsonLd from "@/components/JsonLd";
 import CodeGuardFaq from "@/components/sections/codeguard/CodeGuardFaq";
 import CodeGuardIntro from "@/components/sections/codeguard/CodeGuardIntro";
@@ -13,6 +14,7 @@ export default function CodeGuardPage({ locale }: { locale: Locale }) {
   const c = codeguardContent[locale];
   return (
     <main className="min-h-screen w-full bg-mist">
+      <PageSchemas page="codeguard" locale={locale} />
       <JsonLd data={faqSchema(locale, c.faqs)} />
       <CodeGuardIntro locale={locale} />
       <CodeGuardService locale={locale} />

@@ -1,3 +1,4 @@
+import PageSchemas from "@/components/PageSchemas";
 import JsonLd from "@/components/JsonLd";
 import CultureSection from "@/components/sections/careers/CultureSection";
 import VacanciesSection from "@/components/sections/careers/VacanciesSection";
@@ -13,6 +14,7 @@ export default function CareersPage({ locale }: { locale: Locale }) {
   const t = ui[locale].careers;
   return (
     <main className="flex min-h-screen w-full flex-col bg-mist">
+      <PageSchemas page="careers" locale={locale} />
       <JsonLd data={jobPostingSchemas(locale)} />
       <JsonLd data={faqSchema(locale)} />
       <div className="w-full flex-1">

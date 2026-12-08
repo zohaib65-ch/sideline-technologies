@@ -1,197 +1,227 @@
 "use client";
 
-import { useState, type FormEvent } from "react";
-import { z } from "zod";
+import { useMemo, useState } from "react";
+import { useForm } from "react-hook-form";
+import { zodResolver } from "@hookform/resolvers/zod";
+import { CircleAlert, CircleCheck, Loader2 } from "lucide-react";
 
+import { fieldClass, labelClass, messageClass } from "@/components/sections/form-styles";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
+import {
+  Form,
+  FormControl,
+  FormDescription,
+  FormField,
+  FormItem,
+  FormLabel,
+  FormMessage,
+} from "@/components/ui/form";
 import { Input } from "@/components/ui/input";
-import { Label } from "@/components/ui/label";
 import { scanContent } from "@/data/scan";
 import { siteConfig } from "@/data/site";
+import { ui } from "@/data/ui";
 import type { Locale } from "@/lib/i18n";
-import { cn } from "@/lib/utils";
-import type { ScanContent } from "@/types/content";
+import { openMailto } from "@/lib/mailto";
+import { scanSchema, type ScanFormInput, type ScanFormValues } from "@/lib/validation/scan";
 
-// Same brand overrides the contact form uses.
-const fieldClass =
-  "h-auto rounded-md border-gray-300 bg-white px-4 py-3 text-base text-forest shadow-none focus-visible:border-gray-300 focus-visible:ring-2 focus-visible:ring-forest md:text-base";
-const errorFieldClass = "border-red-600 focus-visible:border-red-600 focus-visible:ring-red-600";
-const labelClass = "mb-2 block text-sm font-semibold text-forest";
-
-type Errors = ScanContent["form"]["errors"];
-type FieldKey = keyof Errors;
-
-function buildSchema(errors: Errors) {
-  return z.object({
-    name: z.string().trim().min(2, errors.name),
-    email: z.string().trim().pipe(z.email(errors.email)),
-    url: z
-      .string()
-      .trim()
-      // Accept "app.example.com" as well as a full URL.
-      .transform((value) => (/^https?:\/\//i.test(value) ? value : `https://${value}`))
-      .pipe(z.url({ protocol: /^https?$/, hostname: z.regexes.domain, error: errors.url })),
-    reason: z.string(),
-    consent: z.literal("on", errors.consent),
-  });
-}
+type Status = "idle" | "success" | "error";
 
 /**
  * Free-scan request. Like the contact form, the site is static, so it opens
- * the visitor's mail client with the filled-in details once Zod validation passes.
+ * the visitor's mail client with the filled-in details once validation passes.
  */
 export default function ScanForm({ locale }: { locale: Locale }) {
   const t = scanContent[locale].form;
-  const [submitted, setSubmitted] = useState(false);
-  const [errors, setErrors] = useState<Partial<Record<FieldKey, string>>>({});
+  const f = ui[locale].form;
+  const schema = useMemo(() => scanSchema(ui[locale].validation), [locale]);
+  const [status, setStatus] = useState<Status>("idle");
 
-  const handleSubmit = (event: FormEvent<HTMLFormElement>) => {
-    event.preventDefault();
-    const data = new FormData(event.currentTarget);
-    const result = buildSchema(t.errors).safeParse({
-      name: data.get("name") ?? "",
-      email: data.get("email") ?? "",
-      url: data.get("url") ?? "",
-      reason: data.get("reason") ?? "",
-      consent: data.get("consent") ?? "",
-    });
+  const form = useForm<ScanFormInput, unknown, ScanFormValues>({
+    resolver: zodResolver(schema),
+    defaultValues: { name: "", email: "", url: "", reason: t.reasons[0] ?? "", consent: false },
+    mode: "onTouched",
+  });
+  const { isSubmitting } = form.formState;
 
-    if (!result.success) {
-      const next: Partial<Record<FieldKey, string>> = {};
-      for (const issue of result.error.issues) {
-        const key = issue.path[0] as FieldKey;
-        next[key] ??= issue.message;
-      }
-      setErrors(next);
-      const first = Object.keys(next)[0];
-      event.currentTarget.querySelector<HTMLElement>(`[name="${first}"]`)?.focus();
-      return;
-    }
-
-    setErrors({});
-    const values = result.data;
+  const onSubmit = async (values: ScanFormValues) => {
     const body = [
       `${t.name}: ${values.name}`,
       `${t.email}: ${values.email}`,
       `${t.url}: ${values.url}`,
-      `${t.reason}: ${values.reason || "-"}`,
+      `${t.reason}: ${values.reason}`,
       "",
       t.consent,
     ].join("\n");
-    window.location.href = `mailto:${siteConfig.email}?subject=${encodeURIComponent(
-      `${t.mailSubject}: ${values.url}`
-    )}&body=${encodeURIComponent(body)}`;
-    setSubmitted(true);
+
+    try {
+      await openMailto(siteConfig.email, `${t.mailSubject}: ${values.url}`, body);
+      setStatus("success");
+      form.reset();
+    } catch {
+      setStatus("error");
+    }
   };
 
-  const errorText = (key: FieldKey) =>
-    errors[key] ? (
-      <p id={`scan-${key}-error`} className="mt-1 text-sm text-red-600">
-        {errors[key]}
-      </p>
-    ) : null;
-
-  const describedBy = (key: FieldKey, extra?: string) =>
-    [extra, errors[key] ? `scan-${key}-error` : undefined].filter(Boolean).join(" ") || undefined;
-
-  if (submitted) {
+  if (status === "success") {
     return (
-      <Card className="gap-0 border-0 p-8 text-center" role="status">
+      <Card className="items-center gap-3 border-0 p-8 text-center" role="status">
+        <CircleCheck aria-hidden="true" className="size-10 text-evergreen" />
         <p className="text-base text-forest">{t.thanks}</p>
+        <Button variant="brand-outline" size="pill" onClick={() => setStatus("idle")}>
+          {f.sendAnother}
+        </Button>
       </Card>
     );
   }
 
   return (
     <Card className="gap-0 border-0 p-6 shadow-md md:p-10">
-      <form onSubmit={handleSubmit} noValidate className="flex flex-col gap-6">
-        <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
-          <div>
-            <Label htmlFor="scan-name" className={labelClass}>
-              {t.name}
-            </Label>
-            <Input
-              id="scan-name"
+      <Form {...form}>
+        <form onSubmit={form.handleSubmit(onSubmit)} noValidate className="flex flex-col gap-6">
+          <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
+            <FormField
+              control={form.control}
               name="name"
-              autoComplete="name"
-              aria-invalid={!!errors.name}
-              aria-describedby={describedBy("name")}
-              className={cn(fieldClass, errors.name && errorFieldClass)}
+              render={({ field }) => (
+                <FormItem className="content-start">
+                  <FormLabel className={labelClass}>{t.name}</FormLabel>
+                  <FormControl>
+                    <Input autoComplete="name" aria-required className={fieldClass} {...field} />
+                  </FormControl>
+                  <FormMessage className={messageClass} />
+                </FormItem>
+              )}
             />
-            {errorText("name")}
-          </div>
-          <div>
-            <Label htmlFor="scan-email" className={labelClass}>
-              {t.email}
-            </Label>
-            <Input
-              id="scan-email"
+            <FormField
+              control={form.control}
               name="email"
-              type="email"
-              autoComplete="email"
-              aria-invalid={!!errors.email}
-              aria-describedby={describedBy("email", "scan-email-hint")}
-              className={cn(fieldClass, errors.email && errorFieldClass)}
+              render={({ field }) => (
+                <FormItem className="content-start">
+                  <FormLabel className={labelClass}>{t.email}</FormLabel>
+                  <FormControl>
+                    <Input
+                      type="email"
+                      autoComplete="email"
+                      aria-required
+                      className={fieldClass}
+                      {...field}
+                    />
+                  </FormControl>
+                  <FormDescription className="text-sm text-slate-green">
+                    {t.emailHint}
+                  </FormDescription>
+                  <FormMessage className={messageClass} />
+                </FormItem>
+              )}
             />
-            {errorText("email")}
-            <p id="scan-email-hint" className="mt-1 text-sm text-slate-green">
-              {t.emailHint}
-            </p>
           </div>
-        </div>
-        <div>
-          <Label htmlFor="scan-url" className={labelClass}>
-            {t.url}
-          </Label>
-          <Input
-            id="scan-url"
+
+          <FormField
+            control={form.control}
             name="url"
-            inputMode="url"
-            placeholder="https://"
-            aria-invalid={!!errors.url}
-            aria-describedby={describedBy("url")}
-            className={cn(fieldClass, errors.url && errorFieldClass)}
+            render={({ field }) => (
+              <FormItem>
+                <FormLabel className={labelClass}>{t.url}</FormLabel>
+                <FormControl>
+                  <Input
+                    inputMode="url"
+                    placeholder="https://"
+                    aria-required
+                    className={fieldClass}
+                    {...field}
+                  />
+                </FormControl>
+                <FormMessage className={messageClass} />
+              </FormItem>
+            )}
           />
-          {errorText("url")}
-        </div>
-        <fieldset>
-          <legend className={labelClass}>{t.reason}</legend>
-          <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
-            {t.reasons.map((reason, index) => (
-              <label
-                key={reason}
-                className="flex cursor-pointer items-center gap-3 rounded-md border border-gray-300 px-4 py-3 text-base text-forest has-checked:border-forest has-checked:bg-mist"
-              >
-                <input
-                  type="radio"
-                  name="reason"
-                  value={reason}
-                  defaultChecked={index === 0}
-                  className="size-4 accent-forest"
-                />
-                {reason}
-              </label>
-            ))}
-          </div>
-        </fieldset>
-        <div>
-          <label className="flex items-start gap-3 text-sm text-forest">
-            <input
-              type="checkbox"
-              name="consent"
-              aria-invalid={!!errors.consent}
-              aria-describedby={describedBy("consent")}
-              className="mt-1 size-4 accent-forest"
-            />
-            <span>{t.consent}</span>
-          </label>
-          {errorText("consent")}
-        </div>
-        <Button type="submit" variant="brand" size="pill" className="self-start py-3 text-base">
-          {t.submit}
-        </Button>
-      </form>
+
+          <FormField
+            control={form.control}
+            name="reason"
+            render={({ field }) => (
+              <FormItem>
+                <fieldset>
+                  <legend className={`${labelClass} mb-2`}>{t.reason}</legend>
+                  <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+                    {t.reasons.map((reason) => (
+                      <label
+                        key={reason}
+                        className="flex cursor-pointer items-center gap-3 rounded-md border border-gray-300 px-4 py-3 text-base text-forest transition-colors has-checked:border-forest has-checked:bg-mist"
+                      >
+                        <input
+                          type="radio"
+                          name={field.name}
+                          value={reason}
+                          checked={field.value === reason}
+                          onChange={() => field.onChange(reason)}
+                          onBlur={field.onBlur}
+                          className="size-4 accent-forest"
+                        />
+                        {reason}
+                      </label>
+                    ))}
+                  </div>
+                </fieldset>
+                <FormMessage className={messageClass} />
+              </FormItem>
+            )}
+          />
+
+          <FormField
+            control={form.control}
+            name="consent"
+            render={({ field }) => (
+              <FormItem>
+                <div className="flex items-start gap-3">
+                  <FormControl>
+                    <input
+                      type="checkbox"
+                      name={field.name}
+                      ref={field.ref}
+                      checked={field.value}
+                      onChange={(event) => field.onChange(event.target.checked)}
+                      onBlur={field.onBlur}
+                      aria-required
+                      className="mt-1 size-4 shrink-0 accent-forest"
+                    />
+                  </FormControl>
+                  <FormLabel className="text-sm leading-normal font-normal text-forest">
+                    {t.consent}
+                  </FormLabel>
+                </div>
+                <FormMessage className={messageClass} />
+              </FormItem>
+            )}
+          />
+
+          {status === "error" && (
+            <p role="alert" className="flex items-start gap-2 text-sm text-red-600">
+              <CircleAlert aria-hidden="true" className="mt-0.5 size-4 shrink-0" />
+              <span>
+                {f.error}{" "}
+                <a href={`mailto:${siteConfig.email}`} className="font-semibold underline">
+                  {siteConfig.email}
+                </a>
+                .
+              </span>
+            </p>
+          )}
+
+          <Button
+            type="submit"
+            variant="brand"
+            size="pill"
+            disabled={isSubmitting}
+            aria-busy={isSubmitting}
+            className="self-start py-3 text-base"
+          >
+            {isSubmitting && <Loader2 aria-hidden="true" className="animate-spin" />}
+            {isSubmitting ? f.sending : t.submit}
+          </Button>
+        </form>
+      </Form>
     </Card>
   );
 }

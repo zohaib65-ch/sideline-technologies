@@ -1,3 +1,5 @@
+import PageSchemas from "@/components/PageSchemas";
+import PageBreadcrumb from "@/components/sections/PageBreadcrumb";
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 
@@ -20,9 +22,11 @@ export default function ScanPage({ locale }: { locale: Locale }) {
 
   return (
     <main className="min-h-screen w-full bg-mist">
+      <PageSchemas page="scan" locale={locale} />
       <section className="w-full pt-16 pb-16 md:pt-24 md:pb-24">
         <div className="mx-auto flex w-full max-w-6xl flex-col gap-10 px-4 md:px-8">
           <div className="flex flex-col gap-6">
+            <PageBreadcrumb page="scan" locale={locale} className="mb-2" />
             <h1 className="text-3xl leading-[1.1] font-medium tracking-tight text-evergreen uppercase sm:text-4xl lg:text-5xl">
               {s.title}
             </h1>

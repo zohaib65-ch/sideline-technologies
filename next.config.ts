@@ -6,7 +6,6 @@ const nextConfig: NextConfig = {
   // re-enable on-demand image optimization.
   output: "export",
   // Lets a check build run beside the dev server without sharing .next.
-  distDir: process.env.NEXT_DIST_DIR || ".next",
   outputFileTracingRoot: __dirname,
   trailingSlash: true,
   images: {

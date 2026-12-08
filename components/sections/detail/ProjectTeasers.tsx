@@ -1,18 +1,35 @@
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 
-import ImagePlaceholder from "@/components/sections/detail/ImagePlaceholder";
+import Image from "next/image";
 import SectionHeading from "@/components/sections/detail/SectionHeading";
+import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
-import { projectTeasers } from "@/data/cases";
-import { ui } from "@/data/ui";
+import { projectImages, projectTeasers } from "@/data/cases";
 import { localeHref, type Locale } from "@/lib/i18n";
+import { cn } from "@/lib/utils";
 import type { ProjectTeaser, TeaserKey } from "@/types/content";
 
-function TeaserCard({ locale, project }: { locale: Locale; project: ProjectTeaser }) {
+function TeaserCard({
+  locale,
+  project,
+  image,
+}: {
+  locale: Locale;
+  project: ProjectTeaser;
+  image: string;
+}) {
   const card = (
     <Card className="h-full gap-4 rounded-2xl border-line-light bg-white pt-0 shadow-none transition-shadow group-hover:shadow-md">
-      <ImagePlaceholder label={ui[locale].detail.imageTodo} className="rounded-b-none border-0" />
+      <div className="relative aspect-[16/10] w-full overflow-hidden rounded-t-2xl bg-cloud">
+        <Image
+          src={image}
+          alt={`${project.title}: ${project.category}`}
+          fill
+          sizes="(min-width: 1024px) 33vw, (min-width: 768px) 50vw, 100vw"
+          className="object-cover transition-transform duration-500 group-hover:scale-[1.03]"
+        />
+      </div>
       <CardHeader className="gap-1">
         <CardTitle className="flex items-center justify-between gap-2 text-xl font-medium text-evergreen">
           <h3>{project.title}</h3>
@@ -39,20 +56,47 @@ interface ProjectTeasersProps {
   locale: Locale;
   title: string;
   projects: TeaserKey[];
+  text?: string;
+  /** Optional button under the cards, e.g. "All cases". */
+  action?: { label: string; href: string };
+  columns?: 2 | 3;
+  id?: string;
 }
 
-export default function ProjectTeasers({ locale, title, projects }: ProjectTeasersProps) {
+export default function ProjectTeasers({
+  locale,
+  title,
+  projects,
+  text,
+  action,
+  columns = 3,
+  id,
+}: ProjectTeasersProps) {
   return (
-    <section className="w-full py-16 md:py-24">
+    <section id={id} className="w-full scroll-mt-24 py-16 md:py-24">
       <div className="mx-auto w-full max-w-6xl px-4 md:px-8">
-        <SectionHeading title={title} />
-        <ul className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
+        <SectionHeading title={title} text={text} />
+        <ul
+          className={cn("grid grid-cols-1 gap-6 md:grid-cols-2", columns === 3 && "lg:grid-cols-3")}
+        >
           {projects.map((key) => (
             <li key={key}>
-              <TeaserCard locale={locale} project={projectTeasers[locale][key]} />
+              <TeaserCard
+                locale={locale}
+                project={projectTeasers[locale][key]}
+                image={projectImages[key]}
+              />
             </li>
           ))}
         </ul>
+        {action && (
+          <Button asChild variant="brand" size="pill" className="mt-10 py-3 text-base">
+            <Link href={localeHref(locale, action.href)}>
+              {action.label}
+              <ArrowUpRight aria-hidden="true" />
+            </Link>
+          </Button>
+        )}
       </div>
     </section>
   );

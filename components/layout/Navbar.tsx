@@ -17,10 +17,9 @@ export default function Navbar({ locale }: { locale: Locale }) {
   const [menuOpen, setMenuOpen] = useState<boolean>(false);
   const pathname = usePathname() ?? "/";
 
-  // Home is reached through the logo, so it isn't repeated in the link row.
-  const pageLinks = navLinks[locale].filter((link) => link.page !== "home");
+  const pageLinks = navLinks[locale];
 
-  // Transparent at the top of the page; solid gray once the user scrolls.
+  // Transparent at the top of the page; solid mist once the user scrolls.
   useEffect(() => {
     const handleScroll = () => setScrolled(window.scrollY > 0);
     handleScroll();
@@ -54,7 +53,7 @@ export default function Navbar({ locale }: { locale: Locale }) {
     <header
       className={cn(
         "fixed inset-x-0 top-0 z-40 transition-colors duration-300",
-        scrolled || menuOpen ? "bg-gray-200 shadow-sm" : "bg-transparent"
+        scrolled || menuOpen ? "bg-mist shadow-sm" : "bg-transparent"
       )}
     >
       <div className="mx-auto flex h-12 max-w-6xl items-center gap-8 px-4 md:h-16 md:px-8">
@@ -89,7 +88,7 @@ export default function Navbar({ locale }: { locale: Locale }) {
             size="pill"
             className="duration-300 hover:scale-105 hover:shadow-lg"
           >
-            <Link href={hrefFor("contact")}>{t.getInTouch}</Link>
+            <Link href={hrefFor("contact")}>{t.startProject}</Link>
           </Button>
         </nav>
 
@@ -102,7 +101,7 @@ export default function Navbar({ locale }: { locale: Locale }) {
             aria-label={menuOpen ? t.closeMenu : t.openMenu}
             aria-expanded={menuOpen}
             aria-controls="mobile-menu"
-            className="rounded text-forest hover:bg-gray-100 hover:text-forest"
+            className="rounded text-forest hover:bg-mint hover:text-forest"
           >
             {menuOpen ? (
               <X aria-hidden="true" className="size-7" />
@@ -117,7 +116,7 @@ export default function Navbar({ locale }: { locale: Locale }) {
         id="mobile-menu"
         aria-label={t.mobile}
         hidden={!menuOpen}
-        className="border-t border-black/5 bg-gray-200 px-4 pt-2 pb-6 shadow-sm md:px-8 lg:hidden"
+        className="border-t border-black/5 bg-mist px-4 pt-2 pb-6 shadow-sm md:px-8 lg:hidden"
       >
         <ul className="mx-auto flex max-w-6xl flex-col">
           {pageLinks.map((link) => {
@@ -136,7 +135,7 @@ export default function Navbar({ locale }: { locale: Locale }) {
           })}
         </ul>
         <Button asChild variant="brand" size="pill" className="mt-4 w-full py-3 text-base">
-          <Link href={hrefFor("contact")}>{t.getInTouch}</Link>
+          <Link href={hrefFor("contact")}>{t.startProject}</Link>
         </Button>
       </nav>
     </header>

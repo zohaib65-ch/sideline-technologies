@@ -8,7 +8,7 @@ import "@/styles/globals.css";
 
 // Shown for any unknown URL in either language, so the copy is bilingual.
 export const metadata: Metadata = {
-  title: "404 | Sideline Technologies",
+  title: "404 | Sideline",
   robots: { index: false },
 };
 

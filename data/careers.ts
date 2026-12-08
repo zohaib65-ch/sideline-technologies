@@ -1,19 +1,8 @@
+import { companyStats } from "@/data/about";
 import type { Localized, Stat, TitledItem, Vacancy } from "@/types/content";
 
-export const careerStats: Localized<Stat[]> = {
-  nl: [
-    { value: "300+", label: "Jaar gecombineerde ervaring" },
-    { value: "35+", label: "Teamleden" },
-    { value: "25+", label: "Succesvolle projecten" },
-    { value: "100%", label: "Terugkerende klanten" },
-  ],
-  en: [
-    { value: "300+", label: "Years of combined experience" },
-    { value: "35+", label: "Team members" },
-    { value: "25+", label: "Successful projects" },
-    { value: "100%", label: "Returning customers" },
-  ],
-};
+/** Same company numbers as the about page, so the site never contradicts itself. */
+export const careerStats: Localized<Stat[]> = companyStats;
 
 export const cultureValues: Localized<TitledItem[]> = {
   nl: [

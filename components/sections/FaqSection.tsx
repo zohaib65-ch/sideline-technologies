@@ -22,7 +22,7 @@ export default function FaqSection({ locale, items, title }: FaqSectionProps) {
   return (
     <section className="w-full py-16 md:py-20">
       <div className="mx-auto w-full max-w-6xl px-4 md:px-8">
-        <h2 className="my-10 text-left text-3xl font-medium text-evergreen md:text-5xl lg:text-6xl">
+        <h2 className="my-10 text-left text-3xl font-medium text-evergreen md:text-5xl">
           {title ?? ui[locale].faq.title}
         </h2>
         <Accordion
@@ -37,10 +37,10 @@ export default function FaqSection({ locale, items, title }: FaqSectionProps) {
               value={`faq-${index}`}
               className="border-gray-200 bg-white"
             >
-              <AccordionTrigger className="items-center rounded-none bg-cloud px-4 py-4 text-sm font-bold text-evergreen hover:no-underline focus-visible:ring-0 data-[state=open]:bg-white sm:px-5 sm:text-base md:px-6 md:py-5 md:text-lg [&>svg]:size-5 [&>svg]:translate-y-0 [&>svg]:text-evergreen">
+              <AccordionTrigger className="font-sm items-center rounded-none bg-cloud px-4 py-4 text-sm text-evergreen hover:no-underline focus-visible:ring-0 data-[state=open]:bg-white sm:px-5 sm:text-base md:px-6 md:py-5 md:text-lg [&>svg]:size-5 [&>svg]:translate-y-0 [&>svg]:text-evergreen">
                 {faq.question}
               </AccordionTrigger>
-              <AccordionContent className="px-4 pt-1 pb-4 text-sm font-normal text-slate-green sm:px-5 sm:pb-5 sm:text-base md:px-6 md:pb-6 md:text-lg">
+              <AccordionContent className="px-4 pt-1 pb-4 text-sm font-normal text-slate-green sm:px-5 sm:pb-5 md:px-6 md:pb-6">
                 {faq.answer}
               </AccordionContent>
             </AccordionItem>

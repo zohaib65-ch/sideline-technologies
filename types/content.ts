@@ -5,40 +5,15 @@ import type { Locale } from "@/lib/i18n";
 /** A value with one version per language. */
 export type Localized<T> = Record<Locale, T>;
 
-export interface Benefit {
-  number: string;
+export type ServiceKey = "codeguard" | "build" | "replace" | "team";
+
+/** One of the four services as shown in the overview cards. */
+export interface ServiceSummary {
+  key: ServiceKey;
   title: string;
   description: string;
-  points: string[];
-}
-
-export interface FeaturedProject {
-  title: string;
-  category: string;
-  image: string;
-}
-
-export interface CaseStudy {
-  title: string;
-  category: string;
-  image: string;
-  alt: string;
-  cardSide: "left" | "right";
-}
-
-export interface Testimonial {
-  name: string;
-  role: string;
-  rating: number;
-  text: string;
-}
-
-export interface Service {
-  /** Two-line heading, rendered with a line break between the parts. */
-  title: [string, string];
-  icon: string;
-  description: string;
-  tags: string[];
+  /** Locale-less path of the service page. */
+  href: string;
 }
 
 export interface Faq {
@@ -66,9 +41,53 @@ export interface Vacancy {
   datePosted: string;
 }
 
-export interface StorySection {
+interface TitledText {
   title: string;
-  paragraphs: string[];
+  text: string;
+}
+
+export interface HomeContent {
+  hero: {
+    title: string;
+    text: string;
+    start: TitledText & { eyebrow: string };
+    scan: TitledText & { eyebrow: string };
+  };
+  servicesTitle: string;
+  work: TitledText & { button: string };
+  codeguard: TitledText & { eyebrow: string; scanButton: string; moreLink: string };
+  about: TitledText & { moreLink: string };
+  start: TitledText;
+}
+
+export interface AboutContent {
+  title: string;
+  intro: string;
+  imageAlt: string;
+  facts: TitledText & { eyebrow: string; items: LabeledText[] };
+  promisesTitle: string;
+  story: TitledText;
+  together: TitledText & { eyebrow: string; points: Point[] };
+  numbersTitle: string;
+  officesTitle: string;
+  people: PeopleContent;
+}
+
+/** One person in a team block; without a photo the card shows their initials. */
+export interface Person {
+  name: string;
+  role: string;
+  text?: string;
+  /** Path under /public, e.g. "/images/team/paul.webp". */
+  photo?: string;
+}
+
+export interface PeopleContent {
+  title: string;
+  members: Person[];
+  /** Small line under the cards, e.g. who else will be added. */
+  note?: string;
+  links: { label: string; href: string }[];
 }
 
 /* ---- Detail pages (CodeGuard, scan, service and case pages) ---- */
@@ -149,8 +168,6 @@ export interface ScanContent {
     /** Subject of the e-mail the form opens; gets the application address appended. */
     mailSubject: string;
     thanks: string;
-    /** Validation messages shown under the fields. */
-    errors: { name: string; email: string; url: string; consent: string };
   };
   compareTitle: string;
   freeScan: TitledItem;

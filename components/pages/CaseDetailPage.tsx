@@ -1,21 +1,30 @@
+import PageSchemas from "@/components/PageSchemas";
+import PageBreadcrumb from "@/components/sections/PageBreadcrumb";
+import Image from "next/image";
 import Link from "next/link";
 import { ArrowUpRight, Quote } from "lucide-react";
 
 import CtaBanner from "@/components/sections/CtaBanner";
 import DetailHero from "@/components/sections/detail/DetailHero";
-import ImagePlaceholder from "@/components/sections/detail/ImagePlaceholder";
 import PointList from "@/components/sections/detail/PointList";
 import ProjectTeasers from "@/components/sections/detail/ProjectTeasers";
 import TalkSection from "@/components/sections/detail/TalkSection";
-import { caseDetails } from "@/data/cases";
+import { caseDetails, projectImages } from "@/data/cases";
 import { ui } from "@/data/ui";
-import { localeHref, type Locale } from "@/lib/i18n";
+import { localeHref, type Locale, type PageKey } from "@/lib/i18n";
 import type { CaseKey } from "@/types/content";
 
 interface CaseDetailPageProps {
   locale: Locale;
   caseKey: CaseKey;
 }
+
+const caseKeyPage = {
+  froy: "caseFroy",
+  ecostyle: "caseEcostyle",
+  hockeyfood: "caseHockeyfood",
+  lisa: "caseLisa",
+} as const satisfies Record<CaseKey, PageKey>;
 
 /** Shared template for the case pages under /work/. */
 export default function CaseDetailPage({ locale, caseKey }: CaseDetailPageProps) {
@@ -54,9 +63,24 @@ export default function CaseDetailPage({ locale, caseKey }: CaseDetailPageProps)
 
   return (
     <main className="min-h-screen w-full bg-mist">
-      <DetailHero eyebrow={eyebrow} title={c.title} lead={c.lead} />
+      <PageSchemas page={caseKeyPage[caseKey]} locale={locale} />
+      <DetailHero
+        breadcrumb={<PageBreadcrumb page={caseKeyPage[caseKey]} locale={locale} />}
+        eyebrow={eyebrow}
+        title={c.title}
+        lead={c.lead}
+      />
       <div className="mx-auto w-full max-w-6xl px-4 md:px-8">
-        <ImagePlaceholder label={t.imageTodo} />
+        <div className="relative aspect-[16/10] w-full overflow-hidden rounded-2xl bg-cloud">
+          <Image
+            src={projectImages[caseKey]}
+            alt={`${c.title}: ${c.category}`}
+            fill
+            priority
+            sizes="(min-width: 1152px) 1088px, 100vw"
+            className="object-cover"
+          />
+        </div>
       </div>
 
       <section className="w-full py-16 md:py-24">

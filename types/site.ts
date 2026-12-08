@@ -3,7 +3,10 @@
 export interface Office {
   city: string;
   country: string;
-  label: string;
+  /** Address lines as shown on the site, e.g. company, street, postcode + city. */
+  lines: string[];
+  street?: string;
+  postalCode?: string;
 }
 
 export interface SiteConfig {
@@ -12,6 +15,10 @@ export interface SiteConfig {
   url: string;
   email: string;
   phone: string;
+  phoneHref: string;
+  calendarUrl: string;
+  kvk: string;
+  vat: string;
   social: {
     linkedin: string;
     instagram: string;
@@ -23,6 +30,17 @@ export interface SiteConfig {
 export interface NavLink {
   label: string;
   page: import("@/lib/i18n").PageKey;
+}
+
+export interface FooterContent {
+  tagline: string;
+  contactTitle: string;
+  bookCall: string;
+  servicesTitle: string;
+  /** Locale-less paths; the footer prefixes them per language. */
+  services: { label: string; href: string }[];
+  careers: string;
+  codeguardLine: string;
 }
 
 export type SocialPlatform = "linkedin" | "instagram" | "facebook" | "x";

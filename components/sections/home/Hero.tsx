@@ -1,30 +1,75 @@
 import Link from "next/link";
+import { ArrowUpRight } from "lucide-react";
 
-import { Button } from "@/components/ui/button";
-import { ui } from "@/data/ui";
+import { homeContent } from "@/data/home";
 import { localeHref, pagePaths, type Locale } from "@/lib/i18n";
+import { cn } from "@/lib/utils";
+
+interface HeroCardProps {
+  href: string;
+  eyebrow: string;
+  title: string;
+  text: string;
+  dark?: boolean;
+}
+
+function HeroCard({ href, eyebrow, title, text, dark }: HeroCardProps) {
+  return (
+    <Link
+      href={href}
+      className={cn(
+        "group flex h-full flex-col gap-3 rounded-2xl p-6 transition duration-300 hover:-translate-y-0.5 hover:shadow-xl md:p-8",
+        dark ? "bg-abyss text-mint" : "border border-line-light bg-white text-slate-green"
+      )}
+    >
+      <span
+        className={cn(
+          "text-xs font-semibold tracking-wide uppercase",
+          dark ? "text-sage" : "text-slate-green"
+        )}
+      >
+        {eyebrow}
+      </span>
+      <span
+        className={cn(
+          "flex items-center justify-between gap-4 text-2xl font-medium tracking-tight md:text-3xl",
+          dark ? "text-white" : "text-evergreen"
+        )}
+      >
+        {title}
+        <span
+          className={cn(
+            "flex size-11 shrink-0 items-center justify-center rounded-full border transition-colors",
+            dark
+              ? "border-white/30 group-hover:bg-white group-hover:text-evergreen"
+              : "border-evergreen group-hover:bg-evergreen group-hover:text-white"
+          )}
+        >
+          <ArrowUpRight aria-hidden="true" className="size-5" />
+        </span>
+      </span>
+      <span className="text-base">{text}</span>
+    </Link>
+  );
+}
 
 export default function Hero({ locale }: { locale: Locale }) {
-  const t = ui[locale].home;
+  const t = homeContent[locale].hero;
   return (
-    <section className="relative -mt-12 flex min-h-svh w-full items-center justify-start overflow-hidden bg-mist pt-28 pb-8 md:-mt-16 md:pt-32 md:pb-12">
+    <section className="relative -mt-12 flex min-h-svh w-full items-center overflow-hidden bg-mist pt-28 pb-12 md:-mt-16 md:pt-36 md:pb-16">
       <div
         aria-hidden="true"
         className="hero-grain pointer-events-none absolute inset-0 z-0 opacity-15 blur-[1px] select-none"
       />
-      <div className="relative z-10 mx-auto mt-8 flex w-full max-w-6xl flex-col items-start px-4 pt-6 text-left md:px-8 md:pt-8">
-        <h1 className="mb-4 text-4xl leading-tight break-words text-ink uppercase sm:text-5xl md:mb-6 md:text-6xl lg:mb-8 lg:text-7xl lg:leading-[1.1] xl:text-8xl 2xl:text-9xl">
-          {t.heroTitle}
+      <div className="relative z-10 mx-auto flex w-full max-w-6xl flex-col gap-8 px-4 md:px-8">
+        <h1 className="max-w-5xl text-4xl leading-[1.05] font-medium tracking-tight text-ink uppercase sm:text-5xl md:text-6xl lg:text-7xl">
+          {t.title}
         </h1>
-        <p className="mb-6 max-w-xl text-sm text-ink sm:text-base md:mb-8 md:text-lg">
-          {t.heroText}
-        </p>
-        <Button
-          asChild
-          className="h-auto bg-ink px-6 py-3 text-base font-medium text-white duration-300 hover:bg-evergreen-hover sm:px-7 sm:text-lg md:px-8 md:py-4"
-        >
-          <Link href={localeHref(locale, pagePaths.contact)}>{t.heroButton}</Link>
-        </Button>
+        <p className="max-w-3xl text-base text-ink md:text-lg">{t.text}</p>
+        <div className="grid grid-cols-1 gap-4 md:grid-cols-2 md:gap-6">
+          <HeroCard href={localeHref(locale, pagePaths.contact)} dark {...t.start} />
+          <HeroCard href={localeHref(locale, pagePaths.scan)} {...t.scan} />
+        </div>
       </div>
     </section>
   );

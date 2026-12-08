@@ -26,12 +26,6 @@ export const scanContent: Localized<ScanContent> = {
       submit: "Vraag de gratis scan aan",
       mailSubject: "Aanvraag gratis externe scan",
       thanks: "[TODO: content from client] Bevestigingstekst na het versturen van de aanvraag",
-      errors: {
-        name: "Vul je naam in.",
-        email: "Vul een geldig zakelijk e-mailadres in.",
-        url: "Vul een geldig adres in, bijvoorbeeld https://app.jouwbedrijf.nl.",
-        consent: "Geef toestemming om de scan uit te voeren.",
-      },
     },
     compareTitle: "Wat de scan wel en niet is",
     freeScan: {
@@ -75,12 +69,6 @@ export const scanContent: Localized<ScanContent> = {
       submit: "Request the free scan",
       mailSubject: "Request for a free external scan",
       thanks: "[TODO: content from client] Confirmation text after the request is sent",
-      errors: {
-        name: "Please enter your name.",
-        email: "Please enter a valid business email address.",
-        url: "Please enter a valid address, for example https://app.yourcompany.com.",
-        consent: "Please give permission to run the scan.",
-      },
     },
     compareTitle: "What the scan is and is not",
     freeScan: {

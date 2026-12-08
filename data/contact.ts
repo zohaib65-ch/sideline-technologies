@@ -1,5 +1,6 @@
 import type { Localized } from "@/types/content";
-import type { ContactFormValues, FieldConfig, FieldName } from "@/types/contact";
+import type { ContactFormInput } from "@/lib/validation/contact";
+import type { FieldConfig, FieldName } from "@/types/contact";
 
 /** Maximum characters accepted per field (also enforced by the inputs). */
 export const contactMaxLength: Record<FieldName, number> = {
@@ -64,7 +65,7 @@ export const contactFields: Localized<FieldConfig[]> = {
   en: fieldBase.map((field) => ({ ...field, ...fieldText.en[field.id] })),
 };
 
-export const contactInitialValues: ContactFormValues = {
+export const contactInitialValues: ContactFormInput = {
   name: "",
   email: "",
   phone: "",

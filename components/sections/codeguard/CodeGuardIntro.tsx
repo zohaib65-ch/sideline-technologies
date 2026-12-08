@@ -1,11 +1,11 @@
 import Link from "next/link";
 import { ArrowUpRight, ShieldCheck } from "lucide-react";
 
+import ClientStrip from "@/components/sections/ClientStrip";
 import DetailHero from "@/components/sections/detail/DetailHero";
 import NumberedCards from "@/components/sections/detail/NumberedCards";
 import SectionHeading from "@/components/sections/detail/SectionHeading";
 import { Button } from "@/components/ui/button";
-import { clientNames } from "@/data/cases";
 import { codeguardContent } from "@/data/codeguard";
 import { ui } from "@/data/ui";
 import { localeHref, pagePaths, type Locale } from "@/lib/i18n";
@@ -78,21 +78,7 @@ export default function CodeGuardIntro({ locale }: { locale: Locale }) {
             </li>
           </ul>
         </nav>
-        <div className="flex flex-col gap-4 border-t border-line pt-8">
-          <p className="text-xs font-semibold tracking-wide text-slate-green uppercase">
-            {t.clientsLabel}
-          </p>
-          <ul className="grid grid-cols-2 gap-px overflow-hidden rounded-2xl border border-line-light bg-line-light sm:grid-cols-3 lg:grid-cols-6">
-            {clientNames.map((name) => (
-              <li
-                key={name}
-                className="flex items-center justify-center bg-mist px-4 py-6 text-lg font-medium text-evergreen"
-              >
-                {name}
-              </li>
-            ))}
-          </ul>
-        </div>
+        <ClientStrip locale={locale} className="border-t border-line pt-8" />
       </div>
 
       <section id="probleem" className="w-full scroll-mt-24 py-16 md:py-24">
