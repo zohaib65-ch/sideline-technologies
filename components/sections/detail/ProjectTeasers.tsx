@@ -2,12 +2,14 @@ import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 
 import Image from "next/image";
+import ShowMoreList from "@/components/sections/detail/ShowMoreList";
 import SectionHeading from "@/components/sections/detail/SectionHeading";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { projectImages, projectTeasers } from "@/data/cases";
 import { localeHref, type Locale } from "@/lib/i18n";
 import { cn } from "@/lib/utils";
+import { ui } from "@/data/ui";
 import type { ProjectTeaser, TeaserKey } from "@/types/content";
 
 function TeaserCard({
@@ -61,6 +63,8 @@ interface ProjectTeasersProps {
   action?: { label: string; href: string };
   columns?: 2 | 3;
   id?: string;
+  /** Show only this many cards, with a button (labelled `title`) that reveals the rest. */
+  initialCount?: number;
 }
 
 export default function ProjectTeasers({
@@ -71,24 +75,33 @@ export default function ProjectTeasers({
   action,
   columns = 3,
   id,
+  initialCount,
 }: ProjectTeasersProps) {
+  const gridClass = cn("grid grid-cols-1 gap-6 md:grid-cols-2", columns === 3 && "lg:grid-cols-3");
+  const items = projects.map((key) => (
+    <li key={key}>
+      <TeaserCard
+        locale={locale}
+        project={projectTeasers[locale][key]}
+        image={projectImages[key]}
+      />
+    </li>
+  ));
   return (
     <section id={id} className="w-full scroll-mt-24 py-16 md:py-24">
       <div className="mx-auto w-full max-w-6xl px-4 md:px-8">
         <SectionHeading title={title} text={text} />
-        <ul
-          className={cn("grid grid-cols-1 gap-6 md:grid-cols-2", columns === 3 && "lg:grid-cols-3")}
-        >
-          {projects.map((key) => (
-            <li key={key}>
-              <TeaserCard
-                locale={locale}
-                project={projectTeasers[locale][key]}
-                image={projectImages[key]}
-              />
-            </li>
-          ))}
-        </ul>
+        {initialCount ? (
+          <ShowMoreList
+            items={items}
+            initial={initialCount}
+            label={title}
+            lessLabel={ui[locale].detail.showLess}
+            className={gridClass}
+          />
+        ) : (
+          <ul className={gridClass}>{items}</ul>
+        )}
         {action && (
           <Button asChild variant="brand" size="pill" className="mt-10 py-3 text-base">
             <Link href={localeHref(locale, action.href)}>

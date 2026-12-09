@@ -2,7 +2,6 @@ import PageSchemas from "@/components/PageSchemas";
 import CtaBanner from "@/components/sections/CtaBanner";
 import ProjectTeasers from "@/components/sections/detail/ProjectTeasers";
 import TalkSection from "@/components/sections/detail/TalkSection";
-import { featuredCases } from "@/data/home";
 import { ui } from "@/data/ui";
 import type { Locale } from "@/lib/i18n";
 
@@ -20,8 +19,9 @@ export default function WorkPage({ locale }: { locale: Locale }) {
       <ProjectTeasers
         locale={locale}
         title={ui[locale].detail.allCases}
-        projects={[...featuredCases, "tennisfood", "vandaglas"]}
+        projects={["froy", "ecostyle", "tennisfood", "hockeyfood", "vandaglas", "lisa"]}
         columns={2}
+        initialCount={4}
       />
       <TalkSection locale={locale} />
       <CtaBanner spaced={false} locale={locale} eyebrow={ui[locale].cta.eyebrowWork} />

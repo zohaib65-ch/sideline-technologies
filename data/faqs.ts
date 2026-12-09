@@ -35,7 +35,7 @@ export const faqs: Localized<Faq[]> = {
     {
       question: "Hoe beginnen we?",
       answer:
-        "Twintig minuten met Paul. Daarna weet je waar je begint en wanneer we kunnen starten.",
+        "Twintig minuten met ons. Daarna weet je waar je begint en wanneer we kunnen starten.",
     },
   ],
   en: [
@@ -65,7 +65,7 @@ export const faqs: Localized<Faq[]> = {
     },
     {
       question: "How do we get started?",
-      answer: "Twenty minutes with Paul. Afterwards you know where to start and when we can begin.",
+      answer: "Twenty minutes with us. Afterwards you know where to start and when we can begin.",
     },
   ],
 };

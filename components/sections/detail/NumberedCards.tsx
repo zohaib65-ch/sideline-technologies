@@ -8,6 +8,8 @@ import type { NumberedItem } from "@/types/content";
 interface NumberedCardsProps {
   items: (NumberedItem & { extra?: React.ReactNode })[];
   columns?: 2 | 3 | 4;
+  /** Put the small label under the title instead of next to the number. */
+  metaAfterTitle?: boolean;
 }
 
 const columnClass = {
@@ -17,7 +19,11 @@ const columnClass = {
 };
 
 /** Cards numbered 01, 02, … with an optional small label (e.g. a duration). */
-export default function NumberedCards({ items, columns = 3 }: NumberedCardsProps) {
+export default function NumberedCards({
+  items,
+  columns = 3,
+  metaAfterTitle = false,
+}: NumberedCardsProps) {
   return (
     <ol className={cn("grid grid-cols-1 gap-6", columnClass[columns])}>
       {items.map((item, index) => (
@@ -28,7 +34,7 @@ export default function NumberedCards({ items, columns = 3 }: NumberedCardsProps
                 <span className="text-sm font-semibold text-slate-green">
                   {String(index + 1).padStart(2, "0")}
                 </span>
-                {item.meta && (
+                {item.meta && !metaAfterTitle && (
                   <Badge variant="outline" className="border-line text-slate-green uppercase">
                     {item.meta}
                   </Badge>
@@ -37,6 +43,11 @@ export default function NumberedCards({ items, columns = 3 }: NumberedCardsProps
               <CardTitle className="text-xl leading-tight font-medium text-evergreen md:text-2xl">
                 <h3>{item.title}</h3>
               </CardTitle>
+              {item.meta && metaAfterTitle && (
+                <Badge variant="outline" className="border-line text-slate-green uppercase">
+                  {item.meta}
+                </Badge>
+              )}
             </CardHeader>
             <CardContent className="flex flex-col gap-4 text-base text-slate-green">
               <p>{item.text}</p>

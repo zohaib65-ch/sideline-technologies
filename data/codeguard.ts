@@ -23,6 +23,7 @@ const snippets = {
 export const codeguardContent: Localized<CodeGuardContent> = {
   nl: {
     hero: {
+      eyebrow: "VOOR SOFTWARE DIE MET AI IS GEBOUWD",
       title: "Je grootste klant vraagt of je software veilig is. Kun je het aantonen?",
       lead: "Wij meten je software van binnen en van buiten, lossen op wat er mis is en bewaken het daarna. Je krijgt een rapport dat je kunt doorsturen naar je klant, je investeerder of je auditor. Vaste prijs, vooraf bekend.",
       primary: "Zie wat een hacker ziet",
@@ -151,8 +152,8 @@ export const codeguardContent: Localized<CodeGuardContent> = {
           { label: "Inrichting", verdict: "Matig" },
         ],
         findings: [
-          "Kritiek · Klant A kan facturen van klant B opvragen door een nummer in de adresbalk te wijzigen.",
-          "Hoog · Via het wachtwoord-vergeten-formulier is het account van een ander over te nemen.",
+          "KRITIEK · Klant A kan facturen van klant B opvragen door een nummer in de adresbalk te wijzigen.",
+          "HOOG · Via het wachtwoord-vergeten-formulier is het account van een ander over te nemen.",
         ],
       },
       realFinding: {
@@ -333,7 +334,6 @@ export const codeguardContent: Localized<CodeGuardContent> = {
             ["Laag", "Binnen 1 werkdag", "In het volgende rapport"],
           ],
         },
-        note: "Reactietijden gelden binnen kantoortijd: maandag tot en met vrijdag, 09:00–17:00 CET.",
       },
       verifiable: {
         title: "We meten én we bouwen. Daarom maken we het controleerbaar",
@@ -434,6 +434,7 @@ export const codeguardContent: Localized<CodeGuardContent> = {
   },
   en: {
     hero: {
+      eyebrow: "FOR SOFTWARE BUILT WITH AI",
       title: "Your biggest customer asks if your software is secure. Can you prove it?",
       lead: "We assess your software from the inside and the outside, fix what is wrong and keep watching it afterwards. You get a report you can forward to your customer, your investor or your auditor. Fixed price, agreed up front.",
       primary: "See what a hacker sees",
@@ -561,8 +562,8 @@ export const codeguardContent: Localized<CodeGuardContent> = {
           { label: "Configuration", verdict: "Moderate" },
         ],
         findings: [
-          "Critical · Customer A can request customer B's invoices by changing a number in the address bar.",
-          "High · The forgotten-password form lets you take over someone else's account.",
+          "CRITICAL · Customer A can request customer B's invoices by changing a number in the address bar.",
+          "HIGH · The forgotten-password form lets you take over someone else's account.",
         ],
       },
       realFinding: {
@@ -589,7 +590,7 @@ export const codeguardContent: Localized<CodeGuardContent> = {
           title: "Watch",
           text: "One of our engineers reviews every change before it goes live, and the whole system every week. We report; we change nothing ourselves.",
           deliverable:
-            "You get: an alert within four hours, during office hours, for a critical vulnerability, and a monthly report.",
+            "You get: an alert within four hours for a critical vulnerability, and a monthly report.",
         },
         {
           title: "Care",
@@ -747,7 +748,6 @@ export const codeguardContent: Localized<CodeGuardContent> = {
             ["Low", "Within 1 working day", "In the next report"],
           ],
         },
-        note: "Response times apply within office hours: Monday to Friday, 09:00–17:00 CET.",
       },
       verifiable: {
         title: "We assess and we build. That's why we make it verifiable",
@@ -768,7 +768,7 @@ export const codeguardContent: Localized<CodeGuardContent> = {
         "A risk register: who accepted which risk, and why",
         "One retest after your fixes",
         "Three months of Watch: every change checked, a scan every week",
-        "Alert within four hours for a critical vulnerability, during office hours",
+        "Alert within four hours for a critical vulnerability",
       ],
       guarantee: {
         label: "Our guarantee",

@@ -70,10 +70,10 @@ export interface AboutContent {
 
 /** One person in a team block; without a photo the card shows their initials. */
 export interface Person {
-  name: string;
-  role: string;
+  name?: string;
+  role?: string;
   text?: string;
-  /** Path under /public, e.g. "/images/team/paul.webp". */
+  /** Path under /public, e.g. "/images/team/name.webp". */
   photo?: string;
 }
 
@@ -148,6 +148,7 @@ export interface TableData {
 }
 
 export interface ScanContent {
+  eyebrow: string;
   title: string;
   lead: string;
   points: string[];
@@ -180,6 +181,7 @@ export interface LabeledText {
 
 export interface CodeGuardContent {
   hero: {
+    eyebrow: string;
     title: string;
     lead: string;
     primary: string;
@@ -235,7 +237,7 @@ export interface CodeGuardContent {
     title: string;
     text: string;
     groups: { title: string; items: string[] }[];
-    incidents: { title: string; table: TableData; note: string };
+    incidents: { title: string; table: TableData };
     verifiable: TitledItem;
   };
   pricing: {

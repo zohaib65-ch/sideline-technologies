@@ -205,7 +205,7 @@ export const caseDetails: Localized<Record<CaseKey, CaseDetail>> = {
     vandaglas: {
       title: "Vandaglas",
       category: "Meten, bewaken en uitbreiden",
-      service: { label: "CodeGuard", href: pagePaths.codeguard },
+      service: { label: "Meten, bewaken en uitbreiden", href: pagePaths.serviceReplace },
       lead: "Een met AI gebouwd platform: eerst gemeten, nu bewaakt, onderhouden en uitgebouwd.",
       ask: "Een eigen platform, gebouwd met AI-tools, om bestellingen te verwerken uit e-mails, bijlagen en klantgegevens. Het werkte, en het team wilde verder bouwen. Maar niemand wist precies hoe veilig het was.",
       did: [
@@ -340,7 +340,7 @@ export const caseDetails: Localized<Record<CaseKey, CaseDetail>> = {
     vandaglas: {
       title: "Vandaglas",
       category: "Assess, watch and extend",
-      service: { label: "CodeGuard", href: pagePaths.codeguard },
+      service: { label: "Assess, watch and extend", href: pagePaths.serviceReplace },
       lead: "A platform built with AI: first assessed, now monitored, maintained and extended.",
       ask: "An in-house platform built with AI tools, to process orders from emails, attachments and customer data. It worked, and the team wanted to keep building. But nobody knew exactly how secure it was.",
       did: [

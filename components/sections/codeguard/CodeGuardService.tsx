@@ -18,7 +18,7 @@ export default function CodeGuardService({ locale }: { locale: Locale }) {
       <section id="werkt" className="w-full scroll-mt-24 py-16 md:py-24">
         <div className="mx-auto w-full max-w-6xl px-4 md:px-8">
           <SectionHeading title={process.title} text={process.text} />
-          <NumberedCards items={process.steps} columns={2} />
+          <NumberedCards items={process.steps} columns={2} metaAfterTitle />
           <div className="mt-6 grid grid-cols-1 items-center gap-6 md:grid-cols-2">
             <p className="text-lg font-medium text-evergreen md:text-xl">{process.nothingNote}</p>
             <LabeledNote note={process.teamCost} />

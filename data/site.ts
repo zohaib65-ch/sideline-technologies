@@ -11,7 +11,7 @@ export const siteConfig: SiteConfig = {
   email: "hello@sideline.nl",
   phone: "+31 70 204 2140",
   phoneHref: "tel:+31702042140",
-  // TODO: content from client – placeholder until Paul's calendar link is supplied.
+  // TODO: content from client – placeholder until the calendar link is supplied.
   calendarUrl: "",
   kvk: "95012419",
   vat: "NL866971452B01",

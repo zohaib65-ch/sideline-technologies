@@ -7,7 +7,32 @@ import { Button } from "@/components/ui/button";
 import { localeHref, type Locale } from "@/lib/i18n";
 import type { PeopleContent, Person } from "@/types/content";
 
+/** Highlights "[...]" placeholder text the way the reference does. */
+function WithPlaceholders({ text }: { text: string }) {
+  return text.split(/(\[[^\]]+\])/).map((part, index) =>
+    part.startsWith("[") ? (
+      <span key={index} className="rounded-[3px] bg-[#FFF4D6] px-1 text-[#8A6D1F] normal-case">
+        {part}
+      </span>
+    ) : (
+      part
+    )
+  );
+}
+
 function PersonCard({ person }: { person: Person }) {
+  // A card with only a text is a placeholder note, as in the reference.
+  if (!person.name) {
+    return (
+      <li className="flex h-full flex-col rounded-2xl border border-line-light bg-white p-6 md:p-7">
+        {person.text && (
+          <p className="text-base text-slate-green">
+            <WithPlaceholders text={person.text} />
+          </p>
+        )}
+      </li>
+    );
+  }
   return (
     <li className="flex h-full flex-col gap-5 rounded-2xl border border-line-light bg-white p-6 transition-colors duration-300 hover:border-sage md:p-7">
       {person.photo ? (
@@ -27,10 +52,14 @@ function PersonCard({ person }: { person: Person }) {
         </span>
       )}
       <div className="flex flex-col gap-1">
-        <h3 className="text-xl font-medium text-evergreen">{person.name}</h3>
-        <p className="text-xs font-medium tracking-wide text-slate-green uppercase">
-          {person.role}
-        </p>
+        <h3 className="text-xl font-medium text-evergreen">
+          <WithPlaceholders text={person.name} />
+        </h3>
+        {person.role && (
+          <p className="text-xs font-medium tracking-wide text-slate-green uppercase">
+            <WithPlaceholders text={person.role} />
+          </p>
+        )}
       </div>
       {person.text && <p className="text-base text-slate-green">{person.text}</p>}
     </li>
@@ -51,7 +80,7 @@ export default function PeopleSection({
         <SectionHeading title={content.title} />
         <ul className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
           {content.members.map((person, index) => (
-            <PersonCard key={`${person.name}-${index}`} person={person} />
+            <PersonCard key={`${person.name ?? "note"}-${index}`} person={person} />
           ))}
         </ul>
         {content.note && <p className="mt-6 text-sm text-slate-green">{content.note}</p>}

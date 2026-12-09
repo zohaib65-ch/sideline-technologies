@@ -18,7 +18,7 @@ interface TalkSectionProps {
   id?: string;
 }
 
-/** Call-with-Paul block: calendar button, phone number and optionally the free scan. */
+/** Book-a-call block: calendar button, phone number and optionally the free scan. */
 export default function TalkSection({ locale, title, text, note, showScan, id }: TalkSectionProps) {
   const t = ui[locale].detail;
   return (

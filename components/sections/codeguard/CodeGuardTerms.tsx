@@ -10,9 +10,9 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { codeguardContent } from "@/data/codeguard";
 import { localeHref, pagePaths, type Locale } from "@/lib/i18n";
 
-/** Existing tools, agreements, pricing and the free-scan call to action. */
+/** Existing tools, agreements and pricing. */
 export default function CodeGuardTerms({ locale }: { locale: Locale }) {
-  const { tools, agreements, pricing, scanBlock } = codeguardContent[locale];
+  const { tools, agreements, pricing } = codeguardContent[locale];
 
   return (
     <>
@@ -44,7 +44,6 @@ export default function CodeGuardTerms({ locale }: { locale: Locale }) {
             {agreements.incidents.title}
           </h3>
           <DataTable table={agreements.incidents.table} caption={agreements.incidents.title} />
-          <p className="mt-4 text-sm text-slate-green">{agreements.incidents.note}</p>
           <div className="mt-16 max-w-4xl">
             <SectionHeading
               as="h3"
@@ -73,6 +72,7 @@ export default function CodeGuardTerms({ locale }: { locale: Locale }) {
               </CardContent>
             </Card>
             <div className="flex flex-col gap-8">
+              <LabeledNote note={pricing.guarantee} />
               <dl className="flex flex-1 flex-col justify-between divide-y divide-line rounded-2xl bg-white px-6 py-2 md:px-8">
                 {pricing.prices.map((price) => (
                   <div key={price.label} className="flex justify-between gap-4 py-4 text-base">
@@ -81,7 +81,6 @@ export default function CodeGuardTerms({ locale }: { locale: Locale }) {
                   </div>
                 ))}
               </dl>
-              <LabeledNote note={pricing.guarantee} />
             </div>
           </div>
           <ul className="mt-8 grid grid-cols-1 gap-6 md:grid-cols-3">
@@ -106,27 +105,33 @@ export default function CodeGuardTerms({ locale }: { locale: Locale }) {
           <p className="mt-6 text-sm text-slate-green">{pricing.bandsNote}</p>
         </div>
       </section>
-
-      <section className="w-full bg-abyss py-16 md:py-24">
-        <div className="mx-auto w-full max-w-6xl px-4 md:px-8">
-          <SectionHeading
-            tone="dark"
-            eyebrow={scanBlock.eyebrow}
-            title={scanBlock.title}
-            text={scanBlock.text}
-          />
-          <Button
-            asChild
-            size="pill"
-            className="rounded-full bg-white py-3 text-base text-evergreen hover:bg-mint"
-          >
-            <Link href={localeHref(locale, pagePaths.scan)}>
-              <BadgeCheck aria-hidden="true" />
-              {scanBlock.button}
-            </Link>
-          </Button>
-        </div>
-      </section>
     </>
+  );
+}
+
+/** The free-scan call to action (after the questions, as in the reference). */
+export function CodeGuardScanBlock({ locale }: { locale: Locale }) {
+  const { scanBlock } = codeguardContent[locale];
+  return (
+    <section className="w-full bg-abyss py-16 md:py-24">
+      <div className="mx-auto w-full max-w-6xl px-4 md:px-8">
+        <SectionHeading
+          tone="dark"
+          eyebrow={scanBlock.eyebrow}
+          title={scanBlock.title}
+          text={scanBlock.text}
+        />
+        <Button
+          asChild
+          size="pill"
+          className="rounded-full bg-white py-3 text-base text-evergreen hover:bg-mint"
+        >
+          <Link href={localeHref(locale, pagePaths.scan)}>
+            <BadgeCheck aria-hidden="true" />
+            {scanBlock.button}
+          </Link>
+        </Button>
+      </div>
+    </section>
   );
 }

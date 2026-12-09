@@ -2,6 +2,7 @@ import type { Localized, ScanContent } from "@/types/content";
 
 export const scanContent: Localized<ScanContent> = {
   nl: {
+    eyebrow: "GRATIS EXTERNE SCAN",
     title: "Wat ziet een hacker als hij naar jouw software kijkt?",
     lead: "Vul het formulier in. Binnen twee werkdagen krijg je de uitkomst in gewone taal, zonder dat je ons toegang tot je code geeft.",
     points: [
@@ -47,6 +48,7 @@ export const scanContent: Localized<ScanContent> = {
     },
   },
   en: {
+    eyebrow: "FREE EXTERNAL SCAN",
     title: "What does a hacker see when they look at your software?",
     lead: "Fill in the form. Within two working days you get the result in plain language, without giving us access to your code.",
     points: [

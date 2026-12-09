@@ -43,8 +43,8 @@ export function pageMetadata(page: PageKey, locale: Locale): Metadata {
   const { title, description } = pageSeo[locale][page];
   const url = localeHref(locale, pagePaths[page]);
   const image = { url: ogImagePath(page, locale), width: 1200, height: 630, alt: title };
-  // The home title already contains the brand name, so skip the template there.
-  const fullTitle = page === "home" ? { absolute: title } : title;
+  // Titles copied from the reference ("Werk · Sideline") are complete, so skip the template.
+  const fullTitle = title.includes(" · ") ? { absolute: title } : title;
 
   return {
     title: fullTitle,

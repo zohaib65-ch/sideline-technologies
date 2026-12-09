@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { ArrowUpRight, ShieldCheck } from "lucide-react";
+import { ArrowUpRight } from "lucide-react";
 
 import ClientStrip from "@/components/sections/ClientStrip";
 import DetailHero from "@/components/sections/detail/DetailHero";
@@ -19,16 +19,7 @@ export default function CodeGuardIntro({ locale }: { locale: Locale }) {
 
   return (
     <>
-      <DetailHero
-        eyebrow={
-          <span className="inline-flex items-center gap-2">
-            <ShieldCheck aria-hidden="true" className="size-5" />
-            CodeGuard
-          </span>
-        }
-        title={c.hero.title}
-        lead={c.hero.lead}
-      >
+      <DetailHero eyebrow={c.hero.eyebrow} title={c.hero.title} lead={c.hero.lead}>
         <div className="flex flex-col gap-4 sm:flex-row sm:items-center">
           <Button asChild variant="brand" size="pill" className="py-3 text-base">
             <Link href={localeHref(locale, pagePaths.scan)}>{c.hero.primary}</Link>
@@ -51,35 +42,36 @@ export default function CodeGuardIntro({ locale }: { locale: Locale }) {
       <div className="mx-auto flex w-full max-w-6xl flex-col gap-10 px-4 md:px-8">
         <nav
           aria-label={t.onThisPage}
-          className="flex flex-col gap-4 rounded-2xl bg-white p-4 md:flex-row md:items-center md:gap-6 md:px-6"
+          className="flex flex-col gap-4 border-y border-line py-4 md:flex-row md:items-center md:justify-between md:gap-8"
         >
-          <p className="shrink-0 text-xs font-semibold tracking-wide text-slate-green uppercase">
-            {t.onThisPage}
-          </p>
-          <ul className="flex flex-wrap gap-2 text-sm font-medium text-evergreen uppercase">
-            {c.sectionNav.map((item) => (
-              <li key={item.id}>
-                <a
-                  href={`#${item.id}`}
-                  className="inline-flex rounded-full border border-line-light px-4 py-2 transition-colors hover:border-evergreen hover:bg-mist"
-                >
-                  {item.label}
-                </a>
-              </li>
-            ))}
-            <li>
-              <Link
-                href={localeHref(locale, pagePaths.scan)}
-                className="inline-flex items-center gap-1 rounded-full bg-evergreen px-4 py-2 text-white transition-colors hover:bg-abyss"
-              >
-                {c.scanNavLabel}
-                <ArrowUpRight aria-hidden="true" className="size-4" />
-              </Link>
-            </li>
-          </ul>
+          <div className="flex flex-col gap-3 md:flex-row md:items-center md:gap-8">
+            <p className="shrink-0 text-xs font-semibold tracking-[0.12em] text-slate-green uppercase">
+              {t.onThisPage}
+            </p>
+            <ul className="flex flex-wrap gap-x-6 gap-y-2 text-sm font-medium tracking-wide text-evergreen uppercase">
+              {c.sectionNav.map((item) => (
+                <li key={item.id}>
+                  <a
+                    href={`#${item.id}`}
+                    className="inline-flex py-2 underline-offset-[6px] transition-colors hover:text-abyss hover:underline"
+                  >
+                    {item.label}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </div>
+          <Link
+            href={localeHref(locale, pagePaths.scan)}
+            className="inline-flex shrink-0 items-center gap-1 self-start rounded-full bg-evergreen px-5 py-2.5 text-sm font-medium tracking-wide text-white uppercase transition-colors hover:bg-abyss md:self-auto"
+          >
+            {c.scanNavLabel}
+            <ArrowUpRight aria-hidden="true" className="size-4" />
+          </Link>
         </nav>
-        <ClientStrip locale={locale} className="border-t border-line pt-8" />
       </div>
+
+      <ClientStrip locale={locale} band className="mt-10" />
 
       <section id="probleem" className="w-full scroll-mt-24 py-16 md:py-24">
         <div className="mx-auto w-full max-w-6xl px-4 md:px-8">

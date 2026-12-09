@@ -27,6 +27,9 @@ export default function ScanPage({ locale }: { locale: Locale }) {
         <div className="mx-auto flex w-full max-w-6xl flex-col gap-10 px-4 md:px-8">
           <div className="flex flex-col gap-6">
             <PageBreadcrumb page="scan" locale={locale} className="mb-2" />
+            <p className="-mb-2 text-[13px] tracking-[.12em] text-slate-green uppercase">
+              {s.eyebrow}
+            </p>
             <h1 className="text-3xl leading-[1.1] font-medium tracking-tight text-evergreen uppercase sm:text-4xl lg:text-5xl">
               {s.title}
             </h1>

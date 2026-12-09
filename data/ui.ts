@@ -52,7 +52,7 @@ const en = {
   contact: {
     title: "Let's talk",
     subtitle: "Tell us about your project. We'll tell you honestly if we can help.",
-    callTitle: "Book a 20-minute call with Paul",
+    callTitle: "Book a 20-minute call with us",
     callText: "Afterwards you know where to start and when we can begin.",
     callButton: "Pick a time in the calendar",
     phoneLabel: "Phone",
@@ -94,6 +94,7 @@ const en = {
     bookCall: "Book a call",
     scanButton: "See what a hacker sees",
     allCases: "All cases",
+    showLess: "Show less",
     clientsLabel: "We built or checked software for",
     onThisPage: "On this page",
     ask: "The ask",
@@ -160,7 +161,7 @@ const nl: UiStrings = {
   contact: {
     title: "Laten we praten",
     subtitle: "Vertel ons over je project. We zeggen je eerlijk of we kunnen helpen.",
-    callTitle: "Plan een gesprek van twintig minuten met Paul",
+    callTitle: "Plan een gesprek van twintig minuten met ons",
     callText: "Daarna weet je waar je begint en wanneer we kunnen starten.",
     callButton: "Kies een moment in de agenda",
     phoneLabel: "Telefoon",
@@ -202,6 +203,7 @@ const nl: UiStrings = {
     bookCall: "Plan een gesprek",
     scanButton: "Zie wat een hacker ziet",
     allCases: "Alle cases",
+    showLess: "Minder tonen",
     clientsLabel: "Wij bouwden of controleerden software voor",
     onThisPage: "Op deze pagina",
     ask: "De vraag",
@@ -227,13 +229,13 @@ export const pageSeo: Localized<
 > = {
   nl: {
     home: {
-      title: "Sideline BV: software bouwen, vervangen en bewaken",
+      title: "Sideline · Software bouwen, vervangen en bewaken",
       crumb: "Home",
       description:
         "Softwarebedrijf uit Den Haag met circa 50 ontwikkelaars in Islamabad. We bouwen met AI, een engineer beoordeelt elke wijziging. Vaste prijs, vaste datum.",
     },
     work: {
-      title: "Cases: apps en platforms die we bouwden",
+      title: "Werk · Sideline",
       crumb: "Werk",
       description:
         "Apps, webapps en platforms voor bedrijven en sportclubs. Nieuw gebouwd, vervangen, uitgebreid of gemeten.",
@@ -245,7 +247,7 @@ export const pageSeo: Localized<
         "CodeGuard, nieuwe software bouwen, vervangen en uitbreiden, en een vast team erbij. Vaste prijs en vaste datum per release of per meting.",
     },
     about: {
-      title: "Over Sideline: softwarebedrijf uit Den Haag",
+      title: "Over Sideline · softwarebedrijf uit Den Haag",
       crumb: "Over ons",
       description:
         "Sideline is een softwarebedrijf uit Den Haag, begonnen in 2024. Ons vaste team van circa 50 ontwikkelaars werkt vanuit Islamabad.",
@@ -257,73 +259,73 @@ export const pageSeo: Localized<
         "Werk aan software waar bedrijven echt op rekenen. Bekijk de openstaande vacatures bij Sideline.",
     },
     contact: {
-      title: "Contact: plan een gesprek met Paul",
+      title: "Contact: plan een gesprek met ons",
       crumb: "Contact",
       description:
-        "Plan een gesprek van twintig minuten met Paul, bel 070 204 2140 of stuur ons een bericht. Sideline BV, Koninginnegracht 63, Den Haag.",
+        "Plan een gesprek van twintig minuten met ons, bel 070 204 2140 of stuur ons een bericht. Sideline BV, Koninginnegracht 63, Den Haag.",
     },
     codeguard: {
-      title: "CodeGuard: software meten, fixen en bewaken",
+      title: "CodeGuard · Sideline",
       crumb: "CodeGuard",
       description:
         "Wij meten je software van binnen en van buiten, lossen op wat er mis is en bewaken het daarna. Met een rapport om door te sturen. Vaste prijs vooraf.",
     },
     scan: {
-      title: "Gratis externe beveiligingsscan",
+      title: "Gratis externe scan · Sideline CodeGuard",
       crumb: "Gratis scan",
       description:
         "Zie wat een hacker ziet. Binnen twee werkdagen krijg je de uitkomst in gewone taal, zonder dat je ons toegang tot je code geeft.",
     },
     serviceBuild: {
-      title: "Nieuwe app of webapp laten bouwen",
+      title: "Nieuwe software bouwen · Sideline",
       crumb: "Nieuwe software bouwen",
       description:
         "Van idee naar app in de store. Een app of webapp voor een vaste prijs, opgeleverd in releases. Met AI gebouwd, door engineers gecontroleerd.",
     },
     serviceReplace: {
-      title: "Bestaande software vervangen en uitbreiden",
+      title: "Oude software vervangen en uitbreiden · Sideline",
       crumb: "Vervangen en uitbreiden",
       description:
         "Eerst begrijpen wat je systeem doet, dan vernieuwen, dan uitbouwen. Zonder dat je gebruikers er last van hebben.",
     },
     serviceTeam: {
-      title: "Een vast ontwikkelteam erbij",
+      title: "Een vast team erbij · Sideline",
       crumb: "Vast team",
       description:
         "Ontwikkelaars die bij jouw team aansluiten en blijven. Met dezelfde afspraken over code en controle die voor al ons werk gelden.",
     },
     caseFroy: {
-      title: "Case Froy: mobiele app in drie releases",
+      title: "Froy · Werk van Sideline",
       crumb: "Froy",
       description:
         "Bezoekers en locals ontmoeten elkaar bij het eerste rondje. Van eerste versie naar betaalde passes in drie releases.",
     },
     caseEcostyle: {
-      title: "Case ECOstyle: moestuinplanner met AI",
+      title: "ECOstyle · Werk van Sideline",
       crumb: "ECOstyle",
       description:
         "De Happy Veggie Moestuinplanner voor ECOstyle: AI maakt een moestuinplan voor jouw tuin, uit een database van meer dan vijftig gewassen.",
     },
     caseHockeyfood: {
-      title: "Case HockeyFood: platform voor hockeyclubs",
+      title: "HockeyFood · Werk van Sideline",
       crumb: "HockeyFood",
       description:
         "Het kennisplatform voor 160+ hockeyclubs, overgezet naar een nieuwe app en uitgebouwd, zonder dat clubs en trainers er last van hadden.",
     },
     caseLisa: {
-      title: "Case LISA: vast team voor hockeyapps",
+      title: "LISA · Werk van Sideline",
       crumb: "LISA",
       description:
         "Ontwikkelaars van Sideline werken mee in het team van LISA. Ons team bouwt mee aan de trainingsmanager en de hockeyapp.",
     },
     caseTennisfood: {
-      title: "Case TennisFood: app voor tennistrainers",
+      title: "TennisFood · Werk van Sideline",
       crumb: "TennisFood",
       description:
         "TennisFood: een app waarmee tennistrainers en coaches video's analyseren, feedback geven en de ontwikkeling van hun spelers bijhouden.",
     },
     caseVandaglas: {
-      title: "Case Vandaglas: AI-platform gemeten en bewaakt",
+      title: "Vandaglas · Werk van Sideline",
       crumb: "Vandaglas",
       description:
         "Een met AI gebouwd orderplatform voor Vandaglas: eerst gemeten met CodeGuard, nu wekelijks bewaakt, onderhouden en uitgebouwd.",
@@ -331,13 +333,13 @@ export const pageSeo: Localized<
   },
   en: {
     home: {
-      title: "Sideline BV: build, replace and safeguard software",
+      title: "Sideline · Building, replacing and safeguarding software",
       crumb: "Home",
       description:
         "Software company from The Hague with around 50 developers in Islamabad. We build with AI, an engineer reviews every change. Fixed price, fixed date.",
     },
     work: {
-      title: "Cases: apps and platforms we built",
+      title: "Work · Sideline",
       crumb: "Work",
       description:
         "Apps, web apps and platforms for companies and sports clubs. Built new, replaced, extended or assessed.",
@@ -349,7 +351,7 @@ export const pageSeo: Localized<
         "CodeGuard, build new software, replace and extend, and a dedicated team. Fixed price and fixed date per release or per assessment.",
     },
     about: {
-      title: "About Sideline: software company, The Hague",
+      title: "About Sideline · software company from The Hague",
       crumb: "About us",
       description:
         "Sideline is a software company from The Hague, started in 2024. Our permanent team of around 50 developers works from Islamabad.",
@@ -361,73 +363,73 @@ export const pageSeo: Localized<
         "Work on software that companies truly rely on. And that you can be proud of. See current vacancies at Sideline.",
     },
     contact: {
-      title: "Contact: book a call with Paul",
+      title: "Contact: book a call with us",
       crumb: "Contact",
       description:
-        "Book a 20-minute call with Paul, call +31 70 204 2140 or send us a message. Sideline BV, Koninginnegracht 63, The Hague.",
+        "Book a 20-minute call with us, call +31 70 204 2140 or send us a message. Sideline BV, Koninginnegracht 63, The Hague.",
     },
     codeguard: {
-      title: "CodeGuard: assess, fix and watch software",
+      title: "CodeGuard · Sideline",
       crumb: "CodeGuard",
       description:
         "We assess your software from the inside and the outside, fix what is wrong and keep watching it. With a report you can forward. Fixed price, agreed up front.",
     },
     scan: {
-      title: "Free external security scan",
+      title: "Free external scan · Sideline CodeGuard",
       crumb: "Free scan",
       description:
         "See what a hacker sees. Within two working days you get the outcome in plain language, without giving us access to your code.",
     },
     serviceBuild: {
-      title: "Build a new app or web app",
+      title: "Build new software · Sideline",
       crumb: "Build new software",
       description:
         "From idea to app in the store. An app or web app for a fixed price, delivered in releases. Built with AI, checked by engineers.",
     },
     serviceReplace: {
-      title: "Replace and extend existing software",
+      title: "Replace and extend legacy software · Sideline",
       crumb: "Replace and extend",
       description:
         "First understand what your system does, then renew it, then extend it. Without your users noticing.",
     },
     serviceTeam: {
-      title: "Add a dedicated development team",
+      title: "A dedicated team · Sideline",
       crumb: "Dedicated team",
       description:
         "Developers who join your team and stay. With the same agreements on code and review that apply to all our work.",
     },
     caseFroy: {
-      title: "Case Froy: mobile app in three releases",
+      title: "Froy · Work by Sideline",
       crumb: "Froy",
       description:
         "Visitors and locals meet over the first round. From first version to paid passes in three releases.",
     },
     caseEcostyle: {
-      title: "Case ECOstyle: AI vegetable garden planner",
+      title: "ECOstyle · Work by Sideline",
       crumb: "ECOstyle",
       description:
         "The Happy Veggie garden planner for ECOstyle: AI makes a vegetable garden plan for your garden, from a database of more than fifty crops.",
     },
     caseHockeyfood: {
-      title: "Case HockeyFood: platform for hockey clubs",
+      title: "HockeyFood · Work by Sideline",
       crumb: "HockeyFood",
       description:
         "The knowledge platform for 160+ hockey clubs, moved to a new app and extended, without clubs and trainers noticing.",
     },
     caseLisa: {
-      title: "Case LISA: dedicated team for hockey apps",
+      title: "LISA · Work by Sideline",
       crumb: "LISA",
       description:
         "Sideline developers work inside LISA's team. Our team helps build the training manager and the hockey app.",
     },
     caseTennisfood: {
-      title: "Case TennisFood: app for tennis trainers",
+      title: "TennisFood · Work by Sideline",
       crumb: "TennisFood",
       description:
         "TennisFood: an app that helps tennis trainers and coaches analyse videos, give feedback and track their players' development.",
     },
     caseVandaglas: {
-      title: "Case Vandaglas: AI platform assessed and watched",
+      title: "Vandaglas · Work by Sideline",
       crumb: "Vandaglas",
       description:
         "An order platform built with AI for Vandaglas: first assessed with CodeGuard, now watched every week, maintained and extended.",

@@ -5,7 +5,7 @@ import { localeHref, pagePaths, type Locale } from "@/lib/i18n";
 export const contactFormId = "contact-form";
 
 /**
- * Where a "plan a call" button points: Paul's calendar when `siteConfig.calendarUrl`
+ * Where a "plan a call" button points: the calendar when `siteConfig.calendarUrl`
  * is set, otherwise the contact page (or its form, when already on that page).
  */
 export function getCalendarHref(locale: Locale, onContactPage = false): string {

@@ -94,15 +94,13 @@ export const aboutContent: Localized<AboutContent> = {
     people: {
       title: "De mensen",
       members: [
+        // TODO: content from client: Paul's surname and role, other people with photo
         {
-          // TODO: content from client: Paul's surname, role and photo
-          name: "Paul",
-          role: "Eerste aanspreekpunt",
+          name: "Paul [achternaam]",
+          role: "[functie]",
           text: "Voert het eerste gesprek van twintig minuten.",
         },
-        // TODO: content from client: other people with name, role and photo
-        { name: "Teamlid", role: "Functie volgt" },
-        { name: "Teamlid", role: "Functie volgt" },
+        { text: "[overige mensen met naam, functie en foto: nog kiezen]" },
       ],
       links: [
         { label: "Bekijk ons werk", href: pagePaths.work },
@@ -157,15 +155,9 @@ export const aboutContent: Localized<AboutContent> = {
     people: {
       title: "The people",
       members: [
-        {
-          // TODO: content from client: Paul's surname, role and photo
-          name: "Paul",
-          role: "First point of contact",
-          text: "Takes the first 20-minute call.",
-        },
-        // TODO: content from client: other people with name, role and photo
-        { name: "Team member", role: "Role to follow" },
-        { name: "Team member", role: "Role to follow" },
+        // TODO: content from client: Paul's surname and role, other people with photo
+        { name: "Paul [surname]", role: "[role]", text: "Takes the first 20-minute call." },
+        { text: "[other people with name, role and photo: to be chosen]" },
       ],
       links: [
         { label: "See our work", href: pagePaths.work },
