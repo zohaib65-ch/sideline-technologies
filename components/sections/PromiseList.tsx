@@ -17,14 +17,14 @@ interface PromiseListProps {
 export default function PromiseList({ locale, tone = "light", className }: PromiseListProps) {
   const dark = tone === "dark";
   return (
-    <ul className={cn("grid grid-cols-1 gap-6 md:grid-cols-3", className)}>
+    <ul className={cn("grid grid-cols-1 gap-6 lg:grid-cols-3", className)}>
       {promises[locale].map((promise, index) => {
         const Icon = icons[index] ?? CalendarCheck;
         return (
           <li
             key={promise.title}
             className={cn(
-              "flex flex-col gap-4 rounded-2xl border p-6 md:p-8",
+              "flex flex-col gap-2 rounded-2xl border p-6 md:p-8 lg:gap-4",
               dark ? "border-line-dark text-mint" : "border-line-light bg-white text-slate-green"
             )}
           >

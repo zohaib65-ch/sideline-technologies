@@ -22,7 +22,7 @@ export default function CodeGuardService({ locale }: { locale: Locale }) {
             items={process.steps}
             columns={2}
             metaAfterTitle
-            titleClassName="text-[22px]"
+            titleClassName="text-xl md:text-[22px]"
           />
           <div className="mt-6 grid grid-cols-1 items-center gap-6 md:grid-cols-2">
             <p className="text-lg font-medium text-evergreen md:text-xl">{process.nothingNote}</p>
@@ -81,7 +81,7 @@ export default function CodeGuardService({ locale }: { locale: Locale }) {
             <LabeledNote note={modules.why} />
             <LabeledNote note={modules.combined} />
           </div>
-          <h3 className="mt-16 mb-6 text-[clamp(26px,2.8vw,36px)] font-medium text-evergreen uppercase">
+          <h3 className="mt-16 mb-6 text-[clamp(22px,2.8vw,36px)] font-medium text-evergreen uppercase">
             {modules.comboTitle}
           </h3>
           <DataTable table={modules.combos} caption={modules.comboTitle} />
@@ -95,14 +95,14 @@ export default function CodeGuardService({ locale }: { locale: Locale }) {
       <section id="herstel" className="w-full scroll-mt-24 bg-abyss py-16 md:py-24">
         <div className="mx-auto w-full max-w-6xl px-4 md:px-8">
           <SectionHeading tone="dark" title={routes.title} text={routes.text} />
-          <div className="grid grid-cols-1 gap-6 md:grid-cols-3">
+          <div className="grid grid-cols-1 gap-6 lg:grid-cols-3">
             {routes.items.map((route) => (
               <Card
                 key={route.title}
                 className="gap-4 rounded-2xl border-line-dark bg-transparent text-mint shadow-none"
               >
                 <CardHeader>
-                  <CardTitle className="text-[22px] font-medium text-white">
+                  <CardTitle className="text-xl font-medium text-white md:text-[22px]">
                     <h3>{route.title}</h3>
                   </CardTitle>
                 </CardHeader>

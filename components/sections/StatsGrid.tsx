@@ -17,7 +17,7 @@ export default function StatsGrid({ stats, variant = "default" }: StatsGridProps
       >
         {stats.map((stat) => (
           <div key={stat.label} className="flex flex-col items-center">
-            <span className="mb-2 text-5xl leading-none font-medium tracking-brand text-forest">
+            <span className="mb-2 text-4xl leading-none font-medium tracking-brand text-forest md:text-5xl">
               {stat.value}
             </span>
             <span className="mt-2 text-xs font-semibold tracking-widest text-forest uppercase sm:text-sm md:text-base">
@@ -38,7 +38,9 @@ export default function StatsGrid({ stats, variant = "default" }: StatsGridProps
     >
       {stats.map((stat) => (
         <div key={stat.label}>
-          <p className="mb-2 text-5xl font-medium text-evergreen md:text-6xl">{stat.value}</p>
+          <p className="mb-2 text-4xl font-medium text-evergreen md:text-5xl lg:text-6xl">
+            {stat.value}
+          </p>
           <p className="text-xs font-semibold tracking-widest text-evergreen uppercase md:text-sm">
             {stat.label}
           </p>

@@ -27,7 +27,7 @@ export default function DetailHero({
             {eyebrow}
           </p>
         )}
-        <h1 className="mb-6 max-w-5xl text-left text-4xl leading-[1.05] font-medium tracking-tight break-words text-evergreen uppercase sm:text-5xl md:text-6xl lg:text-7xl">
+        <h1 className="mb-6 max-w-5xl text-left text-[28px] leading-[1.05] font-medium tracking-tight break-words text-evergreen uppercase sm:text-4xl md:text-6xl lg:text-7xl">
           {title}
         </h1>
         <p className="max-w-3xl text-lg text-evergreen md:text-xl">{lead}</p>

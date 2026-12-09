@@ -22,7 +22,9 @@ export default function ErrorView({ locale, error, reset }: ErrorViewProps) {
 
   return (
     <main className="flex min-h-screen w-full flex-col items-center justify-center bg-mist px-4 text-center">
-      <p className="mb-4 text-8xl font-extrabold text-forest uppercase md:text-9xl">{t.badge}</p>
+      <p className="mb-4 text-7xl font-extrabold text-forest uppercase sm:text-8xl md:text-9xl">
+        {t.badge}
+      </p>
       <h1 className="mb-4 text-2xl font-bold text-evergreen uppercase md:text-3xl">{t.title}</h1>
       <p className="mb-8 max-w-md text-base text-evergreen md:text-lg">{t.text}</p>
       <div className="flex flex-wrap items-center justify-center gap-4">

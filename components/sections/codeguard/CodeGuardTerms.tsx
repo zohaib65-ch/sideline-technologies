@@ -33,14 +33,14 @@ export default function CodeGuardTerms({ locale }: { locale: Locale }) {
           <div className="grid grid-cols-1 gap-10 md:grid-cols-2">
             {agreements.groups.map((group) => (
               <div key={group.title}>
-                <h3 className="mb-6 text-[22px] font-medium text-evergreen uppercase">
+                <h3 className="mb-6 text-xl font-medium text-evergreen uppercase md:text-[22px]">
                   {group.title}
                 </h3>
                 <PointList items={group.items} />
               </div>
             ))}
           </div>
-          <h3 className="mt-16 mb-6 text-[22px] font-medium text-evergreen uppercase">
+          <h3 className="mt-16 mb-6 text-xl font-medium text-evergreen uppercase md:text-[22px]">
             {agreements.incidents.title}
           </h3>
           <DataTable table={agreements.incidents.table} caption={agreements.incidents.title} />
@@ -63,7 +63,7 @@ export default function CodeGuardTerms({ locale }: { locale: Locale }) {
                 <p className="text-xs font-semibold tracking-wide text-sage uppercase">
                   {pricing.offerLabel}
                 </p>
-                <CardTitle className="text-[36px] font-medium text-white uppercase">
+                <CardTitle className="text-[28px] font-medium text-white uppercase md:text-[36px]">
                   <h3>{pricing.offerTitle}</h3>
                 </CardTitle>
               </CardHeader>

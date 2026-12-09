@@ -31,7 +31,7 @@ export default function SectionHeading({
       <Tag
         className={cn(
           "font-medium tracking-tight uppercase",
-          Tag === "h2" ? "text-3xl md:text-5xl" : "text-[22px]",
+          Tag === "h2" ? "text-2xl sm:text-3xl md:text-5xl" : "text-xl md:text-[22px]",
           dark ? "text-white" : "text-evergreen"
         )}
       >

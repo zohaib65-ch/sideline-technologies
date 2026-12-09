@@ -11,7 +11,7 @@ interface OfficeListProps {
 export default function OfficeList({ locale, title }: OfficeListProps) {
   return (
     <section className="mx-auto w-full max-w-6xl px-4 pt-6 md:px-8">
-      <h2 className="mb-12 text-left text-3xl text-forest uppercase md:mb-16 md:text-4xl">
+      <h2 className="mb-12 text-left text-2xl text-forest uppercase md:mb-16 md:text-4xl">
         {title}
       </h2>
       {offices[locale].map((office) => (
@@ -19,7 +19,7 @@ export default function OfficeList({ locale, title }: OfficeListProps) {
           key={office.city}
           className="flex flex-col gap-6 border-t border-line py-8 md:flex-row md:items-center md:justify-between md:py-10"
         >
-          <span className="block text-3xl leading-none font-medium tracking-tight break-words text-evergreen uppercase sm:text-4xl md:text-5xl">
+          <span className="block text-2xl leading-none font-medium tracking-tight break-words text-evergreen uppercase sm:text-4xl md:text-5xl">
             {office.city}
           </span>
           <address className="flex items-start gap-3 text-base text-forest not-italic md:min-w-56 md:text-lg">

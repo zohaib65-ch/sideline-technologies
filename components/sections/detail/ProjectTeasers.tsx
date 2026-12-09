@@ -33,7 +33,7 @@ function TeaserCard({
         />
       </div>
       <CardHeader className="gap-1">
-        <CardTitle className="flex items-center justify-between gap-2 text-[clamp(24px,2.4vw,34px)] font-medium text-evergreen">
+        <CardTitle className="flex items-center justify-between gap-2 text-[clamp(20px,2.4vw,34px)] font-medium text-evergreen">
           <h3>{project.title}</h3>
           {project.href && <ArrowUpRight aria-hidden="true" className="size-5" />}
         </CardTitle>

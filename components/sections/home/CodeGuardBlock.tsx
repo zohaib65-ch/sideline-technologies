@@ -16,7 +16,7 @@ export default function CodeGuardBlock({ locale }: { locale: Locale }) {
             <ShieldCheck aria-hidden="true" className="size-5" />
             {t.eyebrow}
           </p>
-          <h2 className="mb-6 text-3xl font-medium tracking-tight text-white uppercase md:text-5xl">
+          <h2 className="mb-6 text-2xl font-medium tracking-tight text-white uppercase sm:text-3xl md:text-5xl">
             {t.title}
           </h2>
           <p className="max-w-2xl text-base text-mint md:text-lg">{t.text}</p>

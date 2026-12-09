@@ -12,7 +12,7 @@ export default function VacanciesSection({ locale }: { locale: Locale }) {
   const mailto = `mailto:${siteConfig.email}`;
   return (
     <section id="current-vacancies" className="mx-auto w-full max-w-6xl px-4 py-20 md:px-8">
-      <h2 className="mb-4 text-center text-4xl text-forest uppercase md:text-5xl">{t.vacancies}</h2>
+      <h2 className="mb-4 text-center text-3xl text-forest uppercase md:text-5xl">{t.vacancies}</h2>
       <p className="mb-12 text-center text-base text-forest md:text-lg">{t.vacanciesText}</p>
       <div className="mb-12 grid grid-cols-1 gap-8 sm:grid-cols-2 lg:grid-cols-3">
         {vacancies[locale].map((job, index) => (

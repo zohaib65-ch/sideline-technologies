@@ -4,6 +4,7 @@ import { GoogleAnalytics } from "@next/third-parties/google";
 import JsonLd from "@/components/JsonLd";
 import Footer from "@/components/layout/Footer";
 import Navbar from "@/components/layout/Navbar";
+import PlaceholderMarks from "@/components/layout/PlaceholderMarks";
 import { env } from "@/lib/env";
 import { nohemi } from "@/lib/fonts";
 import { localeMeta, type Locale } from "@/lib/i18n";
@@ -29,6 +30,7 @@ export default function SiteShell({
         <Navbar locale={locale} />
         <div className="pt-12 md:pt-16">{children}</div>
         <Footer locale={locale} />
+        <PlaceholderMarks />
       </body>
       {env.gaId && <GoogleAnalytics gaId={env.gaId} />}
     </html>

@@ -39,7 +39,7 @@ export default function ContactPage({ locale }: { locale: Locale }) {
         <div className="grid grid-cols-1 items-start gap-12 lg:grid-cols-2 lg:gap-16">
           <div className="flex flex-col gap-8">
             <div>
-              <h1 className="mb-4 text-left text-4xl leading-tight text-forest uppercase md:text-5xl lg:text-6xl">
+              <h1 className="mb-4 text-left text-[28px] leading-tight text-forest uppercase sm:text-4xl md:text-5xl lg:text-6xl">
                 {t.title}
               </h1>
               <p className="max-w-lg text-lg text-forest">{t.subtitle}</p>

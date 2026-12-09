@@ -19,7 +19,7 @@ export default function CareersPage({ locale }: { locale: Locale }) {
       <JsonLd data={faqSchema(locale)} />
       <div className="w-full flex-1">
         <section className="mx-auto mb-10 w-full max-w-6xl px-4 pt-16 pb-10 text-center md:px-8">
-          <h1 className="mb-8 max-w-full text-center text-3xl leading-[1.05] font-medium tracking-tight break-words text-forest uppercase sm:text-5xl md:text-7xl lg:text-[140px]">
+          <h1 className="mb-8 max-w-full text-center text-[28px] leading-[1.05] font-medium tracking-tight break-words text-forest uppercase sm:text-4xl md:text-7xl lg:text-[140px]">
             {t.title}
           </h1>
           <p className="mx-auto mb-8 max-w-2xl text-base text-forest md:text-lg md:font-medium">

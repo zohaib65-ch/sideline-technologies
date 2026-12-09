@@ -13,7 +13,7 @@ export default function AboutPage({ locale }: { locale: Locale }) {
     <main className="flex min-h-screen w-full flex-col bg-mist">
       <PageSchemas page="about" locale={locale} />
       <section className="mx-auto flex max-w-6xl flex-col items-center px-4 pt-20 pb-12 md:px-8 md:pt-28">
-        <h1 className="mb-8 max-w-full text-center text-4xl leading-[1.05] font-medium tracking-tight break-words text-evergreen uppercase sm:text-5xl md:text-7xl lg:text-8xl">
+        <h1 className="mb-8 max-w-full text-center text-[28px] leading-[1.05] font-medium tracking-tight break-words text-evergreen uppercase sm:text-4xl md:text-7xl lg:text-8xl">
           {t.title}
         </h1>
         <p className="mx-auto max-w-3xl text-center text-base font-normal text-evergreen md:text-xl">

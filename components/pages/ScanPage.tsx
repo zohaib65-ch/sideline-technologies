@@ -29,7 +29,7 @@ export default function ScanPage({ locale }: { locale: Locale }) {
             <p className="-mb-2 text-[13px] tracking-[.12em] text-slate-green uppercase">
               {s.eyebrow}
             </p>
-            <h1 className="text-3xl leading-[1.1] font-medium tracking-tight text-evergreen uppercase sm:text-4xl lg:text-5xl">
+            <h1 className="text-[26px] leading-[1.1] font-medium tracking-tight text-evergreen uppercase sm:text-3xl md:text-4xl lg:text-5xl">
               {s.title}
             </h1>
             <p className="max-w-3xl text-lg text-evergreen md:text-xl">{s.lead}</p>

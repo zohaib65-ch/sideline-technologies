@@ -11,7 +11,7 @@ import type { PeopleContent, Person } from "@/types/content";
 function WithPlaceholders({ text }: { text: string }) {
   return text.split(/(\[[^\]]+\])/).map((part, index) =>
     part.startsWith("[") ? (
-      <span key={index} className="rounded-[3px] bg-[#FFF4D6] px-1 text-[#8A6D1F] normal-case">
+      <span key={index} className="placeholder-mark">
         {part}
       </span>
     ) : (
@@ -75,7 +75,7 @@ export default function PeopleSection({
   content: PeopleContent;
 }) {
   return (
-    <section className="w-full py-16 md:py-24">
+    <section className="w-full pt-16 md:pt-24">
       <div className="mx-auto w-full max-w-6xl px-4 md:px-8">
         <SectionHeading title={content.title} />
         <ul className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">

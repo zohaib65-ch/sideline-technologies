@@ -27,7 +27,7 @@ export default function CtaBanner({ locale, eyebrow, spaced = true }: CtaBannerP
         <h2>
           <Link
             href={localeHref(locale, pagePaths.contact)}
-            className="inline-block text-3xl text-white uppercase transition-colors duration-300 hover:text-gray-200 sm:whitespace-nowrap md:text-5xl lg:text-6xl"
+            className="inline-block text-2xl text-white uppercase transition-colors duration-300 hover:text-gray-200 sm:text-3xl sm:whitespace-nowrap md:text-5xl lg:text-6xl"
           >
             {t.button}
             <span className="mt-2 block border-b-2 border-white" />

@@ -25,13 +25,13 @@ export default function ServicesOverview({
             href={localeHref(locale, service.href)}
             className="group flex h-full flex-col gap-4 py-8 pr-7 pb-9 transition-colors duration-300"
           >
-            <span className="text-7xl leading-none font-medium text-line transition-colors duration-300 group-hover:text-sage">
+            <span className="text-4xl leading-none font-medium text-line transition-colors duration-300 group-hover:text-sage sm:text-6xl md:text-7xl">
               {String(index + 1).padStart(2, "0")}
             </span>
-            <Title className="text-2xl font-medium tracking-tight text-evergreen uppercase">
+            <Title className="text-xl font-medium tracking-tight text-evergreen uppercase sm:text-2xl">
               {service.title}
             </Title>
-            <p className="mb-4 text-base text-ink-soft">{service.description}</p>
+            <p className="mb-2 text-sm text-ink-soft sm:mb-4 sm:text-base">{service.description}</p>
             <span className="mt-auto inline-flex items-center gap-1 text-sm font-semibold tracking-wide text-evergreen uppercase">
               {more}
               <ArrowUpRight

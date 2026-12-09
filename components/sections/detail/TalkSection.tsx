@@ -25,10 +25,12 @@ export default function TalkSection({ locale, title, text, note, showScan, id }:
     <section id={id} className="w-full scroll-mt-24 py-16 md:py-24">
       <div className="mx-auto w-full max-w-6xl px-4 md:px-8">
         <div className="rounded-3xl bg-white p-8 md:p-12">
-          <h2 className="mb-4 text-3xl font-medium tracking-tight text-evergreen uppercase">
+          <h2 className="mb-4 text-2xl font-medium tracking-tight text-evergreen uppercase sm:text-3xl">
             {title ?? t.talkTitle}
           </h2>
-          <p className="mb-8 max-w-3xl text-base text-slate-green">{text ?? t.talkText}</p>
+          <p className="mb-8 max-w-3xl text-sm text-slate-green sm:text-base">
+            {text ?? t.talkText}
+          </p>
           <div className="flex flex-col gap-4 sm:flex-row sm:flex-wrap sm:items-center">
             <Button asChild variant="brand" size="pill" className="py-3 text-base">
               <a href={getCalendarHref(locale)} {...calendarLinkProps()}>

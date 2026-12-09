@@ -19,7 +19,7 @@ function StoryRow({ eyebrow, title, intro, children }: StoryRowProps) {
         {eyebrow && (
           <p className="mb-3 text-sm font-medium tracking-wide text-sage uppercase">{eyebrow}</p>
         )}
-        <h2 className="text-3xl leading-tight font-medium tracking-tight text-white uppercase lg:text-4xl">
+        <h2 className="text-2xl leading-tight font-medium tracking-tight text-white uppercase sm:text-3xl lg:text-4xl">
           {title}
         </h2>
         {intro}

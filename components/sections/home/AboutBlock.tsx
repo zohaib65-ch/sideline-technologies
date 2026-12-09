@@ -14,7 +14,7 @@ export default function AboutBlock({ locale }: { locale: Locale }) {
       <div className="mx-auto flex w-full max-w-6xl flex-col gap-12 px-4 md:px-8">
         <div className="grid grid-cols-1 gap-10 lg:grid-cols-2 lg:items-end">
           <div>
-            <h2 className="mb-6 text-3xl font-medium tracking-tight text-evergreen uppercase md:text-5xl">
+            <h2 className="mb-6 text-2xl font-medium tracking-tight text-evergreen uppercase sm:text-3xl md:text-5xl">
               {t.title}
             </h2>
             <p className="mb-6 text-base text-slate-green md:text-lg">{t.text}</p>
@@ -32,7 +32,7 @@ export default function AboutBlock({ locale }: { locale: Locale }) {
                 <dt className="text-xs font-semibold tracking-widest text-slate-green uppercase md:text-sm">
                   {stat.label}
                 </dt>
-                <dd className="text-5xl font-medium tracking-tight text-evergreen md:text-6xl">
+                <dd className="text-3xl font-medium tracking-tight text-evergreen md:text-4xl lg:text-5xl">
                   {stat.value}
                 </dd>
               </div>

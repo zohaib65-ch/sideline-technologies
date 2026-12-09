@@ -50,7 +50,7 @@ function NotFoundView({ locale, className }: { locale: Locale; className: string
 
         <div className="relative mx-auto w-full max-w-6xl min-w-0 px-4 pt-12 pb-20 md:px-8 md:pt-20">
           <p className="mb-6 text-sm font-semibold tracking-[0.12em] text-slate-green">404</p>
-          <h1 className="max-w-3xl text-[clamp(2.5rem,9vw,6rem)] leading-[1.02] font-medium tracking-tight break-words text-evergreen uppercase">
+          <h1 className="max-w-3xl text-[clamp(2rem,9vw,6rem)] leading-[1.02] font-medium tracking-tight break-words text-evergreen uppercase">
             {t.heading}
           </h1>
 

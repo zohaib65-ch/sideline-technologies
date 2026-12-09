@@ -3,10 +3,10 @@
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { Menu, X } from "lucide-react";
+import { ArrowUpRight, Mail, Menu, Phone, X } from "lucide-react";
 
 import { Button } from "@/components/ui/button";
-import { navLinks, siteConfig } from "@/data/site";
+import { navLinks, phoneDisplay, siteConfig } from "@/data/site";
 import { ui } from "@/data/ui";
 import { localeHref, pagePaths, type Locale } from "@/lib/i18n";
 import { cn } from "@/lib/utils";
@@ -32,6 +32,16 @@ export default function Navbar({ locale }: { locale: Locale }) {
     setMenuOpen(false);
   }, [pathname]);
 
+  // Lock page scroll while the full-screen mobile menu is open.
+  useEffect(() => {
+    if (!menuOpen) return;
+    const previous = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    return () => {
+      document.body.style.overflow = previous;
+    };
+  }, [menuOpen]);
+
   // Close the mobile menu with Escape.
   useEffect(() => {
     if (!menuOpen) return;
@@ -53,7 +63,7 @@ export default function Navbar({ locale }: { locale: Locale }) {
     <header
       className={cn(
         "fixed inset-x-0 top-0 z-40 transition-colors duration-300",
-        scrolled || menuOpen ? "bg-mist shadow-sm" : "bg-transparent"
+        menuOpen ? "bg-ink" : scrolled ? "bg-mist shadow-sm" : "bg-transparent"
       )}
     >
       <div className="mx-auto flex h-12 max-w-6xl items-center gap-8 px-4 md:h-16 md:px-8">
@@ -62,7 +72,12 @@ export default function Navbar({ locale }: { locale: Locale }) {
           className="flex h-full shrink-0 items-center"
           aria-label={`${siteConfig.name} ${t.home}`}
         >
-          <span className="text-xl leading-none font-medium tracking-nav text-black uppercase md:text-2xl">
+          <span
+            className={cn(
+              "text-xl leading-none font-medium tracking-nav uppercase transition-colors md:text-2xl",
+              menuOpen ? "text-white" : "text-black"
+            )}
+          >
             {siteConfig.shortName}
           </span>
         </Link>
@@ -101,7 +116,12 @@ export default function Navbar({ locale }: { locale: Locale }) {
             aria-label={menuOpen ? t.closeMenu : t.openMenu}
             aria-expanded={menuOpen}
             aria-controls="mobile-menu"
-            className="rounded text-forest hover:bg-mint hover:text-forest"
+            className={cn(
+              "rounded-full transition-colors",
+              menuOpen
+                ? "text-white hover:bg-white/10 hover:text-white"
+                : "text-forest hover:bg-mint hover:text-forest"
+            )}
           >
             {menuOpen ? (
               <X aria-hidden="true" className="size-7" />
@@ -112,31 +132,82 @@ export default function Navbar({ locale }: { locale: Locale }) {
         </div>
       </div>
 
+      {/* Small screens: full-screen menu below the header bar. */}
       <nav
         id="mobile-menu"
         aria-label={t.mobile}
         hidden={!menuOpen}
-        className="border-t border-black/5 bg-mist px-4 pt-2 pb-6 shadow-sm md:px-8 lg:hidden"
+        className="fixed inset-x-0 top-12 bottom-0 overflow-y-auto bg-ink text-white md:top-16 lg:hidden"
       >
-        <ul className="mx-auto flex max-w-6xl flex-col">
-          {pageLinks.map((link) => {
-            const href = hrefFor(link.page);
-            return (
-              <li key={link.page}>
-                <Link
-                  href={href}
-                  aria-current={isActive(href) ? "page" : undefined}
-                  className={cn("block py-3 text-base", linkClass(href))}
+        <div className="mx-auto flex min-h-full max-w-6xl flex-col px-4 pt-6 pb-8 md:px-8">
+          <ul className="flex flex-col border-t border-white/10">
+            {pageLinks.map((link, index) => {
+              const href = hrefFor(link.page);
+              const active = isActive(href);
+              return (
+                <li
+                  key={link.page}
+                  className="animate-in duration-500 fill-mode-both fade-in slide-in-from-bottom-3"
+                  style={{ animationDelay: `${60 + index * 60}ms` }}
                 >
-                  {link.label}
-                </Link>
-              </li>
-            );
-          })}
-        </ul>
-        <Button asChild variant="brand" size="pill" className="mt-4 w-full py-3 text-base">
-          <Link href={hrefFor("contact")}>{t.startProject}</Link>
-        </Button>
+                  <Link
+                    href={href}
+                    aria-current={active ? "page" : undefined}
+                    className="group flex items-center gap-4 border-b border-white/10 py-4"
+                  >
+                    <span className="w-6 text-xs tracking-wide text-sage">
+                      {String(index + 1).padStart(2, "0")}
+                    </span>
+                    <span
+                      className={cn(
+                        "flex-1 text-xl font-medium tracking-tight uppercase transition-colors sm:text-2xl",
+                        active ? "text-sage" : "text-white group-hover:text-sage"
+                      )}
+                    >
+                      {link.label}
+                    </span>
+                    <ArrowUpRight
+                      aria-hidden="true"
+                      className="size-6 text-white/40 transition group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-sage"
+                    />
+                  </Link>
+                </li>
+              );
+            })}
+          </ul>
+
+          <div
+            className="mt-auto flex animate-in flex-col gap-6 pt-10 duration-500 fill-mode-both fade-in"
+            style={{ animationDelay: `${60 + pageLinks.length * 60}ms` }}
+          >
+            <Button
+              asChild
+              size="pill"
+              className="w-full bg-white py-4 text-base text-ink hover:bg-mint"
+            >
+              <Link href={hrefFor("contact")}>
+                {t.startProject}
+                <ArrowUpRight aria-hidden="true" className="size-5" />
+              </Link>
+            </Button>
+            <div className="flex flex-col gap-2 text-sm text-[#B9C2C2]">
+              <a
+                href={siteConfig.phoneHref}
+                className="inline-flex items-center gap-2 hover:text-white"
+              >
+                <Phone aria-hidden="true" className="size-4" />
+                {phoneDisplay[locale]}
+              </a>
+              <a
+                href={`mailto:${siteConfig.email}`}
+                className="inline-flex items-center gap-2 hover:text-white"
+              >
+                <Mail aria-hidden="true" className="size-4" />
+                {siteConfig.email}
+              </a>
+            </div>
+          </div>
+        </div>
       </nav>
     </header>
   );

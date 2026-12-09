@@ -28,7 +28,7 @@ export default function ClientStrip({
           {clientNames.map((name) => (
             <li
               key={name}
-              className="text-xl font-medium text-mint/90 transition-colors duration-300 hover:text-sage md:text-2xl"
+              className="text-lg font-medium text-mint/90 transition-colors duration-300 hover:text-sage sm:text-xl md:text-2xl"
             >
               {name}
             </li>

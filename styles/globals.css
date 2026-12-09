@@ -134,3 +134,14 @@ body {
     cover,
     240px 240px;
 }
+
+/* "[...]" placeholders still waiting for client content (see PlaceholderMarks). */
+.placeholder-mark {
+  border-radius: 3px;
+  background-color: #fff4d6;
+  padding-inline: 0.25rem;
+  color: #8a6d1f;
+  text-transform: none;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
