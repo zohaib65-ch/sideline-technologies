@@ -2,7 +2,6 @@ import PageSchemas from "@/components/PageSchemas";
 import PageBreadcrumb from "@/components/sections/PageBreadcrumb";
 import Link from "next/link";
 
-import CtaBanner from "@/components/sections/CtaBanner";
 import DetailHero from "@/components/sections/detail/DetailHero";
 import NumberedCards from "@/components/sections/detail/NumberedCards";
 import PointList from "@/components/sections/detail/PointList";
@@ -99,7 +98,6 @@ export default function ServiceDetailPage({ locale, service }: ServiceDetailPage
 
       <ProjectTeasers locale={locale} title={s.projectsTitle} projects={s.projects} />
       <TalkSection locale={locale} text={s.talkText} />
-      <CtaBanner spaced={false} locale={locale} />
     </main>
   );
 }

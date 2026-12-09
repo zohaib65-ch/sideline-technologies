@@ -1,5 +1,4 @@
 import PageSchemas from "@/components/PageSchemas";
-import CtaBanner from "@/components/sections/CtaBanner";
 import ProjectTeasers from "@/components/sections/detail/ProjectTeasers";
 import TalkSection from "@/components/sections/detail/TalkSection";
 import { ui } from "@/data/ui";
@@ -24,7 +23,6 @@ export default function WorkPage({ locale }: { locale: Locale }) {
         initialCount={4}
       />
       <TalkSection locale={locale} />
-      <CtaBanner spaced={false} locale={locale} eyebrow={ui[locale].cta.eyebrowWork} />
     </main>
   );
 }

@@ -17,8 +17,7 @@ export const siteConfig: SiteConfig = {
   vat: "NL866971452B01",
   social: {
     linkedin: "https://www.linkedin.com/company/sideline-technologies/",
-    instagram: "https://instagram.com",
-    facebook: "https://facebook.com",
+    facebook: "#",
     x: "#",
   },
 };
@@ -63,7 +62,7 @@ export const legalLine: Localized<string> = {
   en: `Sideline BV · Chamber of Commerce ${siteConfig.kvk} · VAT ${siteConfig.vat}`,
 };
 
-/** Header menu. Careers is deliberately left out; it is linked from the footer. */
+/** Header menu. Careers is deliberately left out. */
 export const navLinks: Localized<NavLink[]> = {
   nl: [
     { label: "DIENSTEN", page: "services" },
@@ -91,7 +90,6 @@ export const footerContent: Localized<FooterContent> = {
       { label: "Vervangen en uitbreiden", href: pagePaths.serviceReplace },
       { label: "Een vast team erbij", href: pagePaths.serviceTeam },
     ],
-    careers: "Vacatures",
     codeguardLine:
       "CodeGuard is een dienst van Sideline · Assess (meten) · Fix (herstellen) · Watch (bewaken) · Care (onderhouden) · Run (beheren)",
   },
@@ -106,7 +104,6 @@ export const footerContent: Localized<FooterContent> = {
       { label: "Replace and extend", href: pagePaths.serviceReplace },
       { label: "A dedicated team", href: pagePaths.serviceTeam },
     ],
-    careers: "Careers",
     codeguardLine: "CodeGuard is a service by Sideline · Assess · Fix · Watch · Care · Run",
   },
 };

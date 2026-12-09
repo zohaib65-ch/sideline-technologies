@@ -4,7 +4,6 @@ import Image from "next/image";
 import Link from "next/link";
 import { ArrowUpRight, Quote } from "lucide-react";
 
-import CtaBanner from "@/components/sections/CtaBanner";
 import DetailHero from "@/components/sections/detail/DetailHero";
 import PointList from "@/components/sections/detail/PointList";
 import ProjectTeasers from "@/components/sections/detail/ProjectTeasers";
@@ -108,7 +107,6 @@ export default function CaseDetailPage({ locale, caseKey }: CaseDetailPageProps)
 
       <ProjectTeasers locale={locale} title={t.moreWork} projects={c.more} />
       <TalkSection locale={locale} />
-      <CtaBanner spaced={false} locale={locale} eyebrow={ui[locale].cta.eyebrowWork} />
     </main>
   );
 }

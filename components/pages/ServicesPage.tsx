@@ -1,5 +1,4 @@
 import PageSchemas from "@/components/PageSchemas";
-import CtaBanner from "@/components/sections/CtaBanner";
 import TalkSection from "@/components/sections/detail/TalkSection";
 import ServicesHero from "@/components/sections/services/ServicesHero";
 import ServicesOverview from "@/components/sections/ServicesOverview";
@@ -14,7 +13,6 @@ export default function ServicesPage({ locale }: { locale: Locale }) {
         <ServicesOverview locale={locale} cardHeading="h2" />
       </section>
       <TalkSection locale={locale} showScan />
-      <CtaBanner spaced={false} locale={locale} />
     </main>
   );
 }

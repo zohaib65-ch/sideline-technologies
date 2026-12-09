@@ -1,7 +1,7 @@
 import Link from "next/link";
 import type React from "react";
 import type { IconType } from "react-icons";
-import { FaFacebookF, FaInstagram, FaLinkedinIn, FaXTwitter } from "react-icons/fa6";
+import { FaFacebookF, FaLinkedinIn, FaXTwitter } from "react-icons/fa6";
 import { CalendarDays, Mail, Phone } from "lucide-react";
 
 import { calendarLinkProps, getCalendarHref } from "@/lib/calendar";
@@ -23,7 +23,6 @@ const socialIcons: Partial<Record<SocialPlatform, { Icon: IconType; bg: string }
   linkedin: { Icon: FaLinkedinIn, bg: "bg-linkedin" },
   x: { Icon: FaXTwitter, bg: "bg-black" },
   facebook: { Icon: FaFacebookF, bg: "bg-facebook" },
-  instagram: { Icon: FaInstagram, bg: "bg-instagram" },
 };
 
 function Column({ title, children }: { title: string; children: React.ReactNode }) {
@@ -120,11 +119,6 @@ export default function Footer({ locale }: { locale: Locale }) {
                     </Link>
                   </li>
                 ))}
-                <li className="mt-2 border-t border-line pt-3">
-                  <Link href={localeHref(locale, pagePaths.careers)} className={linkClass}>
-                    {t.careers}
-                  </Link>
-                </li>
               </ul>
             </nav>
           </Column>

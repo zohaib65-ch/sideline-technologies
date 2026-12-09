@@ -21,7 +21,6 @@ export interface SiteConfig {
   vat: string;
   social: {
     linkedin: string;
-    instagram: string;
     facebook: string;
     x: string;
   };
@@ -39,11 +38,10 @@ export interface FooterContent {
   servicesTitle: string;
   /** Locale-less paths; the footer prefixes them per language. */
   services: { label: string; href: string }[];
-  careers: string;
   codeguardLine: string;
 }
 
-export type SocialPlatform = "linkedin" | "instagram" | "facebook" | "x";
+export type SocialPlatform = "linkedin" | "facebook" | "x";
 
 export interface SocialLink {
   /** Stable key used to pick the icon; independent of the display label. */

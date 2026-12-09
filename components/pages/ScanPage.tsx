@@ -7,7 +7,6 @@ import ScanForm from "@/components/sections/scan/ScanForm";
 import PointList from "@/components/sections/detail/PointList";
 import SectionHeading from "@/components/sections/detail/SectionHeading";
 import TalkSection from "@/components/sections/detail/TalkSection";
-import CtaBanner from "@/components/sections/CtaBanner";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { scanContent } from "@/data/scan";
 import { localeHref, pagePaths, type Locale } from "@/lib/i18n";
@@ -76,7 +75,6 @@ export default function ScanPage({ locale }: { locale: Locale }) {
       </section>
 
       <TalkSection locale={locale} />
-      <CtaBanner spaced={false} locale={locale} />
     </main>
   );
 }
