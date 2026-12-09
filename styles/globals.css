@@ -35,7 +35,13 @@
 
   --breakpoint-xs: 30rem;
 
+  /* Letter-spacing per the client reference: body .02em, uppercase headings
+   * .03em, small uppercase labels .1em, nav/logo .06em. */
   --tracking-brand: 0.02em;
+  --tracking-tight: 0.03em;
+  --tracking-wide: 0.1em;
+  --tracking-widest: 0.12em;
+  --tracking-nav: 0.06em;
 }
 
 /*
@@ -112,6 +118,8 @@ html {
 body {
   background-color: var(--color-mist);
   color: var(--color-ink);
+  /* Reference: .02em on a 17px wrapper, inherited as 0.34px everywhere. */
+  letter-spacing: calc(17px * 0.02);
 }
 
 /*

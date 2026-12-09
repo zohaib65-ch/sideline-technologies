@@ -45,7 +45,7 @@ export default function Navbar({ locale }: { locale: Locale }) {
 
   const linkClass = (href: string): string =>
     cn(
-      "font-medium tracking-wide whitespace-nowrap text-forest uppercase transition-transform duration-300 hover:scale-105",
+      "font-normal tracking-[.08em] whitespace-nowrap text-forest uppercase transition-transform duration-300 hover:scale-105",
       isActive(href) && "underline underline-offset-4"
     );
 
@@ -62,7 +62,7 @@ export default function Navbar({ locale }: { locale: Locale }) {
           className="flex h-full shrink-0 items-center"
           aria-label={`${siteConfig.name} ${t.home}`}
         >
-          <span className="text-xl leading-none font-medium tracking-[2px] text-black uppercase md:text-2xl">
+          <span className="text-xl leading-none font-medium tracking-nav text-black uppercase md:text-2xl">
             {siteConfig.shortName}
           </span>
         </Link>

@@ -18,7 +18,12 @@ export default function CodeGuardService({ locale }: { locale: Locale }) {
       <section id="werkt" className="w-full scroll-mt-24 py-16 md:py-24">
         <div className="mx-auto w-full max-w-6xl px-4 md:px-8">
           <SectionHeading title={process.title} text={process.text} />
-          <NumberedCards items={process.steps} columns={2} metaAfterTitle />
+          <NumberedCards
+            items={process.steps}
+            columns={2}
+            metaAfterTitle
+            titleClassName="text-[22px]"
+          />
           <div className="mt-6 grid grid-cols-1 items-center gap-6 md:grid-cols-2">
             <p className="text-lg font-medium text-evergreen md:text-xl">{process.nothingNote}</p>
             <LabeledNote note={process.teamCost} />
@@ -70,12 +75,13 @@ export default function CodeGuardService({ locale }: { locale: Locale }) {
               ...item,
               extra: <p className="font-medium text-evergreen">{item.deliverable}</p>,
             }))}
+            titleClassName="text-[18px] tracking-[.01em]"
           />
           <div className="mt-8 grid grid-cols-1 gap-6 md:grid-cols-2">
             <LabeledNote note={modules.why} />
             <LabeledNote note={modules.combined} />
           </div>
-          <h3 className="mt-16 mb-6 text-2xl font-medium text-evergreen uppercase md:text-3xl">
+          <h3 className="mt-16 mb-6 text-[clamp(26px,2.8vw,36px)] font-medium text-evergreen uppercase">
             {modules.comboTitle}
           </h3>
           <DataTable table={modules.combos} caption={modules.comboTitle} />
@@ -96,7 +102,7 @@ export default function CodeGuardService({ locale }: { locale: Locale }) {
                 className="gap-4 rounded-2xl border-line-dark bg-transparent text-mint shadow-none"
               >
                 <CardHeader>
-                  <CardTitle className="text-xl font-medium text-white">
+                  <CardTitle className="text-[22px] font-medium text-white">
                     <h3>{route.title}</h3>
                   </CardTitle>
                 </CardHeader>

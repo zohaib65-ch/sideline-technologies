@@ -33,14 +33,14 @@ export default function CodeGuardTerms({ locale }: { locale: Locale }) {
           <div className="grid grid-cols-1 gap-10 md:grid-cols-2">
             {agreements.groups.map((group) => (
               <div key={group.title}>
-                <h3 className="mb-6 text-xl font-medium text-evergreen uppercase md:text-2xl">
+                <h3 className="mb-6 text-[22px] font-medium text-evergreen uppercase">
                   {group.title}
                 </h3>
                 <PointList items={group.items} />
               </div>
             ))}
           </div>
-          <h3 className="mt-16 mb-6 text-xl font-medium text-evergreen uppercase md:text-2xl">
+          <h3 className="mt-16 mb-6 text-[22px] font-medium text-evergreen uppercase">
             {agreements.incidents.title}
           </h3>
           <DataTable table={agreements.incidents.table} caption={agreements.incidents.title} />
@@ -63,7 +63,7 @@ export default function CodeGuardTerms({ locale }: { locale: Locale }) {
                 <p className="text-xs font-semibold tracking-wide text-sage uppercase">
                   {pricing.offerLabel}
                 </p>
-                <CardTitle className="text-3xl font-medium text-white uppercase">
+                <CardTitle className="text-[36px] font-medium text-white uppercase">
                   <h3>{pricing.offerTitle}</h3>
                 </CardTitle>
               </CardHeader>
@@ -86,9 +86,7 @@ export default function CodeGuardTerms({ locale }: { locale: Locale }) {
           <ul className="mt-8 grid grid-cols-1 gap-6 md:grid-cols-3">
             {pricing.bands.map((band, index) => (
               <li key={band.title} className="rounded-2xl bg-white p-6">
-                <h3 className="mb-2 text-lg font-medium text-evergreen uppercase md:text-xl">
-                  {band.title}
-                </h3>
+                <h3 className="mb-2 text-2xl font-medium text-evergreen uppercase">{band.title}</h3>
                 <p className="text-sm text-slate-green">{band.description}</p>
                 {/* As in the reference, only the largest band carries this line. */}
                 {index === pricing.bands.length - 1 && (

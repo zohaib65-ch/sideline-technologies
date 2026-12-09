@@ -2,7 +2,6 @@ import Link from "next/link";
 import type React from "react";
 import type { IconType } from "react-icons";
 import { FaFacebookF, FaLinkedinIn, FaXTwitter } from "react-icons/fa6";
-import { CalendarDays, Mail, Phone } from "lucide-react";
 
 import { calendarLinkProps, getCalendarHref } from "@/lib/calendar";
 import {
@@ -27,30 +26,30 @@ const socialIcons: Partial<Record<SocialPlatform, { Icon: IconType; bg: string }
 
 function Column({ title, children }: { title: string; children: React.ReactNode }) {
   return (
-    <div className="flex flex-col gap-3">
-      <h2 className="text-xs font-semibold tracking-widest text-slate-green uppercase">{title}</h2>
+    <div>
+      <h2 className="mb-2.5 text-sm font-normal tracking-wide text-white uppercase">{title}</h2>
       {children}
     </div>
   );
 }
 
-const linkClass = "inline-flex items-center gap-2 text-forest hover:underline";
+const linkClass = "text-[#B9C2C2] underline underline-offset-2 hover:text-white";
 
 export default function Footer({ locale }: { locale: Locale }) {
   const t = footerContent[locale];
   return (
-    <footer className="w-full border-t border-line bg-mist px-4 pt-16 pb-8 md:px-8">
-      <div className="mx-auto flex w-full max-w-6xl flex-col gap-12">
-        <div className="grid grid-cols-1 gap-10 sm:grid-cols-2 lg:grid-cols-[1.4fr_1fr_1fr_1fr_1fr]">
-          <div className="flex flex-col gap-5 sm:col-span-2 lg:col-span-1">
+    <footer className="w-full bg-ink px-4 pt-18 pb-10 text-sm leading-[1.7] text-[#B9C2C2] md:px-8">
+      <div className="mx-auto w-full max-w-6xl">
+        <div className="flex flex-wrap justify-between gap-10">
+          <div className="min-w-0 flex-[1_1_260px]">
             <Link
               href={localeHref(locale, pagePaths.home)}
-              className="text-3xl font-medium tracking-[2px] text-forest uppercase"
+              className="text-2xl font-bold tracking-nav text-white uppercase"
             >
               {siteConfig.shortName}
             </Link>
-            <p className="max-w-xs text-sm text-slate-green">{t.tagline}</p>
-            <div className="flex gap-3">
+            <p className="mt-3.5 max-w-[22em]">{t.tagline}</p>
+            <div className="mt-5 flex gap-3">
               {footerSocialLinks.map(({ id, label, href }) => {
                 const icon = socialIcons[id];
                 return (
@@ -76,59 +75,58 @@ export default function Footer({ locale }: { locale: Locale }) {
             </div>
           </div>
 
-          <Column title={t.contactTitle}>
-            <ul className="flex flex-col gap-2 text-sm">
-              <li>
-                <a href={siteConfig.phoneHref} className={linkClass}>
-                  <Phone aria-hidden="true" className="size-4" />
-                  {phoneDisplay[locale]}
-                </a>
-              </li>
-              <li>
-                <a href={`mailto:${siteConfig.email}`} className={linkClass}>
-                  <Mail aria-hidden="true" className="size-4" />
-                  {siteConfig.email}
-                </a>
-              </li>
-              <li>
-                <a href={getCalendarHref(locale)} {...calendarLinkProps()} className={linkClass}>
-                  <CalendarDays aria-hidden="true" className="size-4" />
-                  {t.bookCall}
-                </a>
-              </li>
-            </ul>
-          </Column>
-
-          {offices[locale].map((office) => (
-            <Column key={office.city} title={office.city}>
-              <address className="flex flex-col text-sm text-forest not-italic">
-                {office.lines.map((line) => (
-                  <span key={line}>{line}</span>
-                ))}
-              </address>
-            </Column>
-          ))}
-
-          <Column title={t.servicesTitle}>
-            <nav aria-label={ui[locale].footer.label}>
-              <ul className="flex flex-col gap-2 text-sm">
-                {t.services.map((service) => (
-                  <li key={service.href}>
-                    <Link href={localeHref(locale, service.href)} className={linkClass}>
-                      {service.label}
-                    </Link>
-                  </li>
-                ))}
+          <div className="flex flex-wrap gap-x-14 gap-y-10">
+            <Column title={t.contactTitle}>
+              <ul className="flex flex-col">
+                <li>
+                  <a href={siteConfig.phoneHref} className={linkClass}>
+                    {phoneDisplay[locale]}
+                  </a>
+                </li>
+                <li>
+                  <a href={`mailto:${siteConfig.email}`} className={linkClass}>
+                    {siteConfig.email}
+                  </a>
+                </li>
+                <li>
+                  <a href={getCalendarHref(locale)} {...calendarLinkProps()} className={linkClass}>
+                    {t.bookCall}
+                  </a>
+                </li>
               </ul>
-            </nav>
-          </Column>
+            </Column>
+
+            {offices[locale].map((office) => (
+              <Column key={office.city} title={office.city}>
+                <address className="flex flex-col not-italic">
+                  {office.lines.map((line) => (
+                    <span key={line}>{line}</span>
+                  ))}
+                </address>
+              </Column>
+            ))}
+
+            <Column title={t.servicesTitle}>
+              <nav aria-label={ui[locale].footer.label}>
+                <ul className="flex flex-col">
+                  {t.services.map((service) => (
+                    <li key={service.href}>
+                      <Link href={localeHref(locale, service.href)} className={linkClass}>
+                        {service.label}
+                      </Link>
+                    </li>
+                  ))}
+                </ul>
+              </nav>
+            </Column>
+          </div>
         </div>
 
-        <div className="flex flex-col gap-2 border-t border-line pt-6 text-xs text-slate-green md:flex-row md:justify-between md:gap-6">
+        <div className="mt-14 flex flex-wrap justify-between gap-4 border-t border-[#2C3D3E] pt-5">
           <p>
             © {new Date().getFullYear()} {legalLine[locale]}
           </p>
-          <p className="md:text-right">{t.codeguardLine}</p>
+          <p>{t.codeguardLine}</p>
         </div>
       </div>
     </footer>

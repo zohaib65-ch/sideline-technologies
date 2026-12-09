@@ -34,7 +34,7 @@ export default function PromiseList({ locale, tone = "light", className }: Promi
             />
             <h3
               className={cn(
-                "text-xl font-medium tracking-tight md:text-2xl",
+                "text-xl font-medium tracking-tight",
                 dark ? "text-white" : "text-evergreen"
               )}
             >

@@ -21,7 +21,7 @@ export default function ClientStrip({
   if (band) {
     return (
       <section aria-label={label} className={cn("w-full bg-abyss py-12", className)}>
-        <p className="mx-auto mb-8 w-full max-w-6xl px-4 text-center text-xs font-semibold tracking-[0.2em] text-sage uppercase md:px-8">
+        <p className="mx-auto mb-8 w-full max-w-6xl px-4 text-center text-xs font-semibold tracking-wide text-sage uppercase md:px-8">
           {label}
         </p>
         <ul className="mx-auto flex w-full max-w-6xl flex-wrap items-center justify-center gap-x-10 gap-y-5 px-4 md:gap-x-14 md:px-8">

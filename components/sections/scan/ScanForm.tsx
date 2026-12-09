@@ -1,5 +1,6 @@
 "use client";
 
+import { cn } from "@/lib/utils";
 import { useMemo } from "react";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
@@ -100,7 +101,7 @@ export default function ScanForm({ locale }: { locale: Locale }) {
                     inputMode="url"
                     placeholder="https://"
                     aria-required
-                    className={fieldClass}
+                    className={cn(fieldClass, "placeholder:text-forest/50")}
                     {...field}
                   />
                 </FormControl>

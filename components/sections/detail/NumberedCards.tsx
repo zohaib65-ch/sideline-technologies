@@ -10,6 +10,8 @@ interface NumberedCardsProps {
   columns?: 2 | 3 | 4;
   /** Put the small label under the title instead of next to the number. */
   metaAfterTitle?: boolean;
+  /** Overrides the title size where a page's reference differs. */
+  titleClassName?: string;
 }
 
 const columnClass = {
@@ -23,6 +25,7 @@ export default function NumberedCards({
   items,
   columns = 3,
   metaAfterTitle = false,
+  titleClassName,
 }: NumberedCardsProps) {
   return (
     <ol className={cn("grid grid-cols-1 gap-6", columnClass[columns])}>
@@ -40,7 +43,9 @@ export default function NumberedCards({
                   </Badge>
                 )}
               </div>
-              <CardTitle className="text-xl leading-tight font-medium text-evergreen md:text-2xl">
+              <CardTitle
+                className={cn("text-xl leading-tight font-medium text-evergreen", titleClassName)}
+              >
                 <h3>{item.title}</h3>
               </CardTitle>
               {item.meta && metaAfterTitle && (

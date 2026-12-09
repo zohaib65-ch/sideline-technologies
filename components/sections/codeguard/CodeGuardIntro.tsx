@@ -76,7 +76,7 @@ export default function CodeGuardIntro({ locale }: { locale: Locale }) {
       <section id="probleem" className="w-full scroll-mt-24 py-16 md:py-24">
         <div className="mx-auto w-full max-w-6xl px-4 md:px-8">
           <SectionHeading title={c.moments.title} />
-          <NumberedCards items={c.moments.items} />
+          <NumberedCards items={c.moments.items} titleClassName="text-[clamp(26px,3vw,38px)]" />
           <p className="mt-8 text-base text-evergreen">
             {c.moments.footer}{" "}
             <Link href={localeHref(locale, pagePaths.services)} className={linkClass}>
@@ -101,7 +101,7 @@ export default function CodeGuardIntro({ locale }: { locale: Locale }) {
                 <pre className="overflow-x-auto rounded-2xl border border-line-dark bg-ink-soft p-4 text-xs leading-relaxed text-seafoam">
                   <code>{example.code}</code>
                 </pre>
-                <h3 className="text-xl font-medium text-white">{example.title}</h3>
+                <h3 className="text-[18px] font-medium text-white">{example.title}</h3>
                 <p className="text-base text-mint">{example.text}</p>
               </article>
             ))}

@@ -372,7 +372,7 @@ export const projectImages: Record<TeaserKey, string> = {
   froy: "/froy.png",
   ecostyle: "/veg.jpg",
   hockeyfood: "/hockey.png",
-  lisa: "/images/projects/project-2.webp",
+  lisa: "/lisa.jpg",
   tennisfood: "/tennisfood.png",
   vandaglas: "/vandaglas.jpg",
 };
